@@ -1,0 +1,72 @@
+package com.campus.config;
+
+/**
+ * @Author: AlaskaBoo
+ * @Date: 2022-10-04 21:07
+ **/
+public enum CodeConfig {
+    /**
+     * 错误
+     */
+    ERROR(100, "失败"),
+    PARAM_ERROR(101, "参数错误"),
+
+    /**
+     * 图片上传返回值
+     */
+    PIC_UPLOAD_FAIL(6000, "图片上传失败"),
+    PIC_UPLOAD_SUCCESS(6001, "图片上传成功"),
+    PIC_DELETE_SUCCESS(6002, "图片上传成功"),
+    PIC_DELETE_FAIL(6003, "图片上传成功"),
+    ERROR_MAX_FileUpload(50000, "图片过大大小超过1M"),
+    ERROR_REFUSE_FileUpload(50001, "文件类型不符合"),
+    ERROR_IMG_ERRO(10015, "该图片违规"),
+
+    /**
+     * 权限不足
+     */
+    PERMISSION_DENIED(105, "权限不足"),
+
+    /**
+     * 成功
+     */
+    SUCCESS(200, "成功"),
+
+    /**
+     * 请求
+     */
+    FUNCTION_NOT_OPEN(400, "功能未开放"),
+    ACCESS_LIMIT(401, "请求次数频繁"),
+    ERROR_REQUEST_TYPE(405, "请求方法出错，请重试"),
+    SERVER_BUSY(500, "服务器繁忙,请重试"),
+
+    /**
+     * 账号
+     */
+    ERROR_PASSWORD(10010, "密码错误"),
+    ERROR_NAME(10011, "暂无此账号信息"),
+
+    /**
+     * 序列化
+     */
+    ERROR_SERIALIZE(10012, "序列化失败"),
+    ERROR_DESERIALIZE(10013, "反序列化失败"),
+    ERROR_USER_EXISTS(10014, "已存在账号信息"),
+    ERROR_REPORT(10016, "你已经举报过了"),
+
+    /**
+     * 缓存服务器异常
+     * */
+    REDIS_MISS(20000, "缓存服务器异常"),
+    ERROR_LOST_DELETE(30006, "删除信息不存在");
+
+
+
+    public final Integer code;
+    public final String message;
+
+    CodeConfig(Integer code, String message) {
+        this.code = code;
+        this.message = message;
+    }
+}
