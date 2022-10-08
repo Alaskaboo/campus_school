@@ -2,6 +2,7 @@ package com.campus.service.impl;
 
 import com.campus.entity.LoginUser;
 import com.campus.entity.User;
+import com.campus.mapper.UserMapper;
 import com.campus.service.LoginService;
 import com.campus.utils.JwtUtil;
 import com.campus.utils.RedisCache;
@@ -11,8 +12,13 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -22,46 +28,72 @@ import java.util.Objects;
  **/
 @Service
 public class LoginServiceImpl implements LoginService {
+
+
     @Autowired
     private AuthenticationManager authenticationManager;
 
     @Autowired
     private RedisCache redisCache;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+
+    @Autowired
+    private UserMapper userMapper;
+
     @Override
     public ResultBody login(User user) {
-        //AuthenticationManager authenticate进行用户态认证
+        //Authentication authentication 进行用户认证
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user.getUserName(), user.getPassword());
         Authentication authenticate = authenticationManager.authenticate(authenticationToken);
 
-        //如果没认证
+        //如果认证没通过，给出对应的提示
         if (Objects.isNull(authenticate)) {
             throw new RuntimeException("登录失败");
         }
-        //如果通过 使用userId生成一个jwt，且jwt存入ResponseResult返回
+        //如果认证通过，使用userid生成一个jwt，jwt存入ResultBody进行返回
         LoginUser loginUser = (LoginUser) authenticate.getPrincipal();
-        String userId = loginUser.getUser().getId().toString();
-        String jwt = JwtUtil.createJWT(userId);
+        String userid = loginUser.getUser().getId().toString();
+        String jwt = JwtUtil.createJWT(userid);
 
-        //把完整的用户信息存入redis
-        redisCache.setCacheObject("login:" + userId, loginUser);
-        HashMap<String, Object> map = new HashMap<>();
+        //将完整信息存入redis userid作为key
+        redisCache.setCacheObject("login:" + userid, loginUser);
+
+
+        HashMap<String, String> map = new HashMap<>();
         map.put("token", jwt);
-
-
-
-        return  ResultBody.ok().data(map).message("登录成功").describe("登录成功");
+        return ResultBody.ok().data(map).message("登陆成功");
     }
 
     @Override
     public ResultBody logout() {
-        //获取SecurityContextHolder的用户Id
+        //获取SecurityContextHolder中的用户ID
         UsernamePasswordAuthenticationToken authentication = (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-        Long userId = loginUser.getUser().getId();
-        //删除缓存
-        redisCache.deleteObject("login:" + userId);
+        String s = loginUser.getUser().getId().toString();
+        String redisKey = "login:" + s;
 
-        return  ResultBody.ok().message("注销成功");
+
+        //删除redis中的用户信息
+        redisCache.deleteObject(redisKey);
+        return ResultBody.ok().message("退出成功");
+    }
+
+    @Override
+    public ResultBody register(User user) {
+        LocalDate nowLocalDate = LocalDate.now();
+        Date now = Date.from(nowLocalDate.atStartOfDay(ZoneOffset.ofHours(8)).toInstant());
+        String password = user.getPassword();
+        String encode = passwordEncoder.encode(password);
+        user.setPassword(encode);
+        user.setCreateTime(now);
+        try {
+            userMapper.insert(user);
+        } catch (Exception e) {
+            return ResultBody.error().message("注册失败").describe("注册失败，请检查后重试！");
+        }
+        return ResultBody.ok().message("注册成功").describe("注册成功！");
     }
 }

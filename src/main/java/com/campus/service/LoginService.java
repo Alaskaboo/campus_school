@@ -24,4 +24,11 @@ public interface LoginService {
      */
     ResultBody logout();
 
+    /**
+     * 注册
+     *
+     * @param user
+     * @return
+     */
+    ResultBody register(User user);
 }

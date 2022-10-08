@@ -38,8 +38,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         }
         //TODO 根据用户查询权限信息 添加到LoginUser中
         List<String> userList = menuMapper.selectPermsByUserId(user.getId());
-        //        ArrayList<String> list = new ArrayList<>(Arrays.asList("test", "admin"));
-        //封装成UserDetails对象返回 
+        //封装成UserDetails对象返回
         return new LoginUser(user, userList);
     }
 }

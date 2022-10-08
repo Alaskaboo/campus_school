@@ -32,5 +32,14 @@ class ApplicationTests {
         List<User> users = userMapper.selectList(null);
         System.out.println(users);
     }
+    @Test
+    void contextLoads2() {
+        User user = new User();
+        user.setUserName("test");
+        user.setPassword("test");
+        user.setNickName("test");
+
+        System.out.println(userMapper.insert(user));
+    }
 
 }

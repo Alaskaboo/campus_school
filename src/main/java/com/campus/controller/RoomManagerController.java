@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2022-10-07
  */
 @RestController
-@RequestMapping("/campus/t-room-manager")
+@RequestMapping("")
 public class RoomManagerController {
 
 }

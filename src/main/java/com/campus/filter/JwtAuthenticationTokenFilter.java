@@ -27,15 +27,18 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
     @Autowired
     private RedisCache redisCache;
 
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {
+
         //获取token
-        String token = request.getHeader("token");
+        String token = httpServletRequest.getHeader("token");
         if (!StringUtils.hasText(token)) {
-            //放行
-            filterChain.doFilter(request, response);
+            //没有token，直接放行
+            filterChain.doFilter(httpServletRequest, httpServletResponse);
             return;
         }
+
         //解析token
         String userid;
         try {
@@ -47,16 +50,17 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
         }
         //从redis中获取用户信息
         String redisKey = "login:" + userid;
-        LoginUser loginUser = redisCache.getCacheObject(redisKey);
+        LoginUser loginUser = redisCache.getCacheObject(redisKey); //获取缓存中的用户信息
         if (Objects.isNull(loginUser)) {
-            throw new RuntimeException("用户未登录");
+            //没有用户信息，直接放行
+            throw new RuntimeException("用户未登陆");
         }
-        //存入SecurityContextHolder
-
+        //将用户信息存入SecurityContextHolder
         //TODO 获取权限信息封装到Authentication中
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(loginUser, null, loginUser.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+
         //放行
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(httpServletRequest, httpServletResponse);
     }
 }

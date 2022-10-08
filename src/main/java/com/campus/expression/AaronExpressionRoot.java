@@ -21,5 +21,4 @@ public class AaronExpressionRoot {
         //判断用户权限集合中是否存在authority
         return permissions.contains(authority);
     }
-
 }

@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -16,20 +17,31 @@ import org.springframework.web.bind.annotation.RestController;
  **/
 @RestController
 @Slf4j
+@RequestMapping("/user")
 public class LoginController {
 
     @Autowired
     private LoginService loginService;
 
-    @PostMapping("/user/login")
+    @PostMapping("/login")
     public ResultBody login(@RequestBody User user) {
         //登录
         return loginService.login(user);
     }
 
-    @PostMapping("/user/logout")
+    @PostMapping("/logout")
     public ResultBody logout() {
         return loginService.logout();
     }
 
+    /**注册接口
+     *
+     * @param user
+     * @return
+     */
+    @PostMapping("/register")
+    public ResultBody register(@RequestBody User user) {
+
+        return loginService.register(user);
+    }
 }
