@@ -7,7 +7,12 @@ import com.campus.entity.Student;
 import com.campus.service.service.StudentService;
 import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * <p>
@@ -19,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/campus/student")
+@Transactional(rollbackFor = Exception.class)
 public class StudentController {
     @Autowired
     private StudentService studentService;
@@ -67,6 +73,20 @@ public class StudentController {
         try {
             studentService.deleteStudentById(id);
         } catch (Exception e) {
+            return ResultBody.error();
+        }
+        return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
+    }
+
+    /**
+     * 通过ids删除
+     */
+    @DeleteMapping("/delete")
+    public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
+        try {
+            studentService.deleteStudentByIds(Arrays.asList(ids));
+        } catch (Exception e) {
+            e.printStackTrace();
             return ResultBody.error();
         }
         return ResultBody.ok().message(CodeConfig.DELETE_USER.message);

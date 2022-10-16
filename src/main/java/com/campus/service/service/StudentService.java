@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.Student;
 
+import java.util.List;
+
 /**
  * <p>
  * 学生表 服务类
@@ -36,4 +38,11 @@ public interface StudentService extends IService<Student> {
      * @param id
      */
     void deleteStudentById(int id);
+
+    /**
+     * 通过id删除
+     *
+     * @param ids
+     */
+    void deleteStudentByIds(List ids);
 }

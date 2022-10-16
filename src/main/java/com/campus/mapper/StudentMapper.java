@@ -6,6 +6,8 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.campus.entity.Student;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * <p>
  * 学生表 Mapper 接口
@@ -40,4 +42,10 @@ public interface StudentMapper extends BaseMapper<Student> {
      */
     void deleteStudentById(int id);
 
+    /**
+     * 通过id删除
+     *
+     * @param ids
+     */
+    void deleteStudentByIds(List ids);
 }

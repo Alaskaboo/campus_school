@@ -4,7 +4,14 @@
     <delete id="deleteStudentById">
         UPDATE sys_user
         set del_flag = 1
-        WHERE id =#{id}
+        WHERE id = #{id}
+    </delete>
+    <delete id="deleteStudentByIds">
+        update sys_user set del_flag = 0 where id in
+        <foreach collection="ids" item="ids" open="(" separator=","
+                 close=")">
+            #{ids}
+        </foreach>
     </delete>
 
 
