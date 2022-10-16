@@ -1,9 +1,9 @@
-package com.campus.service.impl;
+package com.campus.service.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.Menu;
 import com.campus.mapper.MenuMapper;
-import com.campus.service.MenuService;
+import com.campus.service.service.MenuService;
 import org.springframework.stereotype.Service;
 
 /**

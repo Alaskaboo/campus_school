@@ -1,15 +1,9 @@
 package com.campus.expression;
 
 import com.campus.config.CodeConfig;
-import com.campus.entity.LoginUser;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 /**
  * @author Alaskaboo

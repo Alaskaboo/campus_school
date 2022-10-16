@@ -1,9 +1,9 @@
-package com.campus.service.impl;
+package com.campus.service.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.RoomManager;
 import com.campus.mapper.RoomManagerMapper;
-import com.campus.service.RoomManagerService;
+import com.campus.service.service.RoomManagerService;
 import org.springframework.stereotype.Service;
 
 /**

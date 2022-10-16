@@ -1,4 +1,4 @@
-package com.campus.service;
+package com.campus.service.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.RoomManager;

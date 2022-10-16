@@ -35,7 +35,6 @@ class ApplicationTests {
     @Test
     void contextLoads2() {
         User user = new User();
-        user.setUserName("test");
         user.setPassword("test");
         user.setNickName("test");
 
