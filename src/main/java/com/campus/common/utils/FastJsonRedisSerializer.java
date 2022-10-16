@@ -1,4 +1,4 @@
-package com.campus.utils;
+package com.campus.common.utils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.parser.ParserConfig;

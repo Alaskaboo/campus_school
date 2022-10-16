@@ -1,8 +1,8 @@
-package com.campus.handle;
+package com.campus.common.handle;
 
 import com.alibaba.fastjson.JSON;
-import com.campus.utils.ResultBody;
-import com.campus.utils.WebUtils;
+import com.campus.common.utils.ResultBody;
+import com.campus.common.utils.WebUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;

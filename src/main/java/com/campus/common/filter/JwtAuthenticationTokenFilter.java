@@ -1,8 +1,8 @@
-package com.campus.filter;
+package com.campus.common.filter;
 
 import com.campus.entity.LoginUser;
-import com.campus.utils.JwtUtil;
-import com.campus.utils.RedisCache;
+import com.campus.common.utils.JwtUtil;
+import com.campus.common.utils.RedisCache;
 import io.jsonwebtoken.Claims;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

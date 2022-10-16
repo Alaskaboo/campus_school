@@ -1,4 +1,4 @@
-package com.campus.utils;
+package com.campus.common.utils;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.BoundSetOperations;

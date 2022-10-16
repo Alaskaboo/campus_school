@@ -1,4 +1,4 @@
-package com.campus.utils;
+package com.campus.common.utils;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;

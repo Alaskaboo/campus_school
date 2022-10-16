@@ -1,8 +1,8 @@
-package com.campus.utils;
+package com.campus.common.utils;
 
 
 import cn.hutool.core.bean.BeanUtil;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import lombok.Data;
 
 import java.util.HashMap;

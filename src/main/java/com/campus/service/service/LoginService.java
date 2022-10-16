@@ -2,7 +2,7 @@ package com.campus.service.service;
 
 
 import com.campus.entity.User;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 
 /**
  * @Author: AlaskaBoo

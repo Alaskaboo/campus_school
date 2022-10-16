@@ -3,7 +3,7 @@ package com.campus.controller;
 import com.campus.entity.User;
 import com.campus.service.service.LoginService;
 import com.campus.service.service.UserService;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

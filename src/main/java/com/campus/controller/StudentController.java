@@ -2,10 +2,10 @@ package com.campus.controller;
 
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.Student;
 import com.campus.service.service.StudentService;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

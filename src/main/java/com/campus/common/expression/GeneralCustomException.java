@@ -1,6 +1,6 @@
-package com.campus.expression;
+package com.campus.common.expression;
 
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

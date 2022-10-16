@@ -1,4 +1,4 @@
-package com.campus.expression;
+package com.campus.common.expression;
 
 import com.campus.entity.LoginUser;
 import org.springframework.security.core.Authentication;

@@ -3,13 +3,10 @@ package com.campus.controller;
 
 import com.campus.entity.User;
 import com.campus.service.service.UserService;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Date;
 
 /**
  * <p>
