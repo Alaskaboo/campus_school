@@ -9,6 +9,7 @@ public enum CodeConfig {
      * 错误
      */
     ERROR(100, "失败"),
+    ERROR_REGISTER(500, "注册失败"),
     PARAM_ERROR(101, "参数错误"),
 
     /**
@@ -30,7 +31,7 @@ public enum CodeConfig {
     /**
      * 成功
      */
-    SUCCESS(200, "成功"),
+    SUCCESS(200, "操作成功"),
 
     /**
      * 请求
@@ -43,8 +44,9 @@ public enum CodeConfig {
     /**
      * 账号
      */
-    ERROR_PASSWORD(10010, "密码错误"),
-    ERROR_NAME(10011, "暂无此账号信息"),
+    ERROR_PASSWORD(10010, "用户名或密码错误"),
+    DELETE_USER(200, "删除用户成功"),
+    ERROR_Information(10011, "未查询到该信息"),
 
     /**
      * 序列化

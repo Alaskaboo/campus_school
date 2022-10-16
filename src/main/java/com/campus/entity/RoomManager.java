@@ -1,97 +1,69 @@
 package com.campus.entity;
 
-import cn.hutool.core.date.DateTime;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-import java.math.BigInteger;
-import java.time.LocalDateTime;
-import java.util.Date;
 
 /**
- * <p>
  * 宿管表
- * </p>
- *
  * @author Alaskaboo
- * @since 2022-10-07
+ * @TableName t_room_manager
  */
+@TableName(value ="t_room_manager")
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
-@TableName(value = "t_room_manager")
 public class RoomManager implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+    /**
+     * 
+     */
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
 
     /**
-     * id
+     * 工号
      */
-    @TableId
-    private Long id;
+    @TableField(value = "account")
+    private String account;
 
     /**
      * 姓名
      */
-    private String userName;
+    @TableField(value = "name")
+    private String name;
 
     /**
      * 性别
      */
+    @TableField(value = "sex")
     private String sex;
 
     /**
      * 教师身份证号
      */
+    @TableField(value = "identity")
     private Long identity;
 
     /**
      * 教师电话
      */
+    @TableField(value = "tel")
     private String tel;
 
     /**
      * 寝室
      */
+    @TableField(value = "bedroom")
     private String bedroom;
 
     /**
      * 教师学历
      */
+    @TableField(value = "degree")
     private String degree;
 
-    /**
-     * 创建人
-     */
-    private Long createBy;
-
-    /**
-     * 创建时间
-     */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date createTime;
-
-    /**
-     * 更新人
-     */
-    private Long updateBy;
-
-    /**
-     * 更新时间
-     */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private Date updateTime;
-
-    /**
-     * 是否删除（0代表未删除，1代表已删除）
-     */
-    private Integer isFlag;
-
-
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
 }

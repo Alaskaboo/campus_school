@@ -6,14 +6,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * <p>
- * 用户表 前端控制器
+ * 菜单表 前端控制器
  * </p>
  *
  * @author Alaskaboo
  * @since 2022-10-07
  */
 @RestController
-@RequestMapping("/campus/sys-user")
-public class SysUserController {
+@RequestMapping("/campus/sys-menu")
+public class MenuController {
 
 }

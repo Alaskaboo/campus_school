@@ -1,8 +1,8 @@
 package com.campus.controller;
 
-import com.campus.config.CodeConfig;
 import com.campus.entity.User;
-import com.campus.service.LoginService;
+import com.campus.service.service.LoginService;
+import com.campus.service.service.UserService;
 import com.campus.utils.ResultBody;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,11 +17,13 @@ import org.springframework.web.bind.annotation.RestController;
  **/
 @RestController
 @Slf4j
-@RequestMapping("/user")
+@RequestMapping("/campus")
 public class LoginController {
 
     @Autowired
     private LoginService loginService;
+    @Autowired
+    private UserService userService;
 
     @PostMapping("/login")
     public ResultBody login(@RequestBody User user) {
@@ -34,14 +36,14 @@ public class LoginController {
         return loginService.logout();
     }
 
-    /**注册接口
+    /**
+     * 注册接口
      *
      * @param user
      * @return
      */
     @PostMapping("/register")
     public ResultBody register(@RequestBody User user) {
-
         return loginService.register(user);
     }
 }

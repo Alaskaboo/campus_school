@@ -5,8 +5,8 @@
     <insert id="register">
             insert into `sys_user`
             <trim prefix="(" suffix=")" suffixOverrides=",">
-                <if test="userName != null">
-                    userName,
+                <if test="account != null">
+                    account,
                 </if>
                 <if test="nickName != null">
                     nickName,
@@ -37,8 +37,8 @@
                 </if>
             </trim>
             <trim prefix="values (" suffix=")" suffixOverrides=",">
-                <if test="userName != null">
-                    #{userName},
+                <if test="account != null">
+                    #{account},
                 </if>
                 <if test="nickName != null">
                     #{nickName},

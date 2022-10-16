@@ -1,4 +1,4 @@
-package com.campus.service;
+package com.campus.service.service;
 
 
 import com.campus.entity.User;

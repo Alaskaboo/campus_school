@@ -1,9 +1,10 @@
-package com.campus.service.impl;
+package com.campus.service.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.entity.LoginUser;
 import com.campus.entity.User;
 import com.campus.mapper.UserMapper;
-import com.campus.service.LoginService;
+import com.campus.service.service.LoginService;
 import com.campus.utils.JwtUtil;
 import com.campus.utils.RedisCache;
 import com.campus.utils.ResultBody;
@@ -16,7 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Date;
 import java.util.HashMap;
@@ -46,12 +46,12 @@ public class LoginServiceImpl implements LoginService {
     @Override
     public ResultBody login(User user) {
         //Authentication authentication 进行用户认证
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user.getUserName(), user.getPassword());
+        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user.getAccount(), user.getPassword());
         Authentication authenticate = authenticationManager.authenticate(authenticationToken);
 
         //如果认证没通过，给出对应的提示
         if (Objects.isNull(authenticate)) {
-            throw new RuntimeException("登录失败");
+            return ResultBody.error().data("用户名或密码错误");
         }
         //如果认证通过，使用userid生成一个jwt，jwt存入ResultBody进行返回
         LoginUser loginUser = (LoginUser) authenticate.getPrincipal();
@@ -83,17 +83,25 @@ public class LoginServiceImpl implements LoginService {
 
     @Override
     public ResultBody register(User user) {
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+
         LocalDate nowLocalDate = LocalDate.now();
         Date now = Date.from(nowLocalDate.atStartOfDay(ZoneOffset.ofHours(8)).toInstant());
         String password = user.getPassword();
         String encode = passwordEncoder.encode(password);
         user.setPassword(encode);
         user.setCreateTime(now);
+        user.setCreateBy(user.getCreateBy());
+        user.setUpdateBy(user.getId());
         try {
+            queryWrapper.eq("account", user.getAccount());
+            if (userMapper.selectCount(queryWrapper) > 0) {
+                return ResultBody.error().message("注册失败，该账户已经被注册").describe("注册失败，该账户已经被注册！");
+            }
             userMapper.insert(user);
         } catch (Exception e) {
             return ResultBody.error().message("注册失败").describe("注册失败，请检查后重试！");
         }
-        return ResultBody.ok().message("注册成功").describe("注册成功！");
+        return ResultBody.ok().data("user",user).message("注册成功").describe("注册成功！");
     }
 }
