@@ -32,12 +32,14 @@ public interface StudentService extends IService<Student> {
 
     /**
      * 查询所有学生
+     *
      * @param currentPage
      * @param pageSize
      * @param student
      * @return
      */
-    IPage<Student> selectStudentList(int currentPage, int pageSize,Student student);
+    IPage<Student> selectStudentList(int currentPage, int pageSize, Student student);
+
     /**
      * 通过id删除
      *
