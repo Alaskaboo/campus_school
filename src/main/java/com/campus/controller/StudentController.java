@@ -7,12 +7,9 @@ import com.campus.entity.Student;
 import com.campus.service.service.StudentService;
 import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * <p>
@@ -24,7 +21,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/campus/student")
-@Transactional(rollbackFor = Exception.class)
 public class StudentController {
     @Autowired
     private StudentService studentService;
@@ -45,7 +41,7 @@ public class StudentController {
     }
 
     /**
-     * 查询所有学生信息
+     * 查询所有学生
      *
      * @param currentPage
      * @param pageSize
@@ -80,6 +76,8 @@ public class StudentController {
 
     /**
      * 通过ids删除
+     * @param ids
+     * @return
      */
     @DeleteMapping
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {

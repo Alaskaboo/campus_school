@@ -36,6 +36,11 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         return studentMapper.selectStudentById(id);
     }
 
+    @Override
+    public void deleteStudentByIds(List ids) {
+        studentMapper.deleteStudentByIds(ids);
+    }
+
     /**
      * 查询所有学生
      * @param currentPage
@@ -58,11 +63,6 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     @Override
     public void deleteStudentById(int id) {
         studentMapper.deleteStudentById(id);
-    }
-
-    @Override
-    public void deleteStudentByIds(List ids) {
-     studentMapper.deleteStudentByIds(ids);
     }
 
 

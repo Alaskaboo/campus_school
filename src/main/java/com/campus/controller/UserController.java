@@ -7,17 +7,11 @@ import com.campus.entity.User;
 import com.campus.service.service.UserService;
 import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Configuration;
 import javax.validation.Valid;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -65,4 +59,5 @@ public class UserController {
         userService.updateById(user);
         return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
     }
+
 }

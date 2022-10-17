@@ -3,71 +3,71 @@
 <mapper namespace="com.campus.mapper.UserMapper">
 
     <insert id="register">
-        insert into `sys_user`
-        <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="account != null">
-                account,
-            </if>
-            <if test="nickName != null">
-                nickName,
-            </if>
-            <if test="password != null">
-                password,
-            </if>
-            <if test="status != null">
-                status,
-            </if>
-            <if test="userType != null">
-                userType,
-            </if>
-            <if test="createBy != null">
-                createBy,
-            </if>
-            <if test="createTime != null">
-                createTime,
-            </if>
-            <if test="updateBy != null">
-                updateBy,
-            </if>
-            <if test="updateTime != null">
-                updateTime,
-            </if>
-            <if test="delFlag != null">
-                delFlag,
-            </if>
-        </trim>
-        <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="account != null">
-                #{account},
-            </if>
-            <if test="nickName != null">
-                #{nickName},
-            </if>
-            <if test="password != null">
-                #{password},
-            </if>
-            <if test="status != null">
-                #{status},
-            </if>
-            <if test="userType != null">
-                #{userType},
-            </if>
-            <if test="createBy != null">
-                #{createBy},
-            </if>
-            <if test="createTime != null">
-                #{createTime},
-            </if>
-            <if test="updateBy != null">
-                #{updateBy},
-            </if>
-            <if test="updateTime != null">
-                #{update_time},
-            </if>
-            <if test="delFlag != null">
-                #{delFlag},
-            </if>
-        </trim>
+            insert into `sys_user`
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="account != null">
+                    account,
+                </if>
+                <if test="nickName != null">
+                    nickName,
+                </if>
+                <if test="password != null">
+                    password,
+                </if>
+                <if test="status != null">
+                    status,
+                </if>
+                <if test="userType != null">
+                    userType,
+                </if>
+                <if test="createBy != null">
+                    createBy,
+                </if>
+                <if test="createTime != null">
+                    createTime,
+                </if>
+                <if test="updateBy != null">
+                    updateBy,
+                </if>
+                <if test="updateTime != null">
+                    updateTime,
+                </if>
+                <if test="delFlag != null">
+                    delFlag,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="account != null">
+                    #{account},
+                </if>
+                <if test="nickName != null">
+                    #{nickName},
+                </if>
+                <if test="password != null">
+                    #{password},
+                </if>
+                <if test="status != null">
+                    #{status},
+                </if>
+                <if test="userType != null">
+                    #{userType},
+                </if>
+                <if test="createBy != null">
+                    #{createBy},
+                </if>
+                <if test="createTime != null">
+                    #{createTime},
+                </if>
+                <if test="updateBy != null">
+                    #{updateBy},
+                </if>
+                <if test="updateTime != null">
+                    #{update_time},
+                </if>
+                <if test="delFlag != null">
+                    #{delFlag},
+                </if>
+            </trim>
     </insert>
     <!--<select id="findAll" resultMap="UserStudentMap">-->
     <!--    select u.*,s.name,t.name,rm.name-->

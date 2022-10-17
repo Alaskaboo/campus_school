@@ -91,7 +91,8 @@ public class LoginServiceImpl implements LoginService {
         String encode = passwordEncoder.encode(password);
         user.setPassword(encode);
         user.setCreateTime(now);
-        user.setCreateBy(user.getId());
+        user.setCreateBy(user.getCreateBy());
+        user.setUpdateBy(user.getId());
         try {
             queryWrapper.eq("account", user.getAccount());
             if (userMapper.selectCount(queryWrapper) > 0) {
