@@ -43,7 +43,7 @@ public class Teacher implements Serializable {
      * 教师身份证号
      */
     @TableField(value = "identity")
-    private Long identity;
+    private String identity;
 
     /**
      * 教师电话
