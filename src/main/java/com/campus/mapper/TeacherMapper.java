@@ -2,7 +2,10 @@ package com.campus.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.campus.entity.Teacher;
+import com.campus.entity.User;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
  * <p>
@@ -14,5 +17,10 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface TeacherMapper extends BaseMapper<Teacher> {
-
+    /**
+     * 查询所有用户
+     *
+     * @return
+     */
+    List<Teacher> findAll();
 }

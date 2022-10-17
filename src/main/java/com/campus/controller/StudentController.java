@@ -45,7 +45,7 @@ public class StudentController {
     }
 
     /**
-     * 查询所有学生
+     * 查询所有学生信息
      *
      * @param currentPage
      * @param pageSize
@@ -81,7 +81,7 @@ public class StudentController {
     /**
      * 通过ids删除
      */
-    @DeleteMapping("/delete")
+    @DeleteMapping
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
             studentService.deleteStudentByIds(Arrays.asList(ids));

@@ -10,6 +10,7 @@ import java.io.Serializable;
 
 /**
  * 学生表
+ * @author Alaskaboo
  * @TableName t_student
  */
 @TableName(value ="t_student")
