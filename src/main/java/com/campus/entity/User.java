@@ -82,9 +82,9 @@ public class User implements Serializable {
     @TableField(value = "del_flag")
     private Integer delFlag;
 
-    private List<Student> students;
-    private List<Teacher> teachers;
-    private List<RoomManager> roomManagers;
+//    private List<Student> students;
+//    private List<Teacher> teachers;
+//    private List<RoomManager> roomManagers;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

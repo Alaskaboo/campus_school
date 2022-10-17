@@ -2,15 +2,18 @@ package com.campus.controller;
 
 
 import com.campus.common.config.CodeConfig;
+import com.campus.common.config.Constant;
 import com.campus.entity.User;
 import com.campus.service.service.UserService;
 import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Configuration;
 import javax.validation.Valid;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -49,4 +52,17 @@ public class UserController {
         return ResultBody.error();
     }
 
+    /**
+     * 重置密码
+     * @param id
+     * @return
+     */
+    @PutMapping("/resetPassword/{id}")
+    public ResultBody resetPassword(@PathVariable(value = "id")Integer id){
+        User user = userService.getById(id);
+        user.setPassword(bCryptPasswordEncoder.encode(Constant.DEFAULT_PASSWORD));
+        user.setUpdateTime(new Date());
+        userService.updateById(user);
+        return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
+    }
 }
