@@ -7,7 +7,6 @@
         WHERE id = #{id}
     </delete>
 
-
     <select id="selectStudentById" resultType="com.campus.entity.Student">
         SELECT *
         FROM t_student s
@@ -15,6 +14,7 @@
         where s.id = #{id}
           AND u.`del_flag` = 0
     </select>
+
     <delete id="deleteStudentByIds">
         update sys_user set del_flag = 0 where id in
         <foreach collection="ids" item="ids" open="(" separator=","
@@ -22,6 +22,7 @@
             #{ids}
         </foreach>
     </delete>
+
     <select id="selectStudentList" resultType="com.campus.entity.Student">
         SELECT *
         FROM t_student s
