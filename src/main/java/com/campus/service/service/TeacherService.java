@@ -29,23 +29,10 @@ public interface TeacherService extends IService<Teacher> {
      *
      * @param currentPage
      * @param pageSize
-     * @param student
+     * @param teacher
      * @return
      */
 
     IPage<Teacher> selectTeacherList(int currentPage, int pageSize, Teacher teacher);
 
-    /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    void deleteTeacherById(int id);
-
-    /**
-     * 通过id删除
-     *
-     * @param ids
-     */
-    void deleteTeacherByIds(List ids);
 }

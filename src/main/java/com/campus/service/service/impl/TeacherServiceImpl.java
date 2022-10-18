@@ -39,13 +39,4 @@ public class TeacherServiceImpl extends ServiceImpl<TeacherMapper, Teacher> impl
         return teacherList;
     }
 
-    @Override
-    public void deleteTeacherById(int id) {
-teacherMapper.deleteTeacherById(id);
-    }
-
-    @Override
-    public void deleteTeacherByIds(List ids) {
-teacherMapper.deleteTeacherByIds(ids);
-    }
 }

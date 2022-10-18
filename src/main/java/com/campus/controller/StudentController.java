@@ -60,33 +60,20 @@ public class StudentController {
     }
 
     /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    @DeleteMapping("/{id}")
-    public ResultBody deleteStudentById(@PathVariable int id) {
-        try {
-            studentService.deleteStudentById(id);
-        } catch (Exception e) {
-            return ResultBody.error();
-        }
-        return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
-    }
-
-    /**
      * 通过ids删除
+     *
      * @param ids
      * @return
      */
     @DeleteMapping
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
-            studentService.deleteStudentByIds(Arrays.asList(ids));
+            studentService.removeByIds(Arrays.asList(ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error();
         }
         return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
     }
+
 }

@@ -40,5 +40,8 @@ class ApplicationTests {
 
         System.out.println(userMapper.insert(user));
     }
-
+    @Test
+    void contextLoads21() {
+        userMapper.deleteById(2);
+    }
 }

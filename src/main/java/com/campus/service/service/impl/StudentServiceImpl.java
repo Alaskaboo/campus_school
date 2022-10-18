@@ -36,10 +36,6 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         return studentMapper.selectStudentById(id);
     }
 
-    @Override
-    public void deleteStudentByIds(List ids) {
-        studentMapper.deleteStudentByIds(ids);
-    }
 
     /**
      * 查询所有学生
@@ -54,15 +50,6 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         IPage<Student> studentPage = new Page<>(currentPage, pageSize);
         IPage<Student> students = studentMapper.selectStudentList(studentPage, lqw);
         return students;
-    }
-    /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    @Override
-    public void deleteStudentById(int id) {
-        studentMapper.deleteStudentById(id);
     }
 
 

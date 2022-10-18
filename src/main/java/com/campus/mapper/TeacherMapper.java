@@ -36,16 +36,4 @@ public interface TeacherMapper extends BaseMapper<Teacher> {
      */
     IPage<Teacher> selectTeacherList(IPage<Teacher> page, LambdaQueryWrapper<Teacher> queryWrapper);
 
-    /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    void deleteTeacherById(int id);
-    /**
-     * 通过id删除
-     *
-     * @param ids
-     */
-    void deleteTeacherByIds(List ids);
 }

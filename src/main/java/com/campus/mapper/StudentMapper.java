@@ -35,16 +35,5 @@ public interface StudentMapper extends BaseMapper<Student> {
      */
     IPage<Student> selectStudentList(IPage<Student> page, LambdaQueryWrapper<Student> queryWrapper);
 
-    /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    void deleteStudentById(int id);
-    /**
-     * 通过id删除
-     *
-     * @param ids
-     */
-    void deleteStudentByIds(List ids);
+
 }

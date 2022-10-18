@@ -23,12 +23,6 @@ public interface StudentService extends IService<Student> {
      */
     Student selectPermsById(Long id);
 
-    /**
-     * 通过id删除
-     *
-     * @param ids
-     */
-    void deleteStudentByIds(List ids);
 
     /**
      * 查询所有学生
@@ -40,10 +34,4 @@ public interface StudentService extends IService<Student> {
      */
     IPage<Student> selectStudentList(int currentPage, int pageSize, Student student);
 
-    /**
-     * 通过id删除
-     *
-     * @param id
-     */
-    void deleteStudentById(int id);
 }
