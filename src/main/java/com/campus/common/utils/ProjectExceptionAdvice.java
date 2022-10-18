@@ -1,8 +1,8 @@
-package com.campus.utils;
+package com.campus.common.utils;
 
 
-import com.campus.config.CodeConfig;
-import com.campus.expression.GeneralCustomException;
+import com.campus.common.config.CodeConfig;
+import com.campus.common.expression.GeneralCustomException;
 import org.springframework.http.converter.HttpMessageConversionException;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.BindException;

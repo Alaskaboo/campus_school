@@ -10,6 +10,8 @@ import com.campus.service.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * <p>
  * 学生表 服务实现类
@@ -32,6 +34,11 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     @Override
     public Student selectPermsById(Long id) {
         return studentMapper.selectStudentById(id);
+    }
+
+    @Override
+    public void deleteStudentByIds(List ids) {
+        studentMapper.deleteStudentByIds(ids);
     }
 
     /**

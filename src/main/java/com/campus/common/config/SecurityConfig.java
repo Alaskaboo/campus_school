@@ -1,6 +1,6 @@
-package com.campus.config;
+package com.campus.common.config;
 
-import com.campus.filter.JwtAuthenticationTokenFilter;
+import com.campus.common.filter.JwtAuthenticationTokenFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

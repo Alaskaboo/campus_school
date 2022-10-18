@@ -1,7 +1,7 @@
-package com.campus.config;
+package com.campus.common.config;
 
 
-import com.campus.utils.FastJsonRedisSerializer;
+import com.campus.common.utils.FastJsonRedisSerializer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;

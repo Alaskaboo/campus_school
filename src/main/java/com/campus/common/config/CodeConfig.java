@@ -1,4 +1,4 @@
-package com.campus.config;
+package com.campus.common.config;
 
 /**
  * @Author: AlaskaBoo
@@ -46,6 +46,7 @@ public enum CodeConfig {
      */
     ERROR_PASSWORD(10010, "用户名或密码错误"),
     DELETE_USER(200, "删除用户成功"),
+    UPDATE_SUCCESS(200, "更新成功"),
     ERROR_Information(10011, "未查询到该信息"),
 
     /**

@@ -2,12 +2,14 @@ package com.campus.controller;
 
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.Student;
 import com.campus.service.service.StudentService;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
 
 /**
  * <p>
@@ -67,6 +69,22 @@ public class StudentController {
         try {
             studentService.deleteStudentById(id);
         } catch (Exception e) {
+            return ResultBody.error();
+        }
+        return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
+    }
+
+    /**
+     * 通过ids删除
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
+        try {
+            studentService.deleteStudentByIds(Arrays.asList(ids));
+        } catch (Exception e) {
+            e.printStackTrace();
             return ResultBody.error();
         }
         return ResultBody.ok().message(CodeConfig.DELETE_USER.message);

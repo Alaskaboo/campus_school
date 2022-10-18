@@ -1,14 +1,16 @@
 package com.campus.controller;
 
 
+import com.campus.common.config.CodeConfig;
+import com.campus.common.config.Constant;
 import com.campus.entity.User;
 import com.campus.service.service.UserService;
-import com.campus.utils.ResultBody;
+import com.campus.common.utils.ResultBody;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.Date;
 
 /**
@@ -29,15 +31,33 @@ public class UserController {
     private PasswordEncoder bCryptPasswordEncoder;
 
     /**
-     * 删除用户
-     *
+     * 添加或者修改
      * @param user
      * @return
      */
-    @DeleteMapping
-    private ResultBody deleteUser(@RequestBody User user) {
+    @PutMapping
+    public ResultBody updateById(@RequestBody @Valid User user){
+        if (user.getId() != null){
+            user.setUpdateBy(user.getId());
+            user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
+            userService.updateById(user);
+            return ResultBody.ok().data("user",user).message(CodeConfig.UPDATE_SUCCESS.message);
+        }
+        return ResultBody.error();
+    }
 
-        return ResultBody.ok().data("新增用户成功");
+    /**
+     * 重置密码
+     * @param id
+     * @return
+     */
+    @PutMapping("/resetPassword/{id}")
+    public ResultBody resetPassword(@PathVariable(value = "id")Integer id){
+        User user = userService.getById(id);
+        user.setPassword(bCryptPasswordEncoder.encode(Constant.DEFAULT_PASSWORD));
+        user.setUpdateTime(new Date());
+        userService.updateById(user);
+        return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
     }
 
 }

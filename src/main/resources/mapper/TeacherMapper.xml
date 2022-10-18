@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.campus.mapper.TeacherMapper">
+    <delete id="deleteTeacherById">
+        UPDATE sys_user
+        set del_flag = 1
+        WHERE id = #{id}
+    </delete>
+    <delete id="deleteTeacherByIds">
+        update sys_user set del_flag = 0 where id in
+        <foreach collection="ids" item="ids" open="(" separator=","
+                 close=")">
+            #{ids}
+        </foreach>
+    </delete>
 
+    <select id="selectTeacherById" resultType="com.campus.entity.Teacher">
+        SELECT *
+        FROM t_teacher t
+                 LEFT JOIN sys_user u on t.account = u.account
+        where t.id = #{id}
+          AND (u.`status` = 1 and u.`del_flag` = 0)
+    </select>
+    <select id="selectTeacherList" resultType="com.campus.entity.Teacher">
+        SELECT *
+        FROM t_teacher t
+                 LEFT JOIN sys_user u on t.account = u.account
+        WHERE (u.`status` = 1 and u.`del_flag` = 0)
+        order by t.account Asc
+    </select>
 </mapper>

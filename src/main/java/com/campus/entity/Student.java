@@ -37,7 +37,7 @@ public class Student implements Serializable {
      * 身份证号码
      */
     @TableField(value = "identity")
-    private Long identity;
+    private String identity;
 
     /**
      * 用户性别（0男，1女，2未知）
@@ -50,13 +50,21 @@ public class Student implements Serializable {
      */
     @TableField(value = "college")
     private String college;
-
+    /**
+     * 所属年级
+     */
+    @TableField(value = "grade")
+    private String grade;
     /**
      * 专业
      */
     @TableField(value = "major")
     private String major;
-
+    /**
+     * 班级
+     */
+    @TableField(value = "classes")
+    private String classes;
     /**
      * 寝室
      */
