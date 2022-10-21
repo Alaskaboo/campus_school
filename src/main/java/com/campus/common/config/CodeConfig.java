@@ -32,6 +32,10 @@ public enum CodeConfig {
      * 成功
      */
     SUCCESS(200, "操作成功"),
+    QUERY_SUCCESS(200,"查询成功"),
+    QUERY_FAIL(500,"未查询到该信息"),
+    UPDATE_SUCCESS(200, "更新成功"),
+    UPDATE_FAIL(500, "更新失败"),
     SAVE_SUCCESS(200, "添加成功"),
     SAVE_FAIL(500, "添加失败"),
     DELETE_SUCCESS(200, "删除成功"),
@@ -49,7 +53,7 @@ public enum CodeConfig {
      */
     ERROR_PASSWORD(10010, "用户名或密码错误"),
     DELETE_USER(200, "删除用户成功"),
-    UPDATE_SUCCESS(200, "更新成功"),
+
     ERROR_Information(10011, "未查询到该信息"),
 
     /**

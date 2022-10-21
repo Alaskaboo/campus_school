@@ -1,5 +1,7 @@
 package com.campus.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
@@ -19,11 +21,23 @@ public class ClazzController {
     @Autowired
     private ClazzService clazzService;
 
+    /**
+     * 新增班级
+     *
+     * @param clazz
+     * @return
+     */
     @PostMapping
     public ResultBody saveClazz(@RequestBody Clazz clazz) {
         return clazzService.saveClazz(clazz);
     }
 
+    /**
+     * 批量删除
+     *
+     * @param ids
+     * @return
+     */
     @DeleteMapping
     public ResultBody deleteClazzByIds(@RequestBody Long[] ids) {
         try {
@@ -33,5 +47,59 @@ public class ClazzController {
             return ResultBody.error().message(CodeConfig.DELETE_FAIL.message);
         }
         return ResultBody.ok().message(CodeConfig.DELETE_SUCCESS.message);
+    }
+
+    /**
+     * 更新班级
+     *
+     * @param clazz
+     * @return
+     */
+    @PutMapping
+    public ResultBody updateClazz(@RequestBody Clazz clazz) {
+        try {
+            clazzService.updateById(clazz);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResultBody.error().message(CodeConfig.UPDATE_FAIL.message);
+        }
+        return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
+    }
+
+    /**
+     * 模糊查询
+     *
+     * @param pageNum
+     * @param pageSize
+     * @param clazz
+     * @return
+     */
+    @GetMapping("/{pageNum}/{pageSize}")
+    public ResultBody getStudentByOpr(@PathVariable("pageNum") Integer pageNum, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
+        //分页信息封装Page对象
+        Page<Clazz> page = new Page<>(pageNum, pageSize);
+        //进行查询
+        IPage<Clazz> clazzIPage = clazzService.getClazzPage(page, clazz);
+        if (clazzIPage.getTotal() > 0) {
+            //封装Result返回
+            return ResultBody.ok().data("clazzIPage", clazzIPage).message(CodeConfig.QUERY_SUCCESS.message);
+        }
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+    }
+
+    /**
+     * 根据id查询
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public ResultBody getClazzById(@PathVariable("id") Integer id) {
+
+        Clazz clazzInfo = clazzService.getById(id);
+        if (clazzInfo != null){
+            return ResultBody.ok().data("clazzInfo",clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
+        }
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
 }
