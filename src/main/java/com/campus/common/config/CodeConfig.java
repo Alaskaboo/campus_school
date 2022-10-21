@@ -17,7 +17,7 @@ public enum CodeConfig {
      */
     PIC_UPLOAD_FAIL(6000, "图片上传失败"),
     PIC_UPLOAD_SUCCESS(6001, "图片上传成功"),
-    PIC_DELETE_SUCCESS(6002, "图片上传成功"),
+    PIC_DELETE_SUCCESS(6002, "图片删除成功"),
     PIC_DELETE_FAIL(6003, "图片上传成功"),
     ERROR_MAX_FileUpload(50000, "图片过大大小超过1M"),
     ERROR_REFUSE_FileUpload(50001, "文件类型不符合"),
@@ -32,7 +32,10 @@ public enum CodeConfig {
      * 成功
      */
     SUCCESS(200, "操作成功"),
-
+    SAVE_SUCCESS(200, "添加成功"),
+    SAVE_FAIL(500, "添加失败"),
+    DELETE_SUCCESS(200, "删除成功"),
+    DELETE_FAIL(500, "删除失败"),
     /**
      * 请求
      */

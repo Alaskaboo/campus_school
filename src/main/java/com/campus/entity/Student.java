@@ -43,26 +43,6 @@ public class Student implements Serializable {
     private String sex;
 
     /**
-     * 所属学院
-     */
-    @TableField(value = "college")
-    private String college;
-    /**
-     * 所属年级
-     */
-    @TableField(value = "grade")
-    private String grade;
-    /**
-     * 专业
-     */
-    @TableField(value = "major")
-    private String major;
-    /**
-     * 班级
-     */
-    @TableField(value = "classes")
-    private String classes;
-    /**
      * 寝室
      */
     @TableField(value = "bedroom")

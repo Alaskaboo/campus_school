@@ -66,7 +66,7 @@ public class Menu implements Serializable {
      * 
      */
     @TableField(value = "create_by")
-    private Long createBy;
+    private String createBy;
 
     /**
      * 
@@ -78,7 +78,7 @@ public class Menu implements Serializable {
      * 
      */
     @TableField(value = "update_by")
-    private Long updateBy;
+    private String updateBy;
 
     /**
      * 

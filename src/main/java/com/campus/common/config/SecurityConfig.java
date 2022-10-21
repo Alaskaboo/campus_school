@@ -21,7 +21,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity
 @Configuration
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
-    private static final String[] URL_WHITELIST = {"/campus/register", "/static/**", "/index", "/campus/logout", "/campus/login","/campus/**"};
+    private static final String[] URL_WHITELIST = {"/campus/register", "/static/**", "/index", "/campus/logout", "/campus/login","/**"};
     @Autowired
     private JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter;
     @Autowired

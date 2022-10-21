@@ -4,9 +4,8 @@ package com.campus.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
-import com.campus.entity.Student;
 import com.campus.entity.Teacher;
-import com.campus.service.service.TeacherService;
+import com.campus.service.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

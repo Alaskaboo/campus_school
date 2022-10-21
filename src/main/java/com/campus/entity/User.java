@@ -52,7 +52,7 @@ public class User implements Serializable {
      * 创建人的用户id
      */
     @TableField(value = "create_by")
-    private Long createBy;
+    private String createBy;
 
     /**
      * 创建时间
@@ -64,7 +64,7 @@ public class User implements Serializable {
      * 更新人
      */
     @TableField(value = "update_by")
-    private Long updateBy;
+    private String updateBy;
 
     /**
      * 更新时间

@@ -3,9 +3,9 @@ package com.campus.controller;
 
 import com.campus.common.config.CodeConfig;
 import com.campus.common.config.Constant;
-import com.campus.entity.User;
-import com.campus.service.service.UserService;
 import com.campus.common.utils.ResultBody;
+import com.campus.entity.User;
+import com.campus.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -38,7 +38,7 @@ public class UserController {
     @PutMapping
     public ResultBody updateById(@RequestBody @Valid User user){
         if (user.getId() != null){
-            user.setUpdateBy(user.getId());
+            user.setUpdateBy(user.getAccount());
             user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
             userService.updateById(user);
             return ResultBody.ok().data("user",user).message(CodeConfig.UPDATE_SUCCESS.message);

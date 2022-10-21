@@ -4,8 +4,17 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     password: root
-    url: jdbc:mysql://localhost:3306/campus?characterEncoding=utf-8&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: root
+  profiles:
+    default: default
+  servlet:
+    multipart:
+
+      enabled: true
+      max-file-size: 540MB
+      file-size-threshold: 2KB
+      max-request-size: 215MB
   redis:
     database: 1
     host: 1.14.182.21
@@ -27,3 +36,16 @@ mybatis-plus:
     db-config:
       logic-delete-value: 1
       logic-not-delete-value: 0
+qiniu:
+  # 配置accessKey
+  accessKey: gtBffcRSYsX05dWyMR8dD8RMm73amKkvQTQFrDLm
+  # 配置secretKey
+  secretKey: Iz3jR5Dw3ZrYJh0q03DxWjZLn4PtxWNjQPypMant
+  # 配置空间名称
+  bucket: max-official-website
+  # 配置域名
+  prefix: http://rj2b19qto.bkt.clouddn.com
+file:
+  staticPath: http://localhost:8084
+  staticPatternPath: /images/**
+  uploadFolder: F://upload/

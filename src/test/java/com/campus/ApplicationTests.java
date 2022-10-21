@@ -1,12 +1,13 @@
 package com.campus;
 
 
+import com.campus.entity.Clazz;
 import com.campus.entity.Student;
 import com.campus.entity.User;
+import com.campus.mapper.ClazzMapper;
 import com.campus.mapper.StudentMapper;
 import com.campus.mapper.UserMapper;
 
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,6 +21,8 @@ class ApplicationTests {
     private StudentMapper studentMapper;
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private ClazzMapper classMapper;
 
     @Test
     void contextLoads() {
@@ -41,7 +44,6 @@ class ApplicationTests {
         System.out.println(userMapper.insert(user));
     }
     @Test
-    void contextLoads21() {
-        userMapper.deleteById(2);
+    void contextLoads21(){
     }
 }
