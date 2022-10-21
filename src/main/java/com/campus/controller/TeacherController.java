@@ -2,8 +2,10 @@ package com.campus.controller;
 
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
+import com.campus.entity.Student;
 import com.campus.entity.Teacher;
 import com.campus.service.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,28 +41,31 @@ public class TeacherController {
         }
         return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
     }
+
     /**
      * 查询所有学生
      *
      * @param currentPage
      * @param pageSize
-     * @param student
+     * @param teacher
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
     private ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Teacher teacher) {
+        Page<Teacher> teacherPage = new Page<>(currentPage, pageSize);
         //分页
-        IPage<Teacher> teacherInfo = teacherService.selectTeacherList(currentPage, pageSize, teacher);
+        IPage<Teacher> teacherInfo = teacherService.selectTeacherList(teacherPage, teacher);
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
-        if (currentPage > teacherInfo.getPages()) {
-            teacherInfo = teacherService.selectTeacherList((int) teacherInfo.getPages(), pageSize, teacher);
+        if (teacherInfo.getTotal() > 0) {
+            return ResultBody.ok().data("teacherInfo", teacherInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }
-        return ResultBody.ok().data("teacherInfo", teacherInfo);
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
 
 
     /**
      * 通过ids删除
+     *
      * @param ids
      * @return
      */

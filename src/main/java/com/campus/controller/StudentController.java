@@ -2,6 +2,7 @@ package com.campus.controller;
 
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Student;
@@ -50,13 +51,14 @@ public class StudentController {
      */
     @GetMapping("/{currentPage}/{pageSize}")
     private ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Student student) {
+        Page<Student> studentPage = new Page<>(currentPage, pageSize);
         //分页
-        IPage<Student> studentInfo = studentService.selectStudentList(currentPage, pageSize, student);
+        IPage<Student> studentInfo = studentService.selectStudentList(studentPage, student);
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
-        if (currentPage > studentInfo.getPages()) {
-            studentInfo = studentService.selectStudentList((int) studentInfo.getPages(), pageSize, student);
+        if (studentInfo.getTotal()>0) {
+            return ResultBody.ok().data("studentInfo", studentInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }
-        return ResultBody.ok().data("studentInfo", studentInfo);
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
 
     /**

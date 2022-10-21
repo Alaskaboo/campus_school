@@ -69,15 +69,15 @@ public class ClazzController {
     /**
      * 模糊查询
      *
-     * @param pageNum
+     * @param currentPage
      * @param pageSize
      * @param clazz
      * @return
      */
-    @GetMapping("/{pageNum}/{pageSize}")
-    public ResultBody getStudentByOpr(@PathVariable("pageNum") Integer pageNum, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
+    @GetMapping("/{currentPage}/{pageSize}")
+    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
         //分页信息封装Page对象
-        Page<Clazz> page = new Page<>(pageNum, pageSize);
+        Page<Clazz> page = new Page<>(currentPage, pageSize);
         //进行查询
         IPage<Clazz> clazzIPage = clazzService.getClazzPage(page, clazz);
         if (clazzIPage.getTotal() > 0) {
