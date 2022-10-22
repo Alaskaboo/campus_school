@@ -1,17 +1,21 @@
 package com.campus.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
+import com.campus.entity.Clazz;
 import com.campus.entity.Student;
 import com.campus.entity.Teacher;
+import com.campus.service.ClazzService;
 import com.campus.service.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * <p>
@@ -26,6 +30,9 @@ import java.util.Arrays;
 public class TeacherController {
     @Autowired
     private TeacherService teacherService;
+    @Autowired
+    private ClazzService clazzService;
+
 
     /**
      * 根据用户ID查询权限

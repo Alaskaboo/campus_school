@@ -1,16 +1,21 @@
 package com.campus.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
+import com.campus.entity.Clazz;
 import com.campus.entity.Student;
+import com.campus.service.ClazzService;
+import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * <p>
@@ -25,9 +30,13 @@ import java.util.Arrays;
 public class StudentController {
     @Autowired
     private StudentService studentService;
+    @Autowired
+    private ClazzStudentService clazzStudentService;
+    @Autowired
+    private ClazzService clazzService;
 
     /**
-     * 根据用户ID查询权限
+     * 根据用户ID查询
      *
      * @param id
      * @return
@@ -35,6 +44,9 @@ public class StudentController {
     @GetMapping("/{id}")
     private ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.selectPermsById(id);
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>()
+                .inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
+        studentInfo.setClazzList(clazzInfo);
         if (studentInfo != null) {
             return ResultBody.ok().data("studentInfo", studentInfo);
         }
@@ -54,6 +66,11 @@ public class StudentController {
         Page<Student> studentPage = new Page<>(currentPage, pageSize);
         //分页
         IPage<Student> studentInfo = studentService.selectStudentList(studentPage, student);
+        List<Student> studentList = studentInfo.getRecords();
+        for (Student student1 : studentList) {
+            List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + student1.getId()));
+            student1.setClazzList(clazzList);
+        }
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (studentInfo.getTotal()>0) {
             return ResultBody.ok().data("studentInfo", studentInfo).message(CodeConfig.QUERY_SUCCESS.message);
@@ -71,6 +88,7 @@ public class StudentController {
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
             studentService.removeByIds(Arrays.asList(ids));
+
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error();

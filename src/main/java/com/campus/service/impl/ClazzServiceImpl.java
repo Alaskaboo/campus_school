@@ -71,17 +71,6 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
         return clazzPage;
     }
 
-
-    public void setClazzAndStudent(String clazzNum,String[] studentAccounts) {
-        if (studentAccounts == null || studentAccounts.length >0){
-            for (String studentAccount : studentAccounts) {
-                Map<String, String> map = new HashMap<>();
-                map.put("class_num",clazzNum);
-                map.put("student_account",studentAccount);
-                clazzMapper.setClazzAndStudent(map);
-            }
-        }
-    }
 }
 
 

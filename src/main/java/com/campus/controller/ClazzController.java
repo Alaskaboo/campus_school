@@ -1,15 +1,25 @@
 package com.campus.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
+import com.campus.common.config.RedisConfig;
+import com.campus.common.utils.RedisCache;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
+import com.campus.entity.ClazzStudent;
+import com.campus.entity.Student;
+import com.campus.entity.User;
 import com.campus.service.ClazzService;
+import com.campus.service.ClazzStudentService;
+import com.campus.service.StudentService;
+import com.campus.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * @Author: AlaskaBoo
@@ -20,6 +30,12 @@ import java.util.Arrays;
 public class ClazzController {
     @Autowired
     private ClazzService clazzService;
+    @Autowired
+    private UserService userService;
+    @Autowired
+    private ClazzStudentService clazzStudentService;
+    @Autowired
+    private StudentService studentService;
 
     /**
      * 新增班级
@@ -42,6 +58,7 @@ public class ClazzController {
     public ResultBody deleteClazzByIds(@RequestBody Long[] ids) {
         try {
             clazzService.removeByIds(Arrays.asList(ids));
+            clazzStudentService.remove(new QueryWrapper<ClazzStudent>().in("class_id",ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error().message(CodeConfig.DELETE_FAIL.message);
@@ -79,10 +96,16 @@ public class ClazzController {
         //分页信息封装Page对象
         Page<Clazz> page = new Page<>(currentPage, pageSize);
         //进行查询
-        IPage<Clazz> clazzIPage = clazzService.getClazzPage(page, clazz);
-        if (clazzIPage.getTotal() > 0) {
+        IPage<Clazz> clazzInfo = clazzService.getClazzPage(page, clazz);
+        List<Clazz> clazzList = clazzInfo.getRecords();
+        for (Clazz clazz1 : clazzList) {
+            List<Student> studentList = studentService.list(new QueryWrapper<Student>()
+                    .inSql("id", "select student_id from t_clazz_student where class_id=" + clazz1.getId()));
+            clazz1.setStudentList(studentList);
+        }
+        if (clazzInfo.getTotal() > 0) {
             //封装Result返回
-            return ResultBody.ok().data("clazzIPage", clazzIPage).message(CodeConfig.QUERY_SUCCESS.message);
+            return ResultBody.ok().data("clazzInfo", clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }
         return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
@@ -97,6 +120,9 @@ public class ClazzController {
     public ResultBody getClazzById(@PathVariable("id") Integer id) {
 
         Clazz clazzInfo = clazzService.getById(id);
+        List<Student> studentList = studentService.list(new QueryWrapper<Student>()
+                .inSql("id", "select student_id from t_clazz_student where class_id=" + clazzInfo.getId()));
+        clazzInfo.setStudentList(studentList);
         if (clazzInfo != null){
             return ResultBody.ok().data("clazzInfo",clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }

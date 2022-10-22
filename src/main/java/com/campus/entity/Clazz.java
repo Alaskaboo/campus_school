@@ -75,4 +75,7 @@ public class Clazz implements Serializable {
      */
     @TableField(value = "del_flag")
     private Integer delFlag;
+
+    @TableField(exist = false)
+    private List<Student> studentList;
 }
