@@ -8,6 +8,7 @@ import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
 import com.campus.entity.Student;
+import com.campus.entity.Teacher;
 import com.campus.entity.connection.ClazzStudent;
 import com.campus.service.ClazzService;
 import com.campus.service.StudentService;
@@ -36,6 +37,21 @@ public class StudentController {
     @Autowired
     private ClazzService clazzService;
 
+    /**
+     * 添加或者修改
+     *
+     * @param student
+     * @return
+     */
+    @PostMapping
+    public ResultBody save(@RequestBody Student student) {
+        if (student.getId() == null || student.getId() == -1) {
+            studentService.save(student);
+        } else {
+            studentService.updateById(student);
+        }
+        return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+    }
     /**
      * 根据用户ID查询
      *

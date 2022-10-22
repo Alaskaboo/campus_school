@@ -39,6 +39,7 @@ public class UserController {
     public ResultBody updateById(@RequestBody @Valid User user){
         if (user.getId() != null){
             user.setUpdateBy(user.getAccount());
+            user.setUpdateTime(new Date());
             user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
             userService.updateById(user);
             return ResultBody.ok().data("user",user).message(CodeConfig.UPDATE_SUCCESS.message);

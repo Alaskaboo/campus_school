@@ -37,6 +37,22 @@ public class TeacherController {
     private ClazzTeacherService clazzTeacherService;
 
     /**
+     * 添加或者修改
+     *
+     * @param teacher
+     * @return
+     */
+    @PostMapping
+    public ResultBody save(@RequestBody Teacher teacher) {
+        if (teacher.getId() == null || teacher.getId() == -1) {
+            teacherService.save(teacher);
+        } else {
+            teacherService.updateById(teacher);
+        }
+        return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+    }
+
+    /**
      * 根据用户ID查询权限
      *
      * @param id
@@ -91,7 +107,7 @@ public class TeacherController {
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
             teacherService.removeByIds(Arrays.asList(ids));
-            clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().in("teacher_id",ids));
+            clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().in("teacher_id", ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error();
