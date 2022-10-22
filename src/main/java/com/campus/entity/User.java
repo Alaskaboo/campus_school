@@ -47,6 +47,11 @@ public class User implements Serializable {
      */
     @TableField(value = "status")
     private String status;
+    /**
+     * 更新时间
+     */
+    @TableField(value = "login_time")
+    private Date loginTime;
 
     /**
      * 创建人的用户id

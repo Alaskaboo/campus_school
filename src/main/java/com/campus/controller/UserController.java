@@ -61,4 +61,17 @@ public class UserController {
         return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
     }
 
+    /**
+     * 更新status状态
+     * @param id
+     * @param status
+     * @return
+     */
+    @PutMapping("/updateStatus/{id}/status/{status}")
+    public ResultBody updateStatus(@PathVariable(value = "id")Integer id,@PathVariable(value = "status")String status){
+        User user = userService.getById(id);
+        user.setStatus(status);
+        userService.saveOrUpdate(user);
+        return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+    }
 }
