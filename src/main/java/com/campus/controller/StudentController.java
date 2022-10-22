@@ -8,6 +8,7 @@ import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
 import com.campus.entity.Student;
+import com.campus.entity.connection.ClazzStudent;
 import com.campus.service.ClazzService;
 import com.campus.service.StudentService;
 import com.campus.service.connection.ClazzStudentService;
@@ -44,8 +45,7 @@ public class StudentController {
     @GetMapping("/{id}")
     private ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.selectPermsById(id);
-        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>()
-                .inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
         studentInfo.setClazzList(clazzInfo);
         if (studentInfo != null) {
             return ResultBody.ok().data("studentInfo", studentInfo);
@@ -72,7 +72,7 @@ public class StudentController {
             student1.setClazzList(clazzList);
         }
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
-        if (studentInfo.getTotal()>0) {
+        if (studentInfo.getTotal() > 0) {
             return ResultBody.ok().data("studentInfo", studentInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }
         return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
@@ -88,7 +88,7 @@ public class StudentController {
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
             studentService.removeByIds(Arrays.asList(ids));
-
+            clazzStudentService.remove(new QueryWrapper<ClazzStudent>().in("student_id", ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error();

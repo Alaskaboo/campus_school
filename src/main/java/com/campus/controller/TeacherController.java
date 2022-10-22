@@ -8,8 +8,10 @@ import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
 import com.campus.entity.Teacher;
+import com.campus.entity.connection.ClazzTeacher;
 import com.campus.service.ClazzService;
 import com.campus.service.TeacherService;
+import com.campus.service.connection.ClazzTeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +33,8 @@ public class TeacherController {
     private TeacherService teacherService;
     @Autowired
     private ClazzService clazzService;
-
+    @Autowired
+    private ClazzTeacherService clazzTeacherService;
 
     /**
      * 根据用户ID查询权限
@@ -88,6 +91,7 @@ public class TeacherController {
     public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
         try {
             teacherService.removeByIds(Arrays.asList(ids));
+            clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().in("teacher_id",ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error();
