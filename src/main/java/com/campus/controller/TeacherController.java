@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
-import com.campus.entity.Student;
 import com.campus.entity.Teacher;
 import com.campus.service.ClazzService;
 import com.campus.service.TeacherService;
@@ -43,6 +42,9 @@ public class TeacherController {
     @GetMapping("/{id}")
     public ResultBody selectTeacherById(@PathVariable Long id) {
         Teacher teacherInfo = teacherService.selectTeacherById(id);
+        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>()
+                .inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
+        teacherInfo.setClazzList(clazzList);
         if (teacherInfo != null) {
             return ResultBody.ok().data("teacherInfo", teacherInfo);
         }
@@ -62,6 +64,12 @@ public class TeacherController {
         Page<Teacher> teacherPage = new Page<>(currentPage, pageSize);
         //分页
         IPage<Teacher> teacherInfo = teacherService.selectTeacherList(teacherPage, teacher);
+        List<Teacher> teacherList = teacherInfo.getRecords();
+        for (Teacher teacher1 : teacherList) {
+            List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacher1.getId()));
+            teacher1.setClazzList(clazzList);
+        }
+
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (teacherInfo.getTotal() > 0) {
             return ResultBody.ok().data("teacherInfo", teacherInfo).message(CodeConfig.QUERY_SUCCESS.message);

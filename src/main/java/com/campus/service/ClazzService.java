@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
-import com.campus.entity.User;
 
 /**
  * @author Alaskaboo

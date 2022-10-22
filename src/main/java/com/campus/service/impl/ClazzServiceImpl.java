@@ -1,6 +1,5 @@
 package com.campus.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
@@ -9,22 +8,16 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
-import com.campus.entity.Student;
 import com.campus.entity.User;
+import com.campus.mapper.ClazzMapper;
 import com.campus.mapper.StudentMapper;
 import com.campus.service.ClazzService;
-import com.campus.mapper.ClazzMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * @author Alaskaboo

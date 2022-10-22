@@ -4,12 +4,11 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-
-import lombok.Data;
 
 /**
  * 班级表
@@ -23,8 +22,6 @@ public class Clazz implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    @TableField(exist = false)
-    List<Student> students;
     /**
      *
      */
@@ -78,4 +75,7 @@ public class Clazz implements Serializable {
 
     @TableField(exist = false)
     private List<Student> studentList;
+
+    @TableField(exist = false)
+    private List<Teacher> teacherList;
 }

@@ -9,8 +9,8 @@ import com.campus.common.utils.ResultBody;
 import com.campus.entity.Clazz;
 import com.campus.entity.Student;
 import com.campus.service.ClazzService;
-import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
+import com.campus.service.connection.ClazzStudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
