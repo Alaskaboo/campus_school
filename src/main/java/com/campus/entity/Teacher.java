@@ -68,5 +68,8 @@ public class Teacher implements Serializable {
     private Integer delFlag;
 
     @TableField(exist = false)
+    private List<Clazz> clazzList;
+
+    @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 }

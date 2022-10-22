@@ -23,8 +23,6 @@ public class Clazz implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    @TableField(exist = false)
-    List<Student> students;
     /**
      *
      */
@@ -78,4 +76,7 @@ public class Clazz implements Serializable {
 
     @TableField(exist = false)
     private List<Student> studentList;
+
+    @TableField(exist = false)
+    private List<Teacher> teacherList;
 }
