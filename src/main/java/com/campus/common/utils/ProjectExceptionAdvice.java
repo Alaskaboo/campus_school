@@ -4,6 +4,9 @@ package com.campus.common.utils;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.expression.GeneralCustomException;
 import org.springframework.http.converter.HttpMessageConversionException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.BindException;
 import org.springframework.validation.BindingResult;
@@ -151,4 +154,13 @@ public class ProjectExceptionAdvice {
         String exMessage = ex.getMessage();
         return result(CodeConfig.PARAM_ERROR.code, CodeConfig.PARAM_ERROR.message, exMessage);
     }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    @ResponseBody
+    public Map<String, Object> BadCredentialsException(BadCredentialsException ex) {
+        String exMessage = ex.getMessage();
+        return result(CodeConfig.ERROR_PASSWORD.code, CodeConfig.ERROR_PASSWORD.message, exMessage);
+    }
+
+
 }

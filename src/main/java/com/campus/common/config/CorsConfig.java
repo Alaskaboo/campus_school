@@ -16,11 +16,11 @@ public class CorsConfig implements WebMvcConfigurer {
         registry.addMapping("/**")
                 // 设置允许跨域请求的域名
                 .allowedOriginPatterns("*")
-//                .allowedOrigins("*")
+               // .allowedOrigins("*")
                 // 是否允许cookie
                 .allowCredentials(true)
                 // 设置允许的请求方式
-                .allowedMethods("GET", "POST", "DELETE", "PUT")
+                .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE","OPTIONS")
                 // 设置允许的header属性
                 .allowedHeaders("*")
                 // 跨域允许时间

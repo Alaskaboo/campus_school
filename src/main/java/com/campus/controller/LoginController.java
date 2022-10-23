@@ -25,13 +25,13 @@ public class LoginController {
     @Autowired
     private UserService userService;
 
-    @PostMapping("/login")
+    @PostMapping("/api/login")
     public ResultBody login(@RequestBody User user) {
         //登录
         return loginService.login(user);
     }
 
-    @PostMapping("/logout")
+    @PostMapping("/api/logout")
     public ResultBody logout() {
         return loginService.logout();
     }

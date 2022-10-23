@@ -53,7 +53,7 @@ public enum CodeConfig {
      */
     ERROR_PASSWORD(10010, "用户名或密码错误"),
     DELETE_USER(200, "删除用户成功"),
-
+    NOT_LOGIN(500,"用户未登录"),
     ERROR_Information(10011, "未查询到该信息"),
 
     /**

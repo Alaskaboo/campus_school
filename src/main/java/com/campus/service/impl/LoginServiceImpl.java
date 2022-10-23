@@ -1,6 +1,7 @@
 package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.campus.common.utils.JwtUtil;
 import com.campus.common.utils.RedisCache;
 import com.campus.common.utils.ResultBody;
@@ -8,6 +9,7 @@ import com.campus.entity.LoginUser;
 import com.campus.entity.User;
 import com.campus.mapper.UserMapper;
 import com.campus.service.LoginService;
+import com.campus.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -37,7 +39,8 @@ public class LoginServiceImpl implements LoginService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-
+    @Autowired
+    private UserService userService;
     @Autowired
     private UserMapper userMapper;
 
@@ -49,7 +52,7 @@ public class LoginServiceImpl implements LoginService {
 
         //如果认证没通过，给出对应的提示
         if (Objects.isNull(authenticate)) {
-            return ResultBody.error().data("用户名或密码错误");
+            return ResultBody.error().message("用户名或密码错误");
         }
         //如果认证通过，使用userid生成一个jwt，jwt存入ResultBody进行返回
         LoginUser loginUser = (LoginUser) authenticate.getPrincipal();
@@ -58,7 +61,7 @@ public class LoginServiceImpl implements LoginService {
 
         //将完整信息存入redis userid作为key
         redisCache.setCacheObject("login:" + userid, loginUser);
-
+        userService.update(new UpdateWrapper<User>().set("login_time",new Date()).eq("account",user.getAccount()));
 
         HashMap<String, String> map = new HashMap<>();
         map.put("token", jwt);

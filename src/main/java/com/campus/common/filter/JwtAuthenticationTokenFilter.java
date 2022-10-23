@@ -5,8 +5,11 @@ import com.campus.common.utils.RedisCache;
 import com.campus.entity.LoginUser;
 import io.jsonwebtoken.Claims;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -46,14 +49,14 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
             userid = claims.getSubject();
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("token非法");
+            throw new BadCredentialsException("token非法");
         }
         //从redis中获取用户信息
         String redisKey = "login:" + userid;
         LoginUser loginUser = redisCache.getCacheObject(redisKey); //获取缓存中的用户信息
         if (Objects.isNull(loginUser)) {
             //没有用户信息，直接放行
-            throw new RuntimeException("用户未登陆");
+            throw new AccessDeniedException("用户未登陆");
         }
         //将用户信息存入SecurityContextHolder
         //TODO 获取权限信息封装到Authentication中
