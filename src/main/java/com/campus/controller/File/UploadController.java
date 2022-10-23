@@ -1,4 +1,4 @@
-package com.campus.controller;
+package com.campus.controller.File;
 
 import com.campus.common.config.CodeConfig;
 import com.campus.common.utils.ResultBody;

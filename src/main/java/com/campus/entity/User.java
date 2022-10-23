@@ -54,12 +54,6 @@ public class User implements Serializable {
     private Date loginTime;
 
     /**
-     * 登录时间
-     */
-    @TableField(value = "login_time")
-    private Date loginTime;
-
-    /**
      * 创建人的用户id
      */
     @TableField(value = "create_by")
