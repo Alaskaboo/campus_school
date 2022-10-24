@@ -9,7 +9,9 @@ import java.util.List;
 /**
  * 学生表
  *
+ * @author Alaskaboo
  * @TableName t_student
+ * @since 2022-10-23 14:42:37
  */
 @TableName(value = "t_student")
 @Data

@@ -5,27 +5,22 @@
 <mapper namespace="com.campus.mapper.ClazzMapper">
 
     <resultMap id="BaseResultMap" type="com.campus.entity.Clazz">
-        <id property="id" column="id" jdbcType="INTEGER"/>
-        <result property="school" column="school" jdbcType="VARCHAR"/>
-        <result property="college" column="college" jdbcType="VARCHAR"/>
-        <result property="grade" column="grade" jdbcType="VARCHAR"/>
-        <result property="major" column="major" jdbcType="VARCHAR"/>
-        <result property="classes" column="classes" jdbcType="VARCHAR"/>
-        <result property="classNum" column="class_num" jdbcType="VARCHAR"/>
-        <result property="createBy" column="create_by" jdbcType="BIGINT"/>
-        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-        <result property="delFlag" column="del_flag" jdbcType="INTEGER"/>
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="school" column="school" jdbcType="VARCHAR"/>
+            <result property="college" column="college" jdbcType="VARCHAR"/>
+            <result property="grade" column="grade" jdbcType="VARCHAR"/>
+            <result property="major" column="major" jdbcType="VARCHAR"/>
+            <result property="classes" column="classes" jdbcType="VARCHAR"/>
+            <result property="classNum" column="class_num" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="delFlag" column="del_flag" jdbcType="INTEGER"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id
-        ,school,college,
+        id,school,college,
         grade,major,classes,
         class_num,create_by,create_time,
         del_flag
     </sql>
-    <insert id="setClazzAndStudent" parameterType="hashmap">
-        insert into t_clazz_student(class_num, student_account)
-        values (#{class_num}, #{student_account})
-    </insert>
 </mapper>

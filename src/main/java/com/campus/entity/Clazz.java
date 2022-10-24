@@ -13,7 +13,6 @@ import java.util.List;
 /**
  * 班级表
  *
- * @author Alaskaboo
  * @TableName t_clazz
  */
 @TableName(value = "t_clazz")
@@ -21,7 +20,6 @@ import java.util.List;
 public class Clazz implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
-
     /**
      *
      */
@@ -72,10 +70,8 @@ public class Clazz implements Serializable {
      */
     @TableField(value = "del_flag")
     private Integer delFlag;
-
     @TableField(exist = false)
     private List<Student> studentList;
-
     @TableField(exist = false)
     private List<Teacher> teacherList;
 }

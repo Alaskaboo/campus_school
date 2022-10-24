@@ -5,10 +5,10 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.common.config.CodeConfig;
-import com.campus.common.utils.ResultBody;
+import com.campus.config.CodeConfig;
 import com.campus.entity.Clazz;
-import com.campus.entity.User;
+import com.campus.entity.ResultBody;
+import com.campus.entity.SysUser;
 import com.campus.mapper.ClazzMapper;
 import com.campus.mapper.StudentMapper;
 import com.campus.service.ClazzService;
@@ -21,8 +21,8 @@ import java.util.Date;
 
 /**
  * @author Alaskaboo
- * @description 针对表【t_class(班级表)】的数据库操作Service实现
- * @createDate 2022-10-21 10:39:08
+ * @description 针对表【t_clazz(班级表)】的数据库操作Service实现
+ * @createDate 2022-10-24 11:10:14
  */
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -36,11 +36,11 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
     public ResultBody saveClazz(@RequestBody Clazz clazz) {
         QueryWrapper<Clazz> queryWrapper = new QueryWrapper<>();
         clazz.setCreateTime(new Date());
-        User user = new User();
+        SysUser user = new SysUser();
         clazz.setCreateBy(user.getAccount());
         try {
-            queryWrapper.eq("school",clazz.getSchool()).eq("class_num", clazz.getClassNum());
-            if (clazzMapper.selectCount(queryWrapper)>0) {
+            queryWrapper.eq("school", clazz.getSchool()).eq("class_num", clazz.getClassNum());
+            if (clazzMapper.selectCount(queryWrapper) > 0) {
                 return ResultBody.error().message("注册失败，该班级已经被注册，请重试！").describe("注册失败，该班级已经被注册，请重试！");
             }
             clazzMapper.insert(clazz);
@@ -54,10 +54,11 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
     public IPage<Clazz> getClazzPage(Page<Clazz> page, Clazz clazz) {
         //判断要模糊查询的数据是否为空，在放进条件控制器queryWrapper
         QueryWrapper<Clazz> queryWrapper = new QueryWrapper<>();
-        if (!StringUtils.isEmpty(clazz.getSchool())){
-            queryWrapper.like("school",clazz.getSchool());
-        }if (!StringUtils.isEmpty(clazz.getClassNum())){
-            queryWrapper.like("class_num",clazz.getClassNum());
+        if (!StringUtils.isEmpty(clazz.getSchool())) {
+            queryWrapper.like("school", clazz.getSchool());
+        }
+        if (!StringUtils.isEmpty(clazz.getClassNum())) {
+            queryWrapper.like("class_num", clazz.getClassNum());
         }
         queryWrapper.orderByDesc("id");
         Page<Clazz> clazzPage = baseMapper.selectPage(page, queryWrapper);

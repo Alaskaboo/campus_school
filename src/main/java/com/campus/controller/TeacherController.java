@@ -4,14 +4,14 @@ package com.campus.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.config.CodeConfig;
-import com.campus.common.utils.ResultBody;
+import com.campus.config.CodeConfig;
 import com.campus.entity.Clazz;
+import com.campus.entity.ClazzTeacher;
+import com.campus.entity.ResultBody;
 import com.campus.entity.Teacher;
-import com.campus.entity.connection.ClazzTeacher;
 import com.campus.service.ClazzService;
+import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
-import com.campus.service.connection.ClazzTeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +24,7 @@ import java.util.List;
  * </p>
  *
  * @author Alaskaboo
- * @since 2022-10-07
+ * @since 2022-10-23 14:42:37
  */
 @RestController
 @RequestMapping("/campus/teacher")
@@ -60,9 +60,8 @@ public class TeacherController {
      */
     @GetMapping("/{id}")
     public ResultBody selectTeacherById(@PathVariable Long id) {
-        Teacher teacherInfo = teacherService.selectTeacherById(id);
-        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>()
-                .inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
+        Teacher teacherInfo = teacherService.getById(id);
+        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
         teacherInfo.setClazzList(clazzList);
         if (teacherInfo != null) {
             return ResultBody.ok().data("teacherInfo", teacherInfo);

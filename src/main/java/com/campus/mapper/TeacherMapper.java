@@ -7,30 +7,12 @@ import com.campus.entity.Teacher;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * <p>
- * 教师表 Mapper 接口
- * </p>
- *
  * @author Alaskaboo
- * @since 2022-10-07
+ * @description 针对表【t_teacher(教师表)】的数据库操作Mapper
+ * @createDate 2022-10-24 11:09:59
+ * @Entity com.campus.entity.Teacher
  */
 @Mapper
 public interface TeacherMapper extends BaseMapper<Teacher> {
-    /**
-     * 根据用户ID查询权限
-     *
-     * @param id
-     * @return
-     */
-    Teacher selectTeacherById(Long id);
-
-    /**
-     * 查询所有学生
-     *
-     * @param page
-     * @param queryWrapper
-     * @return
-     */
-    IPage<Teacher> selectTeacherList(IPage<Teacher> page, LambdaQueryWrapper<Teacher> queryWrapper);
 
 }

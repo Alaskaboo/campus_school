@@ -4,33 +4,19 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.Student;
+import com.campus.entity.Teacher;
 
 /**
- * <p>
- * 学生表 服务类
- * </p>
- *
  * @author Alaskaboo
- * @since 2022-10-07
+ * @description 针对表【t_student(学生表)】的数据库操作Service
+ * @createDate 2022-10-24 12:22:31
  */
 public interface StudentService extends IService<Student> {
     /**
-     * 根据用户ID查询权限
-     *
-     * @param id
-     * @return
-     */
-    Student selectPermsById(Long id);
-
-
-    /**
      * 查询所有学生
      *
-     * @param currentPage
-     * @param pageSize
      * @param student
      * @return
      */
     IPage<Student> selectStudentList(Page<Student> page ,Student student);
-
 }

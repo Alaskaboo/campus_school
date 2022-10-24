@@ -4,21 +4,15 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.campus.entity.Clazz;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.Map;
-
 /**
-* @author Alaskaboo
-* @description 针对表【t_class(班级表)】的数据库操作Mapper
-* @createDate 2022-10-21 10:39:08
-* @Entity com.campus.entity.Class
-*/
+ * @author Alaskaboo
+ * @description 针对表【t_clazz(班级表)】的数据库操作Mapper
+ * @createDate 2022-10-24 11:10:14
+ * @Entity com.campus.entity.Clazz
+ */
 @Mapper
 public interface ClazzMapper extends BaseMapper<Clazz> {
-    /**
-     * 插入中间关系表
-     * @param map
-     */
-    void setClazzAndStudent(Map<String, String> map);
+
 }
 
 

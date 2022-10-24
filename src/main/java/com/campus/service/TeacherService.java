@@ -6,31 +6,17 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.Teacher;
 
 /**
- * <p>
- * 教师表 服务类
- * </p>
- *
  * @author Alaskaboo
- * @since 2022-10-07
+ * @description 针对表【t_teacher(教师表)】的数据库操作Service
+ * @createDate 2022-10-24 11:09:59
  */
 public interface TeacherService extends IService<Teacher> {
-    /**
-     * 根据用户ID查询权限
-     *
-     * @param id
-     * @return
-     */
-    Teacher selectTeacherById(Long id);
 
     /**
      * 查询所有学生
-     *
-     * @param currentPage
-     * @param pageSize
+     * @param page
      * @param teacher
      * @return
      */
-
     IPage<Teacher> selectTeacherList(Page<Teacher> page, Teacher teacher);
-
 }

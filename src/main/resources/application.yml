@@ -18,11 +18,12 @@ spring:
   redis:
     database: 1
     host: 1.14.182.21
-    lettuce:
-      pool:
-        max-active: 10
-        max-idle: 10
-        min-idle: 1
+    lettuce: # lettuce redis客户端配置
+      pool: # 连接池配置
+        max-active: 10 # 连接池最大连接数（使用负值表示没有限制） 默认 8
+        max-idle: 10 # 连接池中的最大空闲连接 默认 8
+        max-wait: 200s  # 连接池最大阻塞等待时间（使用负值表示没有限制） 默认 -1
+        min-idle: 1 # 连接池中的最小空闲连接 默认 0
         time-between-eviction-runs: 10s
     password: Max123456
     port: 6379
@@ -36,16 +37,5 @@ mybatis-plus:
     db-config:
       logic-delete-value: 1
       logic-not-delete-value: 0
-qiniu:
-  # 配置accessKey
-  accessKey: gtBffcRSYsX05dWyMR8dD8RMm73amKkvQTQFrDLm
-  # 配置secretKey
-  secretKey: Iz3jR5Dw3ZrYJh0q03DxWjZLn4PtxWNjQPypMant
-  # 配置空间名称
-  bucket: max-official-website
-  # 配置域名
-  prefix: http://rj2b19qto.bkt.clouddn.com
-file:
-  staticPath: http://localhost:8084
-  staticPatternPath: /images/**
-  uploadFolder: F://upload/
+      id-type: auto
+avatarImagesFilePath: D:\userAvatar
