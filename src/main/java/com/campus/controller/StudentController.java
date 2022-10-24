@@ -6,15 +6,16 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
-import com.campus.entity.*;
+import com.campus.entity.Clazz;
+import com.campus.entity.ClazzStudent;
+import com.campus.entity.ResultBody;
+import com.campus.entity.Student;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import com.campus.util.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,11 +30,11 @@ import java.util.List;
  * @since 2022-10-07
  */
 @RestController
-@Transactional
 @RequestMapping("/campus/student")
 public class StudentController {
     @Autowired
     private StudentService studentService;
+
     @Autowired
     private RedisUtil redisUtil;
     @Autowired
@@ -63,10 +64,10 @@ public class StudentController {
      * @return
      */
     @GetMapping("/{id}")
-    public ResultBody selectStudentById(@PathVariable Long id) {
+    private ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.getById(id);
-        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
-        studentInfo.setClazzList(clazzList);
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
+        studentInfo.setClazzList(clazzInfo);
         if (studentInfo != null) {
             return ResultBody.ok().data("studentInfo", studentInfo);
         }
@@ -115,6 +116,7 @@ public class StudentController {
         }
         return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
     }
+
     /**
      * 更新学生班级信息
      * @param id
@@ -123,8 +125,8 @@ public class StudentController {
      */
 
     @PostMapping("/updateStudentClazzIds/{id}")
-//    @PreAuthorize("hasAuthority('system:student:edit')")
-    public ResultBody updateStudents(@PathVariable(value = "id")Long id,@RequestBody Long[] clazzIds){
+    //    @PreAuthorize("hasAuthority('system:student:edit')")
+    public ResultBody updateStudents(@PathVariable(value = "id")Long id, @RequestBody Long[] clazzIds){
         List<ClazzStudent> clazzStudentList=new ArrayList<>();
         Arrays.stream(clazzIds).forEach(clazzId->{
             ClazzStudent clazzStudent=new ClazzStudent();
@@ -137,4 +139,5 @@ public class StudentController {
         redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok().data("clazzStudentList",clazzStudentList);
     }
+
 }
