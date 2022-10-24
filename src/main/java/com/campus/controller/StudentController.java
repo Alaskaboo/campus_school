@@ -14,12 +14,14 @@ import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import com.campus.util.RedisUtil;
+import org.apache.ibatis.annotations.Update;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -57,6 +59,7 @@ public class StudentController {
         }
         return ResultBody.ok().message(CodeConfig.SUCCESS.message);
     }
+
     /**
      * 根据用户ID查询
      *
@@ -119,6 +122,7 @@ public class StudentController {
 
     /**
      * 更新学生班级信息
+     *
      * @param id
      * @param clazzIds
      * @return
@@ -126,18 +130,45 @@ public class StudentController {
 
     @PostMapping("/updateStudentClazzIds/{id}")
     //    @PreAuthorize("hasAuthority('system:student:edit')")
-    public ResultBody updateStudents(@PathVariable(value = "id")Long id, @RequestBody Long[] clazzIds){
-        List<ClazzStudent> clazzStudentList=new ArrayList<>();
-        Arrays.stream(clazzIds).forEach(clazzId->{
-            ClazzStudent clazzStudent=new ClazzStudent();
+    public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] clazzIds) {
+        List<ClazzStudent> clazzStudentList = new ArrayList<>();
+        Arrays.stream(clazzIds).forEach(clazzId -> {
+            ClazzStudent clazzStudent = new ClazzStudent();
             clazzStudent.setClassId(clazzId);
             clazzStudent.setStudentId(id);
             clazzStudentList.add(clazzStudent);
         });
-        clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("student_id",id));
+        clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("student_id", id));
         clazzStudentService.saveBatch(clazzStudentList);
         redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
-        return ResultBody.ok().data("clazzStudentList",clazzStudentList);
+        return ResultBody.ok().data("clazzStudentList", clazzStudentList);
     }
 
+    @PostMapping("/join/{id}")
+    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, @RequestBody String school, @RequestBody String classNum) {
+        System.out.println("--------------------------------------------------");
+        Student student = studentService.getById(id);
+        List<Clazz> clazzList = clazzService.list();
+        List<Integer> collect = clazzList.stream().map(Clazz::getId).collect(Collectors.toList());
+        System.out.println(collect);
+        List<Clazz> schoolList = clazzService.list(new QueryWrapper<Clazz>().inSql("school", "select school from t_clazz"));
+        List<Clazz> classNumList = clazzService.list(new QueryWrapper<Clazz>().inSql("class_num", "select class_num from t_clazz"));
+        List<ClazzStudent> clazzStudentList = new ArrayList<>();
+        for (Clazz school1 : schoolList) {
+            for (Clazz clazzNum : classNumList) {
+                if (school1.getSchool().equals(school) && clazzNum.getClassNum().equals(classNum)) {
+                    ClazzStudent clazzStudent = new ClazzStudent();
+                    clazzStudent.setStudentId(id);
+                    clazzStudent.setClassId(Long.valueOf(clazzNum.getId()));
+                    clazzStudentList.add(clazzStudent);
+                    break;
+                }
+            }
+        }
+        if (clazzStudentList.size() >0){
+            clazzStudentService.saveBatch(clazzStudentList);
+            return ResultBody.ok().data("clazzStudentList", clazzStudentList);
+        }
+        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
+    }
 }
