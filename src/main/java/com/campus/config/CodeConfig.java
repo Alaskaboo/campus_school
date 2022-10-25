@@ -23,21 +23,40 @@ public enum CodeConfig {
     /**
      * 成功
      */
-    SUCCESS(200, "操作成功"), QUERY_SUCCESS(200, "查询成功"), QUERY_FAIL(500, "未查询到该信息"), UPDATE_SUCCESS(200, "更新成功"), UPDATE_FAIL(500, "更新失败"), SAVE_SUCCESS(200, "添加成功"), SAVE_FAIL(500, "添加失败"), DELETE_SUCCESS(200, "删除成功"), DELETE_FAIL(500, "删除失败"),
+    SUCCESS(200, "操作成功"),
+    QUERY_SUCCESS(200, "查询成功"),
+    QUERY_FAIL(500, "未查询到该信息"),
+    UPDATE_SUCCESS(200, "更新成功"),
+    UPDATE_FAIL(500, "更新失败"),
+    SAVE_SUCCESS(200, "添加成功"),
+    SAVE_FAIL(500, "添加失败"),
+    DELETE_SUCCESS(200, "删除成功"),
+    DELETE_FAIL(500, "删除失败"),
     /**
      * 请求
      */
-    FUNCTION_NOT_OPEN(400, "功能未开放"), ACCESS_LIMIT(401, "请求次数频繁"), ERROR_REQUEST_TYPE(405, "请求方法出错，请重试"), SERVER_BUSY(500, "服务器繁忙,请重试"),
+    FUNCTION_NOT_OPEN(400, "功能未开放"),
+    ACCESS_LIMIT(401, "请求次数频繁"),
+    ERROR_REQUEST_TYPE(405, "请求方法出错，请重试"),
+    SERVER_BUSY(500, "服务器繁忙,请重试"),
 
     /**
      * 账号
      */
-    ERROR_PASSWORD(10010, "用户名或密码错误"), DELETE_USER(200, "删除用户成功"), NOT_LOGIN(500, "用户未登录"), ERROR_Information(10011, "未查询到该信息"),
+    ERROR_PASSWORD(10010, "用户名或密码错误"),
+    DELETE_USER(200, "删除用户成功"),
+    NOT_LOGIN(500, "用户未登录"),
+    ERROR_Information(10011, "未查询到该信息"),
+    JOIN_FAIL(500, "你已经加入班级，无需重复添加"),
+    Clazz_NOTFOUND(500, "该班级不存在"),
 
     /**
      * 序列化
      */
-    ERROR_SERIALIZE(10012, "序列化失败"), ERROR_DESERIALIZE(10013, "反序列化失败"), ERROR_USER_EXISTS(10014, "已存在账号信息"), ERROR_REPORT(10016, "你已经举报过了"),
+    ERROR_SERIALIZE(10012, "序列化失败"),
+    ERROR_DESERIALIZE(10013, "反序列化失败"),
+    ERROR_USER_EXISTS(10014, "已存在账号信息"),
+    ERROR_REPORT(10016, "你已经举报过了"),
 
     /**
      * 缓存服务器异常

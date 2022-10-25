@@ -145,30 +145,23 @@ public class StudentController {
     }
 
     @PostMapping("/join/{id}")
-    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, @RequestBody String school, @RequestBody String classNum) {
-        System.out.println("--------------------------------------------------");
-        Student student = studentService.getById(id);
-        List<Clazz> clazzList = clazzService.list();
-        List<Integer> collect = clazzList.stream().map(Clazz::getId).collect(Collectors.toList());
-        System.out.println(collect);
-        List<Clazz> schoolList = clazzService.list(new QueryWrapper<Clazz>().inSql("school", "select school from t_clazz"));
-        List<Clazz> classNumList = clazzService.list(new QueryWrapper<Clazz>().inSql("class_num", "select class_num from t_clazz"));
-        List<ClazzStudent> clazzStudentList = new ArrayList<>();
-        for (Clazz school1 : schoolList) {
-            for (Clazz clazzNum : classNumList) {
-                if (school1.getSchool().equals(school) && clazzNum.getClassNum().equals(classNum)) {
-                    ClazzStudent clazzStudent = new ClazzStudent();
-                    clazzStudent.setStudentId(id);
-                    clazzStudent.setClassId(Long.valueOf(clazzNum.getId()));
-                    clazzStudentList.add(clazzStudent);
-                    break;
-                }
-            }
+    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, String classNum) {
+        // 1. 通过school和classNum确定唯一数据
+        Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();
+        //数据库无数据
+        if (clazz == null) {
+            return ResultBody.error().message(CodeConfig.Clazz_NOTFOUND.message);
         }
-        if (clazzStudentList.size() >0){
-            clazzStudentService.saveBatch(clazzStudentList);
-            return ResultBody.ok().data("clazzStudentList", clazzStudentList);
+        // 2.比较用户输入和Clazz数据库表
+        Long count = clazzStudentService.lambdaQuery().eq(ClazzStudent::getStudentId, id).eq(ClazzStudent::getClassId, clazz.getId()).count();
+        if (count > 0) {
+            return ResultBody.error().message(CodeConfig.JOIN_FAIL.message);
         }
-        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
+        //校验成功写入数据库
+        ClazzStudent clazzStudent = new ClazzStudent()
+                .setStudentId(id)
+                .setClassId(Long.valueOf(clazz.getId()));
+       clazzStudentService.save(clazzStudent);
+       return ResultBody.ok().data("clazzStudent",clazzStudent);
     }
 }
