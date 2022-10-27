@@ -1,9 +1,8 @@
 package com.campus.controller;
 
-import com.campus.entity.Honor;
-import com.campus.entity.HonorStudent;
-import com.campus.entity.ResultBody;
-import com.campus.entity.Student;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.campus.config.CodeConfig;
+import com.campus.entity.*;
 import com.campus.service.HonorService;
 import com.campus.service.HonorStudentService;
 import com.campus.service.StudentService;
@@ -11,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * @Author: AlaskaBoo
@@ -27,6 +27,13 @@ public class HonorController {
     @Autowired
     private HonorService honorService;
 
+    /**
+     * 添加荣誉
+     *
+     * @param id
+     * @param honor
+     * @return
+     */
     @PostMapping("/{id}")
     public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor) {
         //1.保存荣誉
@@ -38,7 +45,24 @@ public class HonorController {
         honorStudent.setStudentId(id);
         //3.写入数据库
         honorStudentService.save(honorStudent);
-        return ResultBody.ok().data("honorStudent",honorStudent).data("honor",honor);
+        return ResultBody.ok().data("honorStudent", honorStudent).data("honor", honor);
+    }
+
+    /**
+     * 根据学生查询荣誉
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/user/{id}")
+    public ResultBody selectTeacherById(@PathVariable Long id) {
+        Student studentInfo = studentService.getById(id);
+        List<Honor> honorList = honorService.list(new QueryWrapper<Honor>().inSql("id", "select honor_id from t_honor_student where student_id=" + studentInfo.getId()));
+        studentInfo.setHonorList(honorList);
+        if (studentInfo != null) {
+            return ResultBody.ok().data("studentInfo", studentInfo);
+        }
+        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
     }
 
 }
