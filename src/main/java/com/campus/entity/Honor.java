@@ -1,0 +1,75 @@
+package com.campus.entity;
+
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import java.io.Serializable;
+import java.util.Date;
+import lombok.Data;
+
+/**
+ * 
+ * @author Alaskaboo
+ * @TableName t_honor
+ */
+@TableName(value ="t_honor")
+@Data
+public class Honor implements Serializable {
+    /**
+     * 
+     */
+    @TableId(value = "Id", type = IdType.AUTO)
+    private Integer id;
+
+    /**
+     * 奖项名
+     */
+    @TableField(value = "award")
+    private String award;
+
+    /**
+     * 获奖类别
+     */
+    @TableField(value = "award_category")
+    private String awardCategory;
+
+    /**
+     * 获奖等级
+     */
+    @TableField(value = "award_level")
+    private String awardLevel;
+
+    /**
+     * 获奖分值
+     */
+    @TableField(value = "award_score")
+    private Integer awardScore;
+
+    /**
+     * 获奖时间
+     */
+    @TableField(value = "award_time")
+    private Date awardTime;
+
+    /**
+     * 图片路径
+     */
+    @TableField(value = "img")
+    private String img;
+
+    /**
+     * 上传时间
+     */
+    @TableField(value = "upload_time")
+    private Date uploadTime;
+
+    /**
+     * 是否删除
+     */
+    @TableField(value = "del_flag")
+    private String delFlag;
+
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
+}

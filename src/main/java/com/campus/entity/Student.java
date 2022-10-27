@@ -82,4 +82,7 @@ public class Student implements Serializable {
 
     @TableField(exist = false)
     private List<Clazz> clazzList;
+
+    @TableField(exist = false)
+    private List<Honor> honorList;
 }

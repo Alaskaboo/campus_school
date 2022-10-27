@@ -155,10 +155,10 @@ public class StudentController {
             return ResultBody.error().message(CodeConfig.JOIN_FAIL.message);
         }
         //校验成功写入数据库
-        ClazzStudent clazzStudent = new ClazzStudent()
-                .setStudentId(id)
-                .setClassId(Long.valueOf(clazz.getId()));
-       clazzStudentService.save(clazzStudent);
+        ClazzStudent clazzStudent = new ClazzStudent();
+        clazzStudent.setStudentId(id);
+        clazzStudent.setClassId(Long.valueOf(clazz.getId()));
+        clazzStudentService.save(clazzStudent);
        return ResultBody.ok().data("clazzStudent",clazzStudent);
     }
 }
