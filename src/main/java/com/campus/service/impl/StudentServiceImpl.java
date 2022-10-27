@@ -18,9 +18,6 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> implements StudentService {
-    @Autowired
-    private StudentMapper studentMapper;
-
 
     /**
      * 查询所有学生

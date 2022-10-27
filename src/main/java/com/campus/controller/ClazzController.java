@@ -22,7 +22,7 @@ import java.util.List;
  **/
 @RestController
 @Transactional
-@RequestMapping("/campus/clazz")
+@RequestMapping("/api/clazz")
 public class ClazzController {
     @Autowired
     private ClazzService clazzService;

@@ -25,17 +25,11 @@ import java.util.Map;
  * @since 2022-10-23 14:42:37
  */
 @RestController
-@RequestMapping("/sys/menu")
+@RequestMapping("/api/menu")
 public class SysMenuController {
 
     @Autowired
     private SysMenuService sysMenuService;
-
-    @Autowired
-    private SysUserService sysUserService;
-
-    @Autowired
-    private SysRoleService sysRoleService;
 
     @Autowired
     private RedisUtil redisUtil;

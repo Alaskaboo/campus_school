@@ -26,14 +26,12 @@ import java.util.*;
  * @since 2022-10-23 14:42:37
  **/
 @RestController
-@RequestMapping("/campus/user")
+@RequestMapping("/api/user")
 public class SysUserController {
     @Autowired
     BCryptPasswordEncoder bCryptPasswordEncoder;
     @Autowired
     private SysUserService sysUserService;
-    @Autowired
-    private SysRoleService sysRoleService;
     @Autowired
     private SysUserRoleService sysUserRoleService;
     @Autowired

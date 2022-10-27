@@ -27,7 +27,7 @@ import java.util.List;
  * @since 2022-10-23 14:42:37
  */
 @RestController
-@RequestMapping("/campus/teacher")
+@RequestMapping("/api/teacher")
 public class TeacherController {
     @Autowired
     private TeacherService teacherService;

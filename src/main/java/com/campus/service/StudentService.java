@@ -15,8 +15,9 @@ public interface StudentService extends IService<Student> {
     /**
      * 查询所有学生
      *
+     * @param page
      * @param student
      * @return
      */
-    IPage<Student> selectStudentList(Page<Student> page ,Student student);
+    IPage<Student> selectStudentList(Page<Student> page, Student student);
 }

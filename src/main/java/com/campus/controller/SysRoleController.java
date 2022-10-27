@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * @since 2022-10-23 14:42:37
  */
 @RestController
-@RequestMapping("/campus/role")
+@RequestMapping("/api/role")
 public class SysRoleController {
 
     @Autowired

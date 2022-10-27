@@ -19,9 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-import java.util.function.Consumer;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -32,7 +29,7 @@ import java.util.stream.Collectors;
  * @since 2022-10-07
  */
 @RestController
-@RequestMapping("/campus/student")
+@RequestMapping("/api/student")
 public class StudentController {
     @Autowired
     private StudentService studentService;
