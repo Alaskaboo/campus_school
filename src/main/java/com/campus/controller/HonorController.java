@@ -37,7 +37,7 @@ public class HonorController {
      * @return
      */
     @PostMapping("/{id}")
-    public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor,@RequestParam("imgFile") MultipartFile imgFile) {
+    public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor) {
         //1.保存荣誉
         honor.setUploadTime(new Date());
         honorService.save(honor);

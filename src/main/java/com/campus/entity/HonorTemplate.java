@@ -17,7 +17,7 @@ public class HonorTemplate implements Serializable {
     /**
      * 
      */
-    @TableId(value = "Id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
     /**
