@@ -2,12 +2,14 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.config.CodeConfig;
+import com.campus.config.FileUtil;
 import com.campus.entity.*;
 import com.campus.service.HonorService;
 import com.campus.service.HonorStudentService;
 import com.campus.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 import java.util.List;
@@ -35,7 +37,7 @@ public class HonorController {
      * @return
      */
     @PostMapping("/{id}")
-    public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor) {
+    public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor,@RequestParam("imgFile") MultipartFile imgFile) {
         //1.保存荣誉
         honor.setUploadTime(new Date());
         honorService.save(honor);
@@ -65,4 +67,13 @@ public class HonorController {
         return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
     }
 
+    @PutMapping
+    public ResultBody updateHonor(@RequestBody Honor honor) {
+        if (honor.getId() != null) {
+            honorService.updateById(honor);
+        } else {
+            return ResultBody.error(CodeConfig.ERROR_Information);
+        }
+        return ResultBody.ok().data("honor", honor);
+    }
 }

@@ -10,7 +10,6 @@ spring:
     default: default
   servlet:
     multipart:
-
       enabled: true
       max-file-size: 540MB
       file-size-threshold: 2KB
@@ -38,4 +37,13 @@ mybatis-plus:
       logic-delete-value: 1
       logic-not-delete-value: 0
       id-type: auto
-avatarImagesFilePath: D:\userAvatar
+
+qiniu:
+  # 配置accessKey
+  accessKey: gtBffcRSYsX05dWyMR8dD8RMm73amKkvQTQFrDLm
+  # 配置secretKey
+  secretKey: Iz3jR5Dw3ZrYJh0q03DxWjZLn4PtxWNjQPypMant
+  # 配置空间名称
+  bucket: campus-alaskaboo
+  # 配置域名
+  prefix: http://qny.alaskaboo.cn

@@ -19,7 +19,7 @@ public class Honor implements Serializable {
     /**
      * 
      */
-    @TableId(value = "Id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
     /**
@@ -52,17 +52,17 @@ public class Honor implements Serializable {
     @TableField(value = "award_time")
     private Date awardTime;
 
-    /**
-     * 图片路径
-     */
-    @TableField(value = "img")
-    private String img;
 
     /**
      * 上传时间
      */
     @TableField(value = "upload_time")
     private Date uploadTime;
+    /**
+     * 更新时间
+     */
+    @TableField(value = "update_time")
+    private Date updateTime;
 
     /**
      * 是否删除

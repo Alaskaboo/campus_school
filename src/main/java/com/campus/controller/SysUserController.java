@@ -37,9 +37,6 @@ public class SysUserController {
     @Autowired
     private RedisUtil redisUtil;
 
-    @Value("${avatarImagesFilePath}")
-    private String avatarImagesFilePath;
-
     @GetMapping("/info")
     @PreAuthorize("hasAuthority('system:user:query')")
     public ResultBody userInfo(Principal principal) {
