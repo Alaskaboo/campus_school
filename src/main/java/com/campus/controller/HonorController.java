@@ -4,15 +4,16 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.config.CodeConfig;
 import com.campus.config.FileUtil;
 import com.campus.entity.*;
-import com.campus.service.HonorService;
-import com.campus.service.HonorStudentService;
-import com.campus.service.StudentService;
+import com.campus.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * @Author: AlaskaBoo
@@ -20,14 +21,22 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/api/honor")
+@Transactional
 public class HonorController {
-
+@Autowired
+private HonorFileService honorFileService;
     @Autowired
     private StudentService studentService;
     @Autowired
     private HonorStudentService honorStudentService;
     @Autowired
     private HonorService honorService;
+    @Autowired
+    private FileService fileService;
+    @Autowired
+    private UploadService uploadService;
+    @Value("${qiniu.prefix}")
+    private String prefix;
 
     /**
      * 添加荣誉
@@ -75,5 +84,66 @@ public class HonorController {
             return ResultBody.error(CodeConfig.ERROR_Information);
         }
         return ResultBody.ok().data("honor", honor);
+    }
+
+    @PostMapping("/upload/{id}")
+    public ResultBody upload(@PathVariable Long id,@RequestParam("file") MultipartFile multipartFile, String remark) {
+        //获取原始文件名
+        String originalFilename = multipartFile.getOriginalFilename();
+        int lastIndexOf = originalFilename.lastIndexOf(".");
+        long fileSize = multipartFile.getSize();
+        //获取文件后缀
+        String suffix = originalFilename.substring(lastIndexOf + 1);
+        //使用UUID随机产生文件名称，防止同名文件覆盖
+        String uuid = UUID.randomUUID().toString();
+        String fileName = uuid + "." + suffix;
+        try {
+            uploadService.upload2Qiniu(multipartFile.getBytes(), fileName);
+            String Url = prefix + fileName;
+            com.campus.entity.File file = new File();
+            //数据落库
+            file.setUuidName(uuid);
+            file.setUploadTime(new Date());
+            file.setOldFilename(originalFilename);
+            file.setNewFilename(fileName);
+            file.setSize(fileSize);
+            file.setPath(Url);
+            file.setType(suffix);
+            file.setRemark(remark);
+            fileService.save(file);
+
+            File fileInfo = fileService.lambdaQuery().in(File::getUuidName, uuid).one();
+            HonorFile honorFile = new HonorFile();
+            honorFile.setFileId(Long.valueOf(fileInfo.getId()));
+            honorFile.setHonorId(id);
+            honorFileService.save(honorFile);
+
+            return ResultBody.ok().data("url", prefix + fileName).data("honorFile",honorFile).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
+        } catch (Exception e) {
+            e.printStackTrace();
+            //图片上传失败
+            return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+        }
+
+    }
+
+    /**
+     * 删除荣誉图片
+     *
+     * @param fileName
+     * @return
+     */
+    @DeleteMapping("/delete")
+    public ResultBody deleteImg(@PathVariable Long id,@RequestParam("file") String[] fileName) {
+
+        try {
+            fileService.remove(new QueryWrapper<File>().in("new_filename", (Object) fileName));
+            uploadService.deleteFileFromQiniu(fileName);
+        } catch (Exception e) {
+            e.printStackTrace();
+            //图片删除失败
+            return ResultBody.error().message(CodeConfig.PIC_DELETE_FAIL.message);
+        }
+        return ResultBody.ok().data("url", prefix + fileName).message(CodeConfig.PIC_DELETE_FAIL.message);
     }
 }
