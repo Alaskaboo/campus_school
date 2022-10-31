@@ -123,7 +123,6 @@ public class ClazzController {
 
         Clazz clazzInfo = clazzService.getById(id);
         List<Student> studentList = studentService.list(new QueryWrapper<Student>().inSql("id", "select student_id from t_clazz_student where class_id=" + clazzInfo.getId()));
-        clazzInfo.setStudentList(studentList);
         List<Teacher> teacherList = teacherService.list(new QueryWrapper<Teacher>().inSql("id", "select teacher_id from t_clazz_teacher where class_id=" + clazzInfo.getId()));
         clazzInfo.setStudentList(studentList);
         clazzInfo.setTeacherList(teacherList);

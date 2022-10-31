@@ -6,13 +6,17 @@ import com.campus.config.CodeConfig;
 import com.campus.config.FileUtil;
 import com.campus.entity.*;
 import com.campus.service.*;
+import com.campus.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @Author: AlaskaBoo
@@ -34,6 +38,10 @@ public class HonorController {
     private FileService fileService;
     @Autowired
     private UploadService uploadService;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
+
     @Value("${qiniu.prefix}")
     private String prefix;
 
@@ -64,15 +72,40 @@ public class HonorController {
      * @param id
      * @return
      */
-    @GetMapping("/user/{id}")
+    @GetMapping("/student/{id}")
     public ResultBody selectTeacherById(@PathVariable Long id) {
+        //1.获取学生信息
         Student studentInfo = studentService.getById(id);
-        List<Honor> honorList = honorService.list(new QueryWrapper<Honor>().inSql("id", "select honor_id from t_honor_student where student_id=" + studentInfo.getId()));
-        studentInfo.setHonorList(honorList);
-        if (studentInfo != null) {
-            return ResultBody.ok().data("studentInfo", studentInfo);
+        if ((studentInfo == null)){
+            return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
-        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
+        //2.获取学生荣誉
+        List<Honor> honorList = honorService.list(new QueryWrapper<Honor>().inSql("id", "select honor_id from t_honor_student where student_id=" + studentInfo.getId()));
+//        Map<Integer, Honor> honorMap = honorList.stream().collect(Collectors.toMap(Honor::getId, honor -> honor));
+//        Set<Integer> ids = honorMap.keySet();
+//        //3.获取荣誉图片id
+//        List<Long> fileIdList = honorFileService
+//                .lambdaQuery().in(!ids.isEmpty(), HonorFile::getHonorId, ids)
+//                .list()
+//                .stream()
+//                .map(HonorFile::getFileId)
+//                .collect(Collectors.toList());
+//        // 4. 根据id查询所有文件
+//        List<File> fileList = fileService.listByIds(fileIdList);
+//        // 5. 将文件和荣誉进行整合
+//        fileList.forEach(file -> {
+//
+//        });
+        honorList.forEach(honor -> {
+            List<File> fileList = fileService
+                    .list(new QueryWrapper<File>()
+                            .inSql("id", "select file_id  from t_honor_file where honor_id="
+                                    + honor.getId()));
+            honor.setFileList(fileList);
+        });
+
+        studentInfo.setHonorList(honorList);
+        return ResultBody.ok().data("studentInfo", studentInfo);
     }
 
     /**
