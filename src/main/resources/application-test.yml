@@ -1,0 +1,51 @@
+server:
+  port: 8081
+spring:
+  config:
+    activate:
+      on-profile:
+        - test
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: root
+    url: jdbc:mysql://localhost:3306/test?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 540MB
+      file-size-threshold: 2KB
+      max-request-size: 215MB
+  redis:
+    database: 1
+    host: 1.14.182.21
+    lettuce: # lettuce redis客户端配置
+      pool: # 连接池配置
+        max-active: 10 # 连接池最大连接数（使用负值表示没有限制） 默认 8
+        max-idle: 10 # 连接池中的最大空闲连接 默认 8
+        max-wait: 200s  # 连接池最大阻塞等待时间（使用负值表示没有限制） 默认 -1
+        min-idle: 1 # 连接池中的最小空闲连接 默认 0
+        time-between-eviction-runs: 10s
+    password: Max123456
+    port: 6379
+    jackson:
+      default-property-inclusion: non_null # JSON处理时忽略非空字段
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+
+qiniu:
+  # 配置accessKey
+  accessKey: gtBffcRSYsX05dWyMR8dD8RMm73amKkvQTQFrDLm
+  # 配置secretKey
+  secretKey: Iz3jR5Dw3ZrYJh0q03DxWjZLn4PtxWNjQPypMant
+  # 配置空间名称
+  bucket: campus-alaskaboo
+  # 配置域名
+  prefix: http://qny.alaskaboo.cn
