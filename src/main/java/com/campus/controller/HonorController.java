@@ -114,9 +114,10 @@ public class HonorController {
      * @param honor
      * @return
      */
-    @PutMapping
+    @PutMapping("/{id}")
     public ResultBody updateHonor(@RequestBody Honor honor) {
         if (honor.getId() != null) {
+            honor.setUpdateTime(new Date());
             honorService.updateById(honor);
         } else {
             return ResultBody.error(CodeConfig.ERROR_Information);
