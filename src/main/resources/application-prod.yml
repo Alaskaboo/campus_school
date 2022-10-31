@@ -1,13 +1,15 @@
 server:
   port: 8082
 spring:
+  config:
+    activate:
+      on-profile:
+        - prod
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     password: Max123456
     url: jdbc:mysql://1.14.182.21:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: root
-  profiles:
-    default: default
   servlet:
     multipart:
       enabled: true
