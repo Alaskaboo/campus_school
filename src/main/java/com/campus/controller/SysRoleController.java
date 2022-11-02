@@ -45,7 +45,7 @@ public class SysRoleController {
     private RedisUtil redisUtil;
 
     @GetMapping("/listAll")
-    @PreAuthorize("hasAuthority('system:role:query')")
+
     public ResultBody listAll() {
         Map<String, Object> resultMap = new HashMap<>();
         List<SysRole> roleList = sysRoleService.list();
@@ -60,7 +60,7 @@ public class SysRoleController {
      * @return
      */
     @PostMapping("/list")
-    @PreAuthorize("hasAuthority('system:role:query')")
+
     public ResultBody list(@RequestBody PageBean pageBean) {
         System.out.println("pageBean:" + pageBean);
         String query = pageBean.getQuery().trim();
@@ -79,7 +79,6 @@ public class SysRoleController {
      * @return
      */
     @PostMapping("/save")
-    @PreAuthorize("hasAuthority('system:role:add')" + "||" + "hasAuthority('system:role:edit')")
     public ResultBody save(@RequestBody @Valid SysRole sysRole) {
         if (sysRole.getId() == null || sysRole.getId() == -1) {
             sysRole.setCreateTime(new Date());
@@ -99,7 +98,6 @@ public class SysRoleController {
      * @return
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('system:role:query')")
     public ResultBody findById(@PathVariable(value = "id") Integer id) {
         SysRole sysRole = sysRoleService.getById(id);
         Map<String, Object> map = new HashMap<>();
@@ -115,7 +113,6 @@ public class SysRoleController {
      */
     @Transactional
     @PostMapping("/delete")
-    @PreAuthorize("hasAuthority('system:role:delete')")
     public ResultBody delete(@RequestBody Long[] ids) {
         sysRoleService.removeByIds(Arrays.asList(ids));
         sysUserRoleService.remove(new QueryWrapper<SysUserRole>().in("role_id", ids));
@@ -130,7 +127,6 @@ public class SysRoleController {
      * @return
      */
     @GetMapping("/menus/{id}")
-    @PreAuthorize("hasAuthority('system:role:query')")
     public ResultBody menus(@PathVariable(value = "id") Integer id) {
         List<SysRoleMenu> roleMenuList = sysRoleMenuService.list(new QueryWrapper<SysRoleMenu>().eq("role_id", id));
         List<Long> menuIdList = roleMenuList.stream().map(SysRoleMenu::getMenuId).collect(Collectors.toList());
@@ -146,7 +142,6 @@ public class SysRoleController {
      */
     @Transactional
     @PostMapping("/updateMenus/{id}")
-    @PreAuthorize("hasAuthority('system:role:edit')")
     public ResultBody updateMenus(@PathVariable(value = "id") Long id, @RequestBody Long[] menuIds) {
         List<SysRoleMenu> sysRoleMenuList = new ArrayList<>();
         Arrays.stream(menuIds).forEach(menuId -> {
