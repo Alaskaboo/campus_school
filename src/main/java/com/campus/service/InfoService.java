@@ -2,9 +2,8 @@ package com.campus.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.entity.Info;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.campus.entity.Student;
+import com.campus.entity.Info;
 
 /**
 * @author Alaskaboo

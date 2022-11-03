@@ -1,10 +1,7 @@
 package com.campus.mapper;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.campus.entity.Student;
-import com.campus.entity.Teacher;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

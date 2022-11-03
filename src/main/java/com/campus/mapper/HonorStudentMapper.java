@@ -1,7 +1,7 @@
 package com.campus.mapper;
 
-import com.campus.entity.HonorStudent;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.campus.entity.HonorStudent;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
