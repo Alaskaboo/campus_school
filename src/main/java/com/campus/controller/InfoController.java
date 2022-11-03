@@ -1,20 +1,21 @@
 package com.campus.controller;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
-import com.campus.entity.*;
+import com.campus.entity.Info;
+import com.campus.entity.ResultBody;
 import com.campus.service.InfoService;
+import com.campus.service.UploadService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.List;
+import java.util.UUID;
 
 /**
  * @Author: AlaskaBoo
@@ -26,6 +27,10 @@ import java.util.List;
 public class InfoController {
     @Autowired
     private InfoService infoService;
+    @Autowired
+    private UploadService uploadService;
+    @Value("${qiniu.prefix}")
+    private String prefix;
 
     /**
      * 新增信息
@@ -34,14 +39,31 @@ public class InfoController {
      * @return
      */
     @PostMapping
-    public ResultBody saveInfo(@RequestBody Info info) {
-        if (info.getId() == null||info.getId()==-1){
-            info.setCreateTime(new Date());
-            infoService.save(info);
-        }else{
-            infoService.updateById(info);
+    public ResultBody saveInfo(Info info, MultipartFile multipartFile) {
+        if (multipartFile != null) {
+            //获取原始文件名
+            String originalFilename = multipartFile.getOriginalFilename();
+            int lastIndexOf = originalFilename.lastIndexOf(".");
+            //获取文件后缀
+            String suffix = originalFilename.substring(lastIndexOf + 1);
+            //使用UUID随机产生文件名称，防止同名文件覆盖
+            String uuid = UUID.randomUUID().toString();
+            String fileName = uuid + "." + suffix;
+            String imgSrc = prefix + "/" + fileName;
+            try {
+                info.setImgSrc(imgSrc);
+                info.setCreateTime(new Date());
+                infoService.saveOrUpdate(info);
+                uploadService.upload2Qiniu(multipartFile.getBytes(), fileName);
+            } catch (Exception e) {
+                e.printStackTrace();
+                //图片上传失败
+                return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+            }
         }
-        return ResultBody.ok().data("info",info).message("信息发布成功");
+        info.setCreateTime(new Date());
+        infoService.saveOrUpdate(info);
+        return ResultBody.ok().data("info", info).message("信息发布成功");
     }
 
     /**

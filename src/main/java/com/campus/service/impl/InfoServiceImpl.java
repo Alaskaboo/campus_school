@@ -6,9 +6,8 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.Info;
-import com.campus.entity.Student;
-import com.campus.service.InfoService;
 import com.campus.mapper.InfoMapper;
+import com.campus.service.InfoService;
 import org.springframework.stereotype.Service;
 
 /**

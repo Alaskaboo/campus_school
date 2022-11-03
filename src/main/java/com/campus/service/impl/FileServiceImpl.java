@@ -2,8 +2,8 @@ package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.File;
-import com.campus.service.FileService;
 import com.campus.mapper.FileMapper;
+import com.campus.service.FileService;
 import org.springframework.stereotype.Service;
 
 /**

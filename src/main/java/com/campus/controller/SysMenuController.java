@@ -5,8 +5,6 @@ import com.campus.common.constant.Constant;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysMenu;
 import com.campus.service.SysMenuService;
-import com.campus.service.SysRoleService;
-import com.campus.service.SysUserService;
 import com.campus.util.RedisUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
