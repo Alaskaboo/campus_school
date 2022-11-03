@@ -14,11 +14,12 @@ import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import com.campus.util.RedisUtil;
-import org.apache.ibatis.annotations.Update;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * <p>

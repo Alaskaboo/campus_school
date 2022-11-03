@@ -1,22 +1,18 @@
 package com.campus.controller;
 
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.config.CodeConfig;
-import com.campus.config.FileUtil;
 import com.campus.entity.*;
 import com.campus.service.*;
-import com.campus.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
 
 /**
  * @Author: AlaskaBoo
@@ -39,8 +35,6 @@ public class HonorController {
     @Autowired
     private UploadService uploadService;
 
-    @Autowired
-    private RedisTemplate redisTemplate;
 
     @Value("${qiniu.prefix}")
     private String prefix;
