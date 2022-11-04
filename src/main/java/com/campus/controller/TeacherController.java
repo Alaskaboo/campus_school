@@ -103,7 +103,7 @@ public class TeacherController {
      * @return
      */
     @DeleteMapping
-    public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
+    public ResultBody deleteStudentByIds(Long[] ids) {
         try {
             teacherService.removeByIds(Arrays.asList(ids));
             clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().in("teacher_id", ids));

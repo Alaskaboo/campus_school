@@ -73,14 +73,14 @@ public class InfoController {
      * @return
      */
     @DeleteMapping
-    public ResultBody deleteInfoByIds(@RequestBody Long[] ids) {
+    public ResultBody deleteInfoByIds(Long[] ids) {
         try {
             infoService.removeByIds(Arrays.asList(ids));
         } catch (Exception e) {
             e.printStackTrace();
             return ResultBody.error().message(CodeConfig.DELETE_FAIL.message);
         }
-        return ResultBody.ok().message(CodeConfig.DELETE_SUCCESS.message);
+        return ResultBody.ok().data("ids",ids).message(CodeConfig.DELETE_SUCCESS.message);
     }
 
 

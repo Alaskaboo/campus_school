@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
  * @since 2022-10-23 14:42:37
  */
 @RestController
+@Transactional(rollbackFor = Exception.class)
 @RequestMapping("/api/role")
 public class SysRoleController {
 
@@ -112,7 +113,7 @@ public class SysRoleController {
      */
     @Transactional
     @PostMapping("/delete")
-    public ResultBody delete(@RequestBody Long[] ids) {
+    public ResultBody delete(Long[] ids) {
         sysRoleService.removeByIds(Arrays.asList(ids));
         sysUserRoleService.remove(new QueryWrapper<SysUserRole>().in("role_id", ids));
         redisUtil.removeByPrex(Constant.AUTHORITY_KEY);

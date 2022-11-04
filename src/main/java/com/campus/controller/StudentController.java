@@ -107,7 +107,7 @@ public class StudentController {
      * @return
      */
     @DeleteMapping
-    public ResultBody deleteStudentByIds(@RequestBody Long[] ids) {
+    public ResultBody deleteStudentByIds(Long[] ids) {
         try {
             studentService.removeByIds(Arrays.asList(ids));
             clazzStudentService.remove(new QueryWrapper<ClazzStudent>().in("student_id", ids));
