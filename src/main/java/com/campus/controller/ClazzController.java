@@ -55,7 +55,7 @@ public class ClazzController {
      * @return
      */
     @DeleteMapping
-    public ResultBody deleteClazzByIds(@RequestBody Long[] ids) {
+    public ResultBody deleteClazzByIds(Long[] ids) {
         try {
             clazzService.removeByIds(Arrays.asList(ids));
             clazzStudentService.remove(new QueryWrapper<ClazzStudent>().in("class_id", ids));
