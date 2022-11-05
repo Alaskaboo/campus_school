@@ -5,6 +5,10 @@ spring:
     activate:
       on-profile:
         - test
+  elasticsearch:
+    rest:
+      uris:
+        - 43.138.211.99:9200
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     password: root
