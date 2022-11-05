@@ -1,14 +1,20 @@
 package com.campus.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.Student;
+import com.campus.entity.vo.StudentVO;
 import com.campus.mapper.StudentMapper;
 import com.campus.service.StudentService;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * @author Alaskaboo
@@ -25,7 +31,7 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
      * @return
      */
     @Override
-    public IPage<Student> selectStudentList(Page<Student> page, Student student) {
+    public IPage<StudentVO> selectStudentList(Page<Student> page, Student student) {
         QueryWrapper<Student> queryWrapper = new QueryWrapper<>();
         if (!StringUtils.isEmpty(student.getName())) {
             queryWrapper.like("name", student.getName());
@@ -40,6 +46,17 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
             queryWrapper.like("tel", student.getTel());
         }
         queryWrapper.orderByAsc("id");
-        return baseMapper.selectPage(page, queryWrapper);
+        List<Student> studentList = baseMapper.selectList(queryWrapper);
+        List<StudentVO> list = new ArrayList<>();
+        StudentVO studentVO = new StudentVO();
+        studentList.forEach(student1 -> {
+            BeanUtil.copyProperties(student1, studentVO);
+            list.add(studentVO);
+        });
+        Page<Student> page1 = baseMapper.selectPage(page, queryWrapper);
+        Page<StudentVO> resPage = new Page<>();
+        BeanUtil.copyProperties(page1,resPage);
+        return resPage.setRecords(list);
+
     }
 }

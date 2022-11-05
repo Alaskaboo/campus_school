@@ -1,6 +1,7 @@
 package com.campus.controller;
 
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -10,6 +11,7 @@ import com.campus.entity.Clazz;
 import com.campus.entity.ClazzStudent;
 import com.campus.entity.ResultBody;
 import com.campus.entity.Student;
+import com.campus.entity.vo.StudentVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
@@ -87,9 +89,9 @@ public class StudentController {
     private ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Student student) {
         Page<Student> studentPage = new Page<>(currentPage, pageSize);
         //分页
-        IPage<Student> studentInfo = studentService.selectStudentList(studentPage, student);
-        List<Student> studentList = studentInfo.getRecords();
-        for (Student student1 : studentList) {
+        IPage<StudentVO> studentInfo = studentService.selectStudentList(studentPage, student);
+        List<StudentVO> records = studentInfo.getRecords();
+        for (StudentVO student1 : records) {
             List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + student1.getId()));
             student1.setClazzList(clazzList);
         }

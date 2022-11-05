@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.dto.CheckInUserDTO;
+import com.campus.entity.vo.CheckInUserVO;
 import com.campus.entity.*;
 import com.campus.mapper.BuildingMapper;
 import com.campus.mapper.CheckInMapper;
@@ -55,9 +55,9 @@ public class SignInController {
                 .stream().map(SignInEntity::getAccount).collect(Collectors.toList());
 
 //        封装用户信息并分开未打开用户
-        List<CheckInUserDTO> studentInfos = students.stream().map((student) -> new CheckInUserDTO(false, student)).collect(Collectors.toList());
+        List<CheckInUserVO> studentInfos = students.stream().map((student) -> new CheckInUserVO(false, student)).collect(Collectors.toList());
         
-        for (CheckInUserDTO dto:studentInfos){
+        for (CheckInUserVO dto:studentInfos){
             if (checkedStudents.contains(dto.getStudentInfo().getAccount())){
                 dto.setIsChecked(true);
             }

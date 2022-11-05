@@ -2,7 +2,7 @@ package com.campus.controller;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.dto.AttendanceDTO;
+import com.campus.entity.vo.AttendanceVO;
 import com.campus.entity.ClazzStudent;
 import com.campus.entity.NoteForLeave;
 import com.campus.entity.ResultBody;
@@ -35,11 +35,11 @@ public class AttendController {
     @RequestMapping("/attendance/{classid}")
     public ResultBody attendance(@PathVariable("classid") Integer classid,Integer week,Integer day,Integer attend){
         List<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toList());
-        Map<String,AttendanceDTO> data = new HashMap<>();
+        Map<String, AttendanceVO> data = new HashMap<>();
         for(Long s:students){
             Student student = studentMapper.selectById(s);
             NoteForLeave leave = leaveMapper.selectOne(new QueryWrapper<NoteForLeave>().eq("account", student.getAccount()).eq("week", week).eq("day", day).eq("attend", attend));
-            data.put(student.getAccount(),new AttendanceDTO(leave!=null,student));
+            data.put(student.getAccount(),new AttendanceVO(leave!=null,student));
         }
         return ResultBody.ok().data("data",data);
     }

@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.dto.CheckInUserDTO;
+import com.campus.entity.vo.CheckInUserVO;
 import com.campus.entity.*;
 import com.campus.mapper.BuildingMapper;
 import com.campus.mapper.CheckInMapper;
@@ -34,13 +34,13 @@ public class DormitoryController {
     public ResultBody resident(@PathVariable("admin") String admin,Long timestamp){
         Integer buildingNo = buildingMapper.selectOne(new QueryWrapper<BuildingEntity>().eq("building_admin", admin)).getBuildingNo();
         List<DormitoryEntity> residents = dormitoryMapper.selectList(new QueryWrapper<DormitoryEntity>().eq("building_no", buildingNo));
-        Map<String,Map<String, Map<String,CheckInUserDTO>>> data = new HashMap<>();
+        Map<String,Map<String, Map<String, CheckInUserVO>>> data = new HashMap<>();
         for (DormitoryEntity entity : residents) {
-            Map<String, Map<String, CheckInUserDTO>> mapDoorplate = data.computeIfAbsent(entity.getFloor().toString(), k -> new HashMap<>());
-            Map<String, CheckInUserDTO> bed = mapDoorplate.computeIfAbsent(entity.getDoorplate().toString(), k -> new HashMap<>());
+            Map<String, Map<String, CheckInUserVO>> mapDoorplate = data.computeIfAbsent(entity.getFloor().toString(), k -> new HashMap<>());
+            Map<String, CheckInUserVO> bed = mapDoorplate.computeIfAbsent(entity.getDoorplate().toString(), k -> new HashMap<>());
             Student account = studentMapper.selectOne(new QueryWrapper<Student>().eq("account", entity.getAccount()));
             //判断条件未写完，应该只查询当天的添加的数据
-            bed.put(entity.getBedNo().toString(),new CheckInUserDTO(checkInMapper.selectOne(new QueryWrapper<SignInEntity>().eq("account",entity.getAccount()))!=null,studentMapper.selectOne(new QueryWrapper<Student>().eq("account",entity.getAccount()))));
+            bed.put(entity.getBedNo().toString(),new CheckInUserVO(checkInMapper.selectOne(new QueryWrapper<SignInEntity>().eq("account",entity.getAccount()))!=null,studentMapper.selectOne(new QueryWrapper<Student>().eq("account",entity.getAccount()))));
         }
         return ResultBody.ok().data("data",data);
     }
