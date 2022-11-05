@@ -1,14 +1,17 @@
-package com.campus.dto;
+package com.campus.entity.vo;
 
 import com.campus.entity.Student;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * @author Alaskaboo
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class AttendanceDTO {
+public class AttendanceVO {
     private Boolean isAttended;
     private Student studentInfo;
 }
