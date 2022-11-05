@@ -21,5 +21,9 @@ public interface UploadService {
      * @param fileName
      */
     void deleteFileFromQiniu(String[] fileName);
-
+    /**
+     * 删除
+     * @param fileName
+     */
+    void delete2FileFromQiniu(String fileName);
 }
