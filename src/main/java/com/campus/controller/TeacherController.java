@@ -1,6 +1,7 @@
 package com.campus.controller;
 
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -9,12 +10,15 @@ import com.campus.entity.Clazz;
 import com.campus.entity.ClazzTeacher;
 import com.campus.entity.ResultBody;
 import com.campus.entity.Teacher;
+import com.campus.entity.vo.ClazzVO;
+import com.campus.entity.vo.TeacherVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -61,12 +65,17 @@ public class TeacherController {
     @GetMapping("/{id}")
     public ResultBody selectTeacherById(@PathVariable Long id) {
         Teacher teacherInfo = teacherService.getById(id);
+        TeacherVO teacherVO = new TeacherVO();
+        BeanUtil.copyProperties(teacherInfo, teacherVO);
         List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
-        teacherInfo.setClazzList(clazzList);
-        if (teacherInfo != null) {
-            return ResultBody.ok().data("teacherInfo", teacherInfo);
-        }
-        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
+        List<ClazzVO> list = new ArrayList<>();
+        clazzList.forEach(clazz -> {
+            ClazzVO clazzVO = new ClazzVO();
+            BeanUtil.copyProperties(clazz, clazzVO);
+            list.add(clazzVO);
+        });
+        teacherVO.setClazzList(list);
+        return ResultBody.ok().data("teacherInfo", teacherVO);
     }
 
     /**
@@ -81,13 +90,18 @@ public class TeacherController {
     private ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Teacher teacher) {
         Page<Teacher> teacherPage = new Page<>(currentPage, pageSize);
         //分页
-        IPage<Teacher> teacherInfo = teacherService.selectTeacherList(teacherPage, teacher);
-        List<Teacher> teacherList = teacherInfo.getRecords();
-        for (Teacher teacher1 : teacherList) {
+        IPage<TeacherVO> teacherInfo = teacherService.selectTeacherList(teacherPage, teacher);
+        List<TeacherVO> teacherList = teacherInfo.getRecords();
+        for (TeacherVO teacher1 : teacherList) {
             List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacher1.getId()));
-            teacher1.setClazzList(clazzList);
+            List<ClazzVO> list = new ArrayList<>();
+            clazzList.forEach(clazz -> {
+                ClazzVO clazzVO = new ClazzVO();
+                BeanUtil.copyProperties(clazz, clazzVO);
+                list.add(clazzVO);
+            });
+            teacher1.setClazzList(list);
         }
-
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (teacherInfo.getTotal() > 0) {
             return ResultBody.ok().data("teacherInfo", teacherInfo).message(CodeConfig.QUERY_SUCCESS.message);

@@ -11,6 +11,7 @@ import com.campus.entity.Clazz;
 import com.campus.entity.ClazzStudent;
 import com.campus.entity.ResultBody;
 import com.campus.entity.Student;
+import com.campus.entity.vo.ClazzVO;
 import com.campus.entity.vo.StudentVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
@@ -69,12 +70,17 @@ public class StudentController {
     @GetMapping("/{id}")
     private ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.getById(id);
+        StudentVO studentVO = new StudentVO();
+        BeanUtil.copyProperties(studentInfo, studentVO);
         List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
-        studentInfo.setClazzList(clazzInfo);
-        if (studentInfo != null) {
-            return ResultBody.ok().data("studentInfo", studentInfo);
-        }
-        return ResultBody.error(CodeConfig.ERROR_Information).describe(CodeConfig.ERROR_Information.message);
+        List<ClazzVO> list = new ArrayList<>();
+        clazzInfo.forEach(clazz -> {
+            ClazzVO clazzVO = new ClazzVO();
+            BeanUtil.copyProperties(clazz, clazzVO);
+            list.add(clazzVO);
+        });
+        studentVO.setClazzList(list);
+        return ResultBody.ok().data("studentInfo", studentVO);
     }
 
     /**
@@ -93,8 +99,15 @@ public class StudentController {
         List<StudentVO> records = studentInfo.getRecords();
         for (StudentVO student1 : records) {
             List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + student1.getId()));
-            student1.setClazzList(clazzList);
+            List<ClazzVO> list = new ArrayList<>();
+            clazzList.forEach(clazz -> {
+                ClazzVO clazzVO = new ClazzVO();
+                BeanUtil.copyProperties(clazz, clazzVO);
+                list.add(clazzVO);
+            });
+            student1.setClazzList(list);
         }
+
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (studentInfo.getTotal() > 0) {
             return ResultBody.ok().data("studentInfo", studentInfo).message(CodeConfig.QUERY_SUCCESS.message);
