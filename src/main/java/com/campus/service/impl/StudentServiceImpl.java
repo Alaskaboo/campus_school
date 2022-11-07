@@ -48,8 +48,8 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         queryWrapper.orderByAsc("id");
         List<Student> studentList = baseMapper.selectList(queryWrapper);
         List<StudentVO> list = new ArrayList<>();
-        StudentVO studentVO = new StudentVO();
         studentList.forEach(student1 -> {
+            StudentVO studentVO = new StudentVO();
             BeanUtil.copyProperties(student1, studentVO);
             list.add(studentVO);
         });
