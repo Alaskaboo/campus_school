@@ -7,15 +7,13 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
-import com.campus.entity.Clazz;
-import com.campus.entity.ClazzStudent;
-import com.campus.entity.ResultBody;
-import com.campus.entity.Student;
+import com.campus.entity.*;
 import com.campus.entity.vo.ClazzVO;
 import com.campus.entity.vo.StudentVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
+import com.campus.service.SysUserService;
 import com.campus.util.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +35,8 @@ import java.util.List;
 public class StudentController {
     @Autowired
     private StudentService studentService;
-
+    @Autowired
+    private SysUserService sysUserService;
     @Autowired
     private RedisUtil redisUtil;
     @Autowired
@@ -177,4 +176,21 @@ public class StudentController {
         clazzStudentService.save(clazzStudent);
        return ResultBody.ok().data("clazzStudent",clazzStudent);
     }
+    /**
+     * 更新班委状态
+     *
+     * @param id
+     * @param userType
+     * @return
+     */
+    @PutMapping("/updateUserType/{id}/userType/{userType}")
+    public ResultBody updateUserType(@PathVariable(value = "id") Integer id, @PathVariable(value = "userType") String userType) {
+        Student student = studentService.lambdaQuery().eq(Student::getId, id).one();
+        String account = student.getAccount();
+        SysUser user = sysUserService.getByAccount(account);
+        user.setUserType(userType);
+        sysUserService.saveOrUpdate(user);
+        return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+    }
+
 }
