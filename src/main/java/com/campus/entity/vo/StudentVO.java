@@ -1,11 +1,6 @@
 package com.campus.entity.vo;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.campus.entity.Clazz;
-import com.campus.entity.Honor;
 import lombok.Data;
 
 import java.util.List;
@@ -31,6 +26,6 @@ public class StudentVO {
 
     private String avatar;
 
-    private List<Clazz> clazzList;
+    private List<ClazzVO> clazzList;
 
 }

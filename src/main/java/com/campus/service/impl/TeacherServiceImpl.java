@@ -1,14 +1,21 @@
 package com.campus.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.campus.entity.Student;
 import com.campus.entity.Teacher;
+import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.TeacherVO;
 import com.campus.mapper.TeacherMapper;
 import com.campus.service.TeacherService;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author Alaskaboo
@@ -19,7 +26,7 @@ import org.springframework.stereotype.Service;
 public class TeacherServiceImpl extends ServiceImpl<TeacherMapper, Teacher> implements TeacherService {
 
     @Override
-    public IPage<Teacher> selectTeacherList(Page<Teacher> page, Teacher teacher) {
+    public IPage<TeacherVO> selectTeacherList(Page<Teacher> page, Teacher teacher) {
         QueryWrapper<Teacher> queryWrapper = new QueryWrapper<>();
         if (!StringUtils.isEmpty(teacher.getName())) {
             queryWrapper.like("name", teacher.getName());
@@ -33,8 +40,18 @@ public class TeacherServiceImpl extends ServiceImpl<TeacherMapper, Teacher> impl
         if (!StringUtils.isEmpty(teacher.getTel())) {
             queryWrapper.like("tel", teacher.getTel());
         }
-        queryWrapper.orderByDesc("id");
-        return baseMapper.selectPage(page, queryWrapper);
+        queryWrapper.orderByAsc("id");
+        List<Teacher> teacherList = baseMapper.selectList(queryWrapper);
+        List<TeacherVO> list = new ArrayList<>();
+        teacherList.forEach(teacher1 -> {
+            TeacherVO teacherVO = new TeacherVO();
+            BeanUtil.copyProperties(teacher1, teacherVO);
+            list.add(teacherVO);
+        });
+        Page<Teacher> page1 = baseMapper.selectPage(page, queryWrapper);
+        Page<TeacherVO> resPage = new Page<>();
+        BeanUtil.copyProperties(page1,resPage);
+        return resPage.setRecords(list);
     }
 }
 

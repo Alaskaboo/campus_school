@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.Teacher;
+import com.campus.entity.vo.TeacherVO;
 
 /**
  * @author Alaskaboo
@@ -18,5 +19,5 @@ public interface TeacherService extends IService<Teacher> {
      * @param teacher
      * @return
      */
-    IPage<Teacher> selectTeacherList(Page<Teacher> page, Teacher teacher);
+    IPage<TeacherVO> selectTeacherList(Page<Teacher> page, Teacher teacher);
 }
