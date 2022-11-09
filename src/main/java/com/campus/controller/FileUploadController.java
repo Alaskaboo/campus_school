@@ -1,0 +1,145 @@
+package com.campus.controller;
+
+
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.campus.config.CodeConfig;
+import com.campus.entity.*;
+import com.campus.entity.vo.FileUploadVO;
+import com.campus.service.FileUploadService;
+import com.campus.service.UploadService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Date;
+import java.util.UUID;
+
+/**
+ * @Author: AlaskaBoo
+ * @Date: 2022-10-01 12:26
+ **/
+@RestController
+@RequestMapping("/api/file")
+@Transactional
+public class FileUploadController {
+    @Autowired
+    private UploadService uploadService;
+    @Autowired
+    private FileUploadService fileUploadService;
+    @Value("${qiniu.prefix}")
+    private String prefix;
+
+    /**
+     * 文件上传
+     *
+     * @param multipartFile
+     * @param remark
+     * @param fileName
+     * @param fileType
+     * @return
+     */
+    @PostMapping("/upload")
+    public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileName, String fileType) {
+            //获取原始文件名
+            String originalFilename = multipartFile.getOriginalFilename();
+            int lastIndexOf = originalFilename.lastIndexOf(".");
+            long fileSize = multipartFile.getSize();
+            //获取文件后缀
+            String suffix = originalFilename.substring(lastIndexOf + 1);
+            //使用UUID随机产生文件名称，防止同名文件覆盖
+            String uuid = UUID.randomUUID().toString();
+            String newFileName = uuid + "." + suffix;
+            try {
+                uploadService.upload2Qiniu(multipartFile.getBytes(), newFileName);
+                String url = prefix + "/" + newFileName;
+                FileUpload file = new FileUpload();
+                //数据落库
+                file.setNewFilename(fileName);
+                file.setFileType(fileType);
+                file.setUuidName(newFileName);
+                file.setUploadTime(new Date());
+                file.setOldFilename(originalFilename);
+                file.setSize(fileSize);
+                file.setPath(url);
+                file.setType(suffix);
+                file.setIsShow(0);
+                file.setRemark(remark);
+                fileUploadService.save(file);
+                FileUploadVO fileUploadVO = new FileUploadVO();
+                BeanUtil.copyProperties(file, fileUploadVO);
+
+                return ResultBody.ok().data("file", fileUploadVO).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
+            } catch (Exception e) {
+                e.printStackTrace();
+                //图片上传失败
+                return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+            }
+    }
+
+
+    /**
+     * 删除荣誉图片
+     *
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/{id}")
+    public ResultBody deleteImg(@PathVariable Long id) {
+        FileUpload fileUpload = fileUploadService.lambdaQuery().in(FileUpload::getId, id).one();
+        String uuidName = fileUpload.getUuidName();
+        uploadService.delete2FileFromQiniu(uuidName);
+        fileUploadService.removeById(id);
+        return ResultBody.ok().data("id", id).message(CodeConfig.PIC_DELETE_FAIL.message);
+    }
+
+    /**
+     * 文件修改
+     * @param multipartFile
+     * @param fileUpload
+     * @return
+     */
+    @PutMapping
+    public ResultBody uploadByUpdate( MultipartFile multipartFile,FileUpload fileUpload) {
+        if (multipartFile != null) {
+            String originalFilename = multipartFile.getOriginalFilename();
+            int lastIndexOf = originalFilename.lastIndexOf(".");
+            long fileSize = multipartFile.getSize();
+            //获取文件后缀
+            String suffix = originalFilename.substring(lastIndexOf + 1);
+            //使用UUID随机产生文件名称，防止同名文件覆盖
+            String uuid = UUID.randomUUID().toString();
+            String newFileName = uuid + "." + suffix;
+            try {
+                uploadService.upload2Qiniu(multipartFile.getBytes(), newFileName);
+                String url = prefix + "/" + newFileName;
+                //数据落库
+                fileUpload.setUuidName(newFileName);
+                fileUpload.setOldFilename(originalFilename);
+                fileUpload.setSize(fileSize);
+                fileUpload.setPath(url);
+                fileUpload.setType(suffix);
+                fileUploadService.updateById(fileUpload);
+                Integer id = fileUpload.getId();
+                FileUpload byId = fileUploadService.getById(id);
+                FileUploadVO fileUploadVO = new FileUploadVO();
+                BeanUtil.copyProperties(byId, fileUploadVO);
+                return ResultBody.ok().data("fileUpload", fileUploadVO).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
+            } catch (Exception e) {
+                e.printStackTrace();
+                //图片上传失败
+                return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+            }
+        }
+        fileUploadService.updateById(fileUpload);
+        Integer id = fileUpload.getId();
+        FileUpload byId = fileUploadService.getById(id);
+        FileUploadVO fileUploadVO = new FileUploadVO();
+        BeanUtil.copyProperties(byId, fileUploadVO);
+        return ResultBody.ok().data("fileUpload",fileUploadVO);
+    }
+
+
+}
