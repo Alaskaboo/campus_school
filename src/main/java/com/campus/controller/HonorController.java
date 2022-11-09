@@ -75,21 +75,6 @@ public class HonorController {
         }
         //2.获取学生荣誉
         List<Honor> honorList = honorService.list(new QueryWrapper<Honor>().inSql("id", "select honor_id from t_honor_student where student_id=" + studentInfo.getId()));
-//        Map<Integer, Honor> honorMap = honorList.stream().collect(Collectors.toMap(Honor::getId, honor -> honor));
-//        Set<Integer> ids = honorMap.keySet();
-//        //3.获取荣誉图片id
-//        List<Long> fileIdList = honorFileService
-//                .lambdaQuery().in(!ids.isEmpty(), HonorFile::getHonorId, ids)
-//                .list()
-//                .stream()
-//                .map(HonorFile::getFileId)
-//                .collect(Collectors.toList());
-//        // 4. 根据id查询所有文件
-//        List<File> fileList = fileService.listByIds(fileIdList);
-//        // 5. 将文件和荣誉进行整合
-//        fileList.forEach(file -> {
-//
-//        });
         honorList.forEach(honor -> {
             List<File> fileList = fileService
                     .list(new QueryWrapper<File>()
