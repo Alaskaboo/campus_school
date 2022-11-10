@@ -80,8 +80,8 @@ public class TeacherController {
      * @param account
      * @return
      */
-    @GetMapping("/info")
-    private ResultBody selectByAccount(String account) {
+    @RequestMapping("/info/{account}")
+    private ResultBody selectByAccount(@PathVariable String account) {
         Teacher teacherInfo = teacherService.lambdaQuery().in(Teacher::getAccount, account).one();
         if (teacherInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
