@@ -9,7 +9,9 @@ import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.ClazzVO;
+import com.campus.entity.vo.ClazzVO2;
 import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.StudentVO2;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
@@ -58,6 +60,31 @@ public class StudentController {
             studentService.updateById(student);
         }
         return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+    }
+
+    /**
+     * 根据学生Account查询
+     *
+     * @param account
+     * @return
+     */
+    @GetMapping("/info")
+    private ResultBody selectByAccount(String account) {
+        Student studentInfo = studentService.lambdaQuery().in(Student::getAccount, account).one();
+        if (studentInfo == null) {
+            return ResultBody.error(CodeConfig.QUERY_FAIL);
+        }
+        StudentVO2 studentVO = new StudentVO2();
+        BeanUtil.copyProperties(studentInfo, studentVO);
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
+        List<ClazzVO2> list = new ArrayList<>();
+        clazzInfo.forEach(clazz -> {
+            ClazzVO2 clazzVO = new ClazzVO2();
+            BeanUtil.copyProperties(clazz, clazzVO);
+            list.add(clazzVO);
+        });
+        studentVO.setClazzList(list);
+        return ResultBody.ok().data("studentInfo", studentVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
     /**
@@ -174,8 +201,9 @@ public class StudentController {
         clazzStudent.setStudentId(id);
         clazzStudent.setClassId(Long.valueOf(clazz.getId()));
         clazzStudentService.save(clazzStudent);
-       return ResultBody.ok().data("clazzStudent",clazzStudent);
+        return ResultBody.ok().data("clazzStudent", clazzStudent);
     }
+
     /**
      * 更新班委状态
      *

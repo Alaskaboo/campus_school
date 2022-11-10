@@ -49,6 +49,11 @@ public class Student implements Serializable {
     @TableField(value = "bedroom")
     private String bedroom;
     /**
+     * 老师
+     */
+    @TableField(value = "teacher")
+    private String teacher;
+    /**
      * 邮箱
      */
     @TableField(value = "email")

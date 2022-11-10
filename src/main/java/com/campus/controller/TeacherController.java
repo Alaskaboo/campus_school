@@ -6,12 +6,8 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.config.CodeConfig;
-import com.campus.entity.Clazz;
-import com.campus.entity.ClazzTeacher;
-import com.campus.entity.ResultBody;
-import com.campus.entity.Teacher;
-import com.campus.entity.vo.ClazzVO;
-import com.campus.entity.vo.TeacherVO;
+import com.campus.entity.*;
+import com.campus.entity.vo.*;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
@@ -77,6 +73,34 @@ public class TeacherController {
         teacherVO.setClazzList(list);
         return ResultBody.ok().data("teacherInfo", teacherVO);
     }
+
+    /**
+     * 根据老师Account查询
+     *
+     * @param account
+     * @return
+     */
+    @GetMapping("/info")
+    private ResultBody selectByAccount(String account) {
+        Teacher teacherInfo = teacherService.lambdaQuery().in(Teacher::getAccount, account).one();
+        if (teacherInfo == null) {
+            return ResultBody.error(CodeConfig.QUERY_FAIL);
+        }
+        TeacherVO2 teacherVO2 = new TeacherVO2();
+        BeanUtil.copyProperties(teacherInfo, teacherVO2);
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
+        List<ClazzVO2> list = new ArrayList<>();
+        clazzInfo.forEach(clazz -> {
+            ClazzVO2 clazzVO = new ClazzVO2();
+            BeanUtil.copyProperties(clazz, clazzVO);
+            list.add(clazzVO);
+        });
+        teacherVO2.setClazzList(list);
+        return ResultBody.ok().data("teacherInfo", teacherVO2).message(CodeConfig.QUERY_SUCCESS.message);
+    }
+
+
+
 
     /**
      * 查询所有学生
