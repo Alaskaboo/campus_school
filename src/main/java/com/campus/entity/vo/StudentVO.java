@@ -16,6 +16,8 @@ public class StudentVO {
 
     private String name;
 
+    private String account;
+
     private String sex;
 
     private String bedroom;
@@ -25,6 +27,8 @@ public class StudentVO {
     private String tel;
 
     private String avatar;
+
+    private String teacher;
 
     private List<ClazzVO> clazzList;
 
