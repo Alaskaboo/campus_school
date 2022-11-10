@@ -3,9 +3,13 @@ package com.campus.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
+import com.campus.entity.vo.ClazzVO;
 import com.campus.entity.vo.FileUploadVO;
+import com.campus.entity.vo.StudentVO;
 import com.campus.service.FileUploadService;
 import com.campus.service.UploadService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -141,5 +147,24 @@ public class FileUploadController {
         return ResultBody.ok().data("fileUpload",fileUploadVO);
     }
 
-
+    /**
+     * 模糊查询
+     *
+     * @param currentPage
+     * @param pageSize
+     * @param fileUpload
+     * @return
+     */
+    @GetMapping("/{currentPage}/{pageSize}")
+    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, FileUpload fileUpload) {
+        //分页信息封装Page对象
+        Page<FileUpload> page = new Page<>(currentPage, pageSize);
+        //进行查询
+        IPage<FileUploadVO> fileUploadInfo = fileUploadService.getFileUploadPage(page, fileUpload);
+        //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
+        if (fileUploadInfo.getTotal() > 0) {
+            return ResultBody.ok().data("fileUploadInfo", fileUploadInfo).message(CodeConfig.QUERY_SUCCESS.message);
+        }
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+    }
 }
