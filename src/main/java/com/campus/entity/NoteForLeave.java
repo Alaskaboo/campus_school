@@ -44,4 +44,5 @@ public class NoteForLeave implements Serializable {
     */
     private Integer attend;
 
+    private String type;
 }
