@@ -1,6 +1,5 @@
 package com.campus.controller;
 
-
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.entity.vo.AttendanceVO;
 import com.campus.entity.ClazzStudent;
@@ -10,6 +9,7 @@ import com.campus.entity.Student;
 import com.campus.mapper.ClazzStudentMapper;
 import com.campus.mapper.LeaveMapper;
 import com.campus.mapper.StudentMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,11 +17,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @RestController
+@Slf4j
 public class AttendController {
 
     @Autowired
@@ -33,13 +34,17 @@ public class AttendController {
 
     //出勤表
     @RequestMapping("/attendance/{classid}")
-    public ResultBody attendance(@PathVariable("classid") Integer classid,Integer week,Integer day,Integer attend){
-        List<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toList());
+    public ResultBody attendance(@PathVariable("classid") Integer classid,@RequestBody Map<String,Integer> map){
+        Set<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toSet());
         Map<String, AttendanceVO> data = new HashMap<>();
         for(Long s:students){
             Student student = studentMapper.selectById(s);
-            NoteForLeave leave = leaveMapper.selectOne(new QueryWrapper<NoteForLeave>().eq("account", student.getAccount()).eq("week", week).eq("day", day).eq("attend", attend));
-            data.put(student.getAccount(),new AttendanceVO(leave!=null,student));
+            NoteForLeave leave = leaveMapper.selectOne(new QueryWrapper<NoteForLeave>().eq("account", student.getAccount()).eq("week", map.get("week")).eq("day", map.get("day")).eq("attend", map.get("attend")));
+            if(leave==null){
+                data.put(student.getAccount(),new AttendanceVO("出勤",student));
+            }else{
+                data.put(student.getAccount(),new AttendanceVO(leave.getType(),student));
+            }
         }
         return ResultBody.ok().data("data",data);
     }
