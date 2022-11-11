@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class AttendanceVO {
-    private Boolean isAttended;
+    private String status;
     private Student studentInfo;
 }
