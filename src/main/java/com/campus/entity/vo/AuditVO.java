@@ -24,4 +24,5 @@ public class AuditVO implements Serializable {
 
     private Date uploadTime;
 
+    private String isShow;
 }

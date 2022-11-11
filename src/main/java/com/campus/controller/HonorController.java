@@ -177,40 +177,4 @@ public class HonorController {
         return ResultBody.ok().data("url", prefix + "/" + fileName).message(CodeConfig.PIC_DELETE_FAIL.message);
     }
 
-    /**
-     * 文件审核
-     *
-     * @param id
-     * @param isShow
-     * @return
-     */
-    @PutMapping("/updateIsShow/{id}/isShow={isShow}")
-    public ResultBody uploadQuery(@PathVariable(value = "id") Integer id, @PathVariable(value = "isShow") Integer isShow) {
-        File file = fileService.getById(id);
-        if (file == null) {
-            return ResultBody.error(CodeConfig.QUERY_FAIL).message(CodeConfig.QUERY_FAIL.message);
-        }
-        file.setIsShow(isShow);
-        fileService.saveOrUpdate(file);
-        return ResultBody.ok().message(CodeConfig.PIC_HAVE_QUEUE.message);
-    }
-
-    /**
-     * 查询审核通过文件
-     * @return
-     */
-    @GetMapping("/fileAuditPass")
-    public ResultBody fileAuditPass(){
-        List<File> fileList = fileService.lambdaQuery().eq(File::getIsShow, 1).list();
-        List<AuditVO> list = new ArrayList<>();
-        fileList.forEach(file1 -> {
-            AuditVO auditVO = new AuditVO();
-            BeanUtil.copyProperties(file1, auditVO);
-            list.add(auditVO);
-        });
-        return ResultBody.ok().data("fileList",list);
-    }
-
-
-
 }
