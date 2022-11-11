@@ -1,8 +1,12 @@
 package com.campus.controller;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
+import com.campus.entity.vo.AuditVO;
+import com.campus.entity.vo.StudentVO;
 import com.campus.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -70,16 +75,13 @@ public class HonorController {
     public ResultBody selectTeacherById(@PathVariable Long id) {
         //1.获取学生信息
         Student studentInfo = studentService.getById(id);
-        if ((studentInfo == null)){
+        if ((studentInfo == null)) {
             return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
         //2.获取学生荣誉
         List<Honor> honorList = honorService.list(new QueryWrapper<Honor>().inSql("id", "select honor_id from t_honor_student where student_id=" + studentInfo.getId()));
         honorList.forEach(honor -> {
-            List<File> fileList = fileService
-                    .list(new QueryWrapper<File>()
-                            .inSql("id", "select file_id  from t_honor_file where honor_id="
-                                    + honor.getId()));
+            List<File> fileList = fileService.list(new QueryWrapper<File>().inSql("id", "select file_id  from t_honor_file where honor_id=" + honor.getId()));
             honor.setFileList(fileList);
         });
 
@@ -174,4 +176,41 @@ public class HonorController {
         }
         return ResultBody.ok().data("url", prefix + "/" + fileName).message(CodeConfig.PIC_DELETE_FAIL.message);
     }
+
+    /**
+     * 文件审核
+     *
+     * @param id
+     * @param isShow
+     * @return
+     */
+    @PutMapping("/updateIsShow/{id}/isShow={isShow}")
+    public ResultBody uploadQuery(@PathVariable(value = "id") Integer id, @PathVariable(value = "isShow") Integer isShow) {
+        File file = fileService.getById(id);
+        if (file == null) {
+            return ResultBody.error(CodeConfig.QUERY_FAIL).message(CodeConfig.QUERY_FAIL.message);
+        }
+        file.setIsShow(isShow);
+        fileService.saveOrUpdate(file);
+        return ResultBody.ok().message(CodeConfig.PIC_HAVE_QUEUE.message);
+    }
+
+    /**
+     * 查询审核通过文件
+     * @return
+     */
+    @GetMapping("/fileAuditPass")
+    public ResultBody fileAuditPass(){
+        List<File> fileList = fileService.lambdaQuery().eq(File::getIsShow, 1).list();
+        List<AuditVO> list = new ArrayList<>();
+        fileList.forEach(file1 -> {
+            AuditVO auditVO = new AuditVO();
+            BeanUtil.copyProperties(file1, auditVO);
+            list.add(auditVO);
+        });
+        return ResultBody.ok().data("fileList",list);
+    }
+
+
+
 }

@@ -16,6 +16,8 @@ public enum CodeConfig {
      * 图片上传返回值
      */
     PIC_UPLOAD_FAIL(6000, "图片上传失败"),
+    PIC_HAVE_QUEUE(200, "图片审核成功"),
+    PIC_HAVE_QUEUE_FAIL(500, "图片审核失败"),
     PIC_UPLOAD_SUCCESS(6001, "图片上传成功"),
     PIC_DELETE_SUCCESS(6002, "图片删除成功"),
     PIC_DELETE_FAIL(6003, "图片删除成功"),
