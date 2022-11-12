@@ -129,7 +129,7 @@ public class HonorController {
         try {
             uploadService.upload2Qiniu(multipartFile.getBytes(), fileName);
             String url = prefix + "/" + fileName;
-            com.campus.entity.File file = new File();
+            File file = new File();
             //数据落库
             file.setUuidName(uuid);
             file.setUploadTime(new Date());
@@ -156,22 +156,29 @@ public class HonorController {
 
     }
 
+    /**
+     * 根据荣誉查询文件
+     */
     @GetMapping("/student/upload/id={id}")
     public ResultBody selectHonorFileById(@PathVariable Long id) {
-        File file = fileService.getById(id);
-        if (file == null) {
+        //1.获取荣誉信息
+        Honor honorInfo = honorService.getById(id);
+        if ((honorInfo == null)) {
             return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
-        FileVo fileVo = new FileVo();
-        BeanUtil.copyProperties(file, fileVo);
-        return ResultBody.ok().data("fileVo", fileVo).message(CodeConfig.QUERY_SUCCESS.message);
+        //2.获取文件
+        List<File> fileList = fileService.list(new QueryWrapper<File>().inSql("id", "select file_id from t_honor_file where honor_id=" + honorInfo.getId()));
+        List<FileVo> list = new ArrayList<>();
+        fileList.forEach(file1 -> {
+            FileVo fileVo = new FileVo();
+            BeanUtil.copyProperties(file1, fileVo);
+            list.add(fileVo);
+        });
+        return ResultBody.ok().data("fileList", list);
     }
 
     /**
      * 删除荣誉图片
-     *
-     * @param fileName
-     * @return
      */
     @DeleteMapping("/delete/{id}")
     public ResultBody deleteImg(@PathVariable Long id, @RequestParam("file") String[] fileName) {
