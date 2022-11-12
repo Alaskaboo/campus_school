@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapp
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.AuditVO;
+import com.campus.entity.vo.FileVo;
 import com.campus.entity.vo.StudentVO;
 import com.campus.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -153,6 +154,17 @@ public class HonorController {
             return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
         }
 
+    }
+
+    @GetMapping("/student/upload/id={id}")
+    public ResultBody selectHonorFileById(@PathVariable Long id) {
+        File file = fileService.getById(id);
+        if (file == null) {
+            return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+        }
+        FileVo fileVo = new FileVo();
+        BeanUtil.copyProperties(file, fileVo);
+        return ResultBody.ok().data("fileVo", fileVo).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
     /**
