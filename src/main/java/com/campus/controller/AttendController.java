@@ -1,6 +1,8 @@
 package com.campus.controller;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.campus.entity.bo.StudentAttendanceInfoBO;
 import com.campus.entity.vo.AttendanceVO;
 import com.campus.entity.ClazzStudent;
 import com.campus.entity.NoteForLeave;
@@ -9,6 +11,7 @@ import com.campus.entity.Student;
 import com.campus.mapper.ClazzStudentMapper;
 import com.campus.mapper.LeaveMapper;
 import com.campus.mapper.StudentMapper;
+import com.campus.util.ExcelUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,9 +19,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -47,6 +50,27 @@ public class AttendController {
             }
         }
         return ResultBody.ok().data("data",data);
+    }
+
+
+    @RequestMapping("/attendance/download/{classid}")
+    public ResultBody download(@PathVariable("classid") Integer classid,@RequestBody Map<String,Integer> map) throws IOException, InvocationTargetException, IllegalAccessException, NoSuchMethodException {
+        List<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toList());
+        List<Student> studentsInfo = studentMapper.selectList(new QueryWrapper<Student>().in("id", students));
+        List<StudentAttendanceInfoBO> data = new ArrayList<>();
+        for(Student s:studentsInfo){
+            StudentAttendanceInfoBO infoBO = new StudentAttendanceInfoBO();
+            BeanUtil.copyProperties(s,infoBO);
+            NoteForLeave account = leaveMapper.selectOne(new QueryWrapper<NoteForLeave>().eq("account", s.getAccount()).eq("week",map.get("week")).eq("day",map.get("day")));
+            if(account==null){
+                infoBO.setStatus("出勤");
+            }else{
+                infoBO.setStatus(account.getType());
+            }
+            data.add(infoBO);
+        }
+        String excelPath = ExcelUtil.generateExcel(data, "班级打卡出勤表");
+        return ResultBody.ok().data("path",excelPath);
     }
 
 
