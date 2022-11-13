@@ -20,7 +20,8 @@ import java.util.List;
 public class ExcelUtil {
 
     private static final String[] HEAD = new String[]{"学号","姓名","身份证号码","性别","宿舍信息","辅导员","邮箱","电话号码","出勤情况"};
-    public static <D> String generateExcel(List<StudentAttendanceInfoBO> data, String fileName) throws InvocationTargetException, IllegalAccessException, IOException, NoSuchMethodException {
+    private static final String NGINX_PATH = "/usr/local/nginx/html/";
+    public static String generateExcel(List<StudentAttendanceInfoBO> data, String fileName) throws InvocationTargetException, IllegalAccessException, IOException, NoSuchMethodException {
         Class<StudentAttendanceInfoBO> field = StudentAttendanceInfoBO.class;
         String[] fieldName = fieldName(field);
         HSSFWorkbook wb = new HSSFWorkbook();
@@ -42,11 +43,11 @@ public class ExcelUtil {
             }
         }
         //文件上传路径
-        OutputStream outputStream = new FileOutputStream(fileName+".xls");
+        OutputStream outputStream = new FileOutputStream(NGINX_PATH+fileName+".xls");
         wb.write(outputStream);
         outputStream.flush();
         outputStream.close();
-        return fileName+".xls";
+        return "/"+fileName+".xls";
     }
 
     private static <D> String[] fieldName(Class<D> clazz) {
