@@ -8,10 +8,14 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.ClazzVO;
+import com.campus.entity.vo.FileUploadClazzVO;
 import com.campus.entity.vo.FileUploadVO;
 import com.campus.entity.vo.StudentVO;
+import com.campus.service.ClazzService;
 import com.campus.service.FileUploadService;
 import com.campus.service.UploadService;
+import com.campus.util.CopyPropertiesUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * @Author: AlaskaBoo
@@ -31,6 +36,8 @@ import java.util.UUID;
 @RequestMapping("/api/file")
 @Transactional
 public class FileUploadController {
+    @Autowired
+    private ClazzService clazzService;
     @Autowired
     private UploadService uploadService;
     @Autowired
@@ -167,4 +174,21 @@ public class FileUploadController {
         }
         return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
+        /**
+         * 班级普通文件查询
+         */
+        @GetMapping("/clazzName/getClazzHonors")
+        public ResultBody getClazzHonors() {
+            List<Clazz> clazzList = clazzService.lambdaQuery().list();
+            List<FileUploadClazzVO> list = new ArrayList<>();
+            clazzList.forEach(clazz -> {
+                FileUploadClazzVO fileUploadClazzVO = new FileUploadClazzVO();
+                BeanUtil.copyProperties(clazz, fileUploadClazzVO);
+                List<FileUpload> fileUploadList = fileUploadService.list(new QueryWrapper<FileUpload>().inSql("id", "select id from t_file_upload where clazz_name=" + clazz.getId()));
+                List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload -> CopyPropertiesUtils.copyProperties(fileUpload, FileUploadVO.class)).collect(Collectors.toList());
+                fileUploadClazzVO.setFileUploadList(collect);
+                list.add(fileUploadClazzVO);
+            });
+            return ResultBody.ok().data("clazzList", list).message(CodeConfig.QUERY_SUCCESS.message);
+        }
 }

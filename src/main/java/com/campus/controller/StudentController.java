@@ -16,6 +16,7 @@ import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import com.campus.service.SysUserService;
+import com.campus.util.CopyPropertiesUtils;
 import com.campus.util.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -77,13 +79,8 @@ public class StudentController {
         StudentVO2 studentVO = new StudentVO2();
         BeanUtil.copyProperties(studentInfo, studentVO);
         List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
-        List<ClazzVO2> list = new ArrayList<>();
-        clazzInfo.forEach(clazz -> {
-            ClazzVO2 clazzVO = new ClazzVO2();
-            BeanUtil.copyProperties(clazz, clazzVO);
-            list.add(clazzVO);
-        });
-        studentVO.setClazzList(list);
+        List<ClazzVO2> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO2.class)).collect(Collectors.toList());
+        studentVO.setClazzList(collect);
         return ResultBody.ok().data("studentInfo", studentVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
@@ -98,14 +95,7 @@ public class StudentController {
         Student studentInfo = studentService.getById(id);
         StudentVO studentVO = new StudentVO();
         BeanUtil.copyProperties(studentInfo, studentVO);
-        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
-        List<ClazzVO> list = new ArrayList<>();
-        clazzInfo.forEach(clazz -> {
-            ClazzVO clazzVO = new ClazzVO();
-            BeanUtil.copyProperties(clazz, clazzVO);
-            list.add(clazzVO);
-        });
-        studentVO.setClazzList(list);
+        QueryWrapper(studentVO, studentInfo.getId());
         return ResultBody.ok().data("studentInfo", studentVO);
     }
 
@@ -124,14 +114,7 @@ public class StudentController {
         IPage<StudentVO> studentInfo = studentService.selectStudentList(studentPage, student);
         List<StudentVO> records = studentInfo.getRecords();
         for (StudentVO student1 : records) {
-            List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + student1.getId()));
-            List<ClazzVO> list = new ArrayList<>();
-            clazzList.forEach(clazz -> {
-                ClazzVO clazzVO = new ClazzVO();
-                BeanUtil.copyProperties(clazz, clazzVO);
-                list.add(clazzVO);
-            });
-            student1.setClazzList(list);
+            QueryWrapper(student1, student1.getId());
         }
 
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
@@ -139,6 +122,12 @@ public class StudentController {
             return ResultBody.ok().data("studentInfo", studentInfo).message(CodeConfig.QUERY_SUCCESS.message);
         }
         return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+    }
+
+    private void QueryWrapper(StudentVO student1, Long id) {
+        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + id));
+        List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
+        student1.setClazzList(collect);
     }
 
     /**
@@ -168,7 +157,6 @@ public class StudentController {
      */
 
     @PostMapping("/updateStudentClazzIds/{id}")
-    //    @PreAuthorize("hasAuthority('system:student:edit')")
     public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] clazzIds) {
         List<ClazzStudent> clazzStudentList = new ArrayList<>();
         Arrays.stream(clazzIds).forEach(clazzId -> {

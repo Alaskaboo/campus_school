@@ -9,7 +9,7 @@ import java.util.Date;
 import lombok.Data;
 
 /**
- * 
+ * 荣誉文件表
  * @TableName t_file_upload
  */
 @TableName(value ="t_file_upload")
@@ -21,6 +21,11 @@ public class FileUpload implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
+    /**
+     * 文件班级
+     */
+    @TableField(value = "clazz_name")
+    private String clazzName;
     /**
      * 文件uuid名字
      */

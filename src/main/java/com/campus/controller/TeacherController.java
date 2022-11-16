@@ -99,9 +99,6 @@ public class TeacherController {
         return ResultBody.ok().data("teacherInfo", teacherVO2).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
-
-
-
     /**
      * 查询所有学生
      *
@@ -150,5 +147,34 @@ public class TeacherController {
             return ResultBody.error();
         }
         return ResultBody.ok().message(CodeConfig.DELETE_USER.message);
+    }
+
+    /**
+     * 老师加入班级
+     *
+     * @param id
+     * @param school
+     * @param classNum
+     * @return
+     */
+    @PostMapping("/join/{id}")
+    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, String classNum) {
+        // 1. 通过school和classNum确定唯一数据
+        Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();
+        //数据库无数据
+        if (clazz == null) {
+            return ResultBody.error().message(CodeConfig.Clazz_NOTFOUND.message);
+        }
+        // 2.比较用户输入和Clazz数据库表
+        Long count = clazzTeacherService.lambdaQuery().eq(ClazzTeacher::getTeacherId, id).eq(ClazzTeacher::getClassId, clazz.getId()).count();
+        if (count > 0) {
+            return ResultBody.error().message(CodeConfig.JOIN_FAIL.message);
+        }
+        //校验成功写入数据库
+        ClazzTeacher clazzTeacher = new ClazzTeacher();
+        clazzTeacher.setTeacherId(id);
+        clazzTeacher.setClassId(Long.valueOf(clazz.getId()));
+        clazzTeacherService.save(clazzTeacher);
+        return ResultBody.ok().data("clazzTeacher", clazzTeacher);
     }
 }

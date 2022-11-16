@@ -74,4 +74,6 @@ public class Clazz implements Serializable {
     private List<Student> studentList;
     @TableField(exist = false)
     private List<Teacher> teacherList;
+    @TableField(exist = false)
+    private List<FileUpload> fileUploadList;
 }
