@@ -21,6 +21,6 @@ public class StudentVO2 {
 
     private String teacher;
 
-    private List<ClazzVO2> clazzList;
+    private List<ClazzVO> clazzList;
 
 }

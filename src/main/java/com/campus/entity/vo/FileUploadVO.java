@@ -18,10 +18,6 @@ public class FileUploadVO implements Serializable {
 
     private String fileType;
 
-    private String oldFilename;
-
-    private String newFilename;
-
     private String path;
 
     private Integer isShow;

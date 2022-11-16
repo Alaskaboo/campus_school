@@ -7,15 +7,13 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
-import com.campus.entity.vo.ClazzVO;
 import com.campus.entity.vo.FileUploadClazzVO;
 import com.campus.entity.vo.FileUploadVO;
-import com.campus.entity.vo.StudentVO;
 import com.campus.service.ClazzService;
 import com.campus.service.FileUploadService;
 import com.campus.service.UploadService;
 import com.campus.util.CopyPropertiesUtils;
-import org.springframework.beans.BeanUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,40 +54,40 @@ public class FileUploadController {
      */
     @PostMapping("/upload")
     public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileName, String fileType) {
-            //获取原始文件名
-            String originalFilename = multipartFile.getOriginalFilename();
-            int lastIndexOf = originalFilename.lastIndexOf(".");
-            long fileSize = multipartFile.getSize();
-            //获取文件后缀
-            String suffix = originalFilename.substring(lastIndexOf + 1);
-            //使用UUID随机产生文件名称，防止同名文件覆盖
-            String uuid = UUID.randomUUID().toString();
-            String newFileName = uuid + "." + suffix;
-            try {
-                uploadService.upload2Qiniu(multipartFile.getBytes(), newFileName);
-                String url = prefix + "/" + newFileName;
-                FileUpload file = new FileUpload();
-                //数据落库
-                file.setNewFilename(fileName);
-                file.setFileType(fileType);
-                file.setUuidName(newFileName);
-                file.setUploadTime(new Date());
-                file.setOldFilename(originalFilename);
-                file.setSize(fileSize);
-                file.setPath(url);
-                file.setType(suffix);
-                file.setIsShow(0);
-                file.setRemark(remark);
-                fileUploadService.save(file);
-                FileUploadVO fileUploadVO = new FileUploadVO();
-                BeanUtil.copyProperties(file, fileUploadVO);
+        //获取原始文件名
+        String originalFilename = multipartFile.getOriginalFilename();
+        int lastIndexOf = originalFilename.lastIndexOf(".");
+        long fileSize = multipartFile.getSize();
+        //获取文件后缀
+        String suffix = originalFilename.substring(lastIndexOf + 1);
+        //使用UUID随机产生文件名称，防止同名文件覆盖
+        String uuid = UUID.randomUUID().toString();
+        String newFileName = uuid + "." + suffix;
+        try {
+            uploadService.upload2Qiniu(multipartFile.getBytes(), newFileName);
+            String url = prefix + "/" + newFileName;
+            FileUpload file = new FileUpload();
+            //数据落库
+            file.setNewFilename(fileName);
+            file.setFileType(fileType);
+            file.setUuidName(newFileName);
+            file.setUploadTime(new Date());
+            file.setOldFilename(originalFilename);
+            file.setSize(fileSize);
+            file.setPath(url);
+            file.setType(suffix);
+            file.setIsShow(0);
+            file.setRemark(remark);
+            fileUploadService.save(file);
+            FileUploadVO fileUploadVO = new FileUploadVO();
+            BeanUtil.copyProperties(file, fileUploadVO);
 
-                return ResultBody.ok().data("file", fileUploadVO).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
-            } catch (Exception e) {
-                e.printStackTrace();
-                //图片上传失败
-                return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
-            }
+            return ResultBody.ok().data("file", fileUploadVO).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
+        } catch (Exception e) {
+            e.printStackTrace();
+            //图片上传失败
+            return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+        }
     }
 
 
@@ -110,12 +108,13 @@ public class FileUploadController {
 
     /**
      * 文件修改
+     *
      * @param multipartFile
      * @param fileUpload
      * @return
      */
     @PutMapping
-    public ResultBody uploadByUpdate( MultipartFile multipartFile,FileUpload fileUpload) {
+    public ResultBody uploadByUpdate(MultipartFile multipartFile, FileUpload fileUpload) {
         if (multipartFile != null) {
             String originalFilename = multipartFile.getOriginalFilename();
             int lastIndexOf = originalFilename.lastIndexOf(".");
@@ -151,7 +150,7 @@ public class FileUploadController {
         FileUpload byId = fileUploadService.getById(id);
         FileUploadVO fileUploadVO = new FileUploadVO();
         BeanUtil.copyProperties(byId, fileUploadVO);
-        return ResultBody.ok().data("fileUpload",fileUploadVO);
+        return ResultBody.ok().data("fileUpload", fileUploadVO);
     }
 
     /**
@@ -174,21 +173,35 @@ public class FileUploadController {
         }
         return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
-        /**
-         * 班级普通文件查询
-         */
-        @GetMapping("/clazzName/getClazzHonors")
-        public ResultBody getClazzHonors() {
-            List<Clazz> clazzList = clazzService.lambdaQuery().list();
-            List<FileUploadClazzVO> list = new ArrayList<>();
-            clazzList.forEach(clazz -> {
-                FileUploadClazzVO fileUploadClazzVO = new FileUploadClazzVO();
-                BeanUtil.copyProperties(clazz, fileUploadClazzVO);
-                List<FileUpload> fileUploadList = fileUploadService.list(new QueryWrapper<FileUpload>().inSql("id", "select id from t_file_upload where clazz_name=" + clazz.getId()));
-                List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload -> CopyPropertiesUtils.copyProperties(fileUpload, FileUploadVO.class)).collect(Collectors.toList());
-                fileUploadClazzVO.setFileUploadList(collect);
-                list.add(fileUploadClazzVO);
-            });
-            return ResultBody.ok().data("clazzList", list).message(CodeConfig.QUERY_SUCCESS.message);
+
+    /**
+     * 班级普通文件查询
+     *
+     * @param school
+     * @param clazzNum
+     * @return
+     */
+    @GetMapping("/clazzName/getClazzHonors")
+    public ResultBody getClazzHonors(String school, String clazzNum) {
+        if (StringUtils.isBlank(school) || StringUtils.isBlank(clazzNum)) {
+            return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
+        // 查询全表
+        List<Clazz> clazzList = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq( Clazz::getClassNum, clazzNum).list();
+        return lambdaQueryClazz(clazzList);
+    }
+
+    private ResultBody lambdaQueryClazz(List<Clazz> clazzList) {
+        List<FileUploadClazzVO> list = new ArrayList<>();
+        clazzList.forEach(clazz1 -> {
+            FileUploadClazzVO fileUploadClazzVO = new FileUploadClazzVO();
+            BeanUtil.copyProperties(clazz1, fileUploadClazzVO);
+            List<FileUpload> fileUploadList = fileUploadService.list(new QueryWrapper<FileUpload>().inSql("id", "select id from t_file_upload where clazz_name=" + clazz1.getId()));
+            List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload -> CopyPropertiesUtils.copyProperties(fileUpload, FileUploadVO.class)).collect(Collectors.toList());
+            fileUploadClazzVO.setFileUploadList(collect);
+            list.add(fileUploadClazzVO);
+        });
+        return ResultBody.ok().data("clazzList", list).message(CodeConfig.QUERY_SUCCESS.message);
+    }
+
 }

@@ -83,12 +83,12 @@ public class TeacherController {
         if (teacherInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
-        TeacherVO2 teacherVO2 = new TeacherVO2();
-        BeanUtil.copyProperties(teacherInfo, teacherVO2);
+        TeacherVO teacherVO = new TeacherVO();
+        BeanUtil.copyProperties(teacherInfo, teacherVO);
         List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
-        List<ClazzVO2> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO2.class)).collect(Collectors.toList());
-        teacherVO2.setClazzList(collect);
-        return ResultBody.ok().data("teacherInfo", teacherVO2).message(CodeConfig.QUERY_SUCCESS.message);
+        List<ClazzVO> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
+        teacherVO.setClazzList(collect);
+        return ResultBody.ok().data("teacherInfo", teacherVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
     /**

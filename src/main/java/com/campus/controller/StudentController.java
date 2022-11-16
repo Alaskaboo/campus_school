@@ -9,9 +9,7 @@ import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.ClazzVO;
-import com.campus.entity.vo.ClazzVO2;
 import com.campus.entity.vo.StudentVO;
-import com.campus.entity.vo.StudentVO2;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
@@ -76,10 +74,10 @@ public class StudentController {
         if (studentInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
-        StudentVO2 studentVO = new StudentVO2();
+        StudentVO studentVO = new StudentVO();
         BeanUtil.copyProperties(studentInfo, studentVO);
         List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_student where student_id=" + studentInfo.getId()));
-        List<ClazzVO2> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO2.class)).collect(Collectors.toList());
+        List<ClazzVO> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
         studentVO.setClazzList(collect);
         return ResultBody.ok().data("studentInfo", studentVO).message(CodeConfig.QUERY_SUCCESS.message);
     }

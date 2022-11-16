@@ -20,6 +20,6 @@ public class TeacherVO2 {
 
     private String degree;
 
-    private List<ClazzVO2> clazzList;
+    private List<ClazzVO> clazzList;
 
 }
