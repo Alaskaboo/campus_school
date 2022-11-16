@@ -1,9 +1,13 @@
 package com.campus.util;
 
+import com.alibaba.fastjson.JSON;
 import com.campus.entity.Account;
 import com.campus.mapper.AccountMapper;
+import org.apache.lucene.util.QueryBuilder;
 import org.elasticsearch.index.query.BoolQueryBuilder;
 import org.elasticsearch.index.query.QueryBuilders;
+import org.elasticsearch.index.query.TermQueryBuilder;
+import org.elasticsearch.index.query.TermsQueryBuilder;
 import org.elasticsearch.search.sort.SortBuilders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -52,21 +56,21 @@ public class ElasticSearchUtils {
         NativeSearchQueryBuilder builder = new NativeSearchQueryBuilder();
         //设置查询条件
         BoolQueryBuilder boolQuery = QueryBuilders.boolQuery();
-        for (String s : account.getLabel()) {
-            boolQuery.should(QueryBuilders.matchQuery("label", s));
+
+        for(String s:account.getLabel()){
+            boolQuery.should(QueryBuilders.matchQuery("label",s));
         }
-        //排除本身
-        boolQuery.mustNot(QueryBuilders.matchQuery("accountid", account.getAccountId()));
-        builder.withQuery(boolQuery);
+        boolQuery.minimumShouldMatch(1);
 
-
+        boolQuery.mustNot(QueryBuilders.termQuery("accountId",account.getAccountId()));
+        System.out.println(boolQuery);
         /**
          * 根据score排序
          */
         builder.withSorts(SortBuilders.scoreSort());
 
         builder.withPageable(PageRequest.of(0, MAX_PAGE_SIZE));
-
+        builder.withQuery(boolQuery);
         /**
          * 查询
          */
