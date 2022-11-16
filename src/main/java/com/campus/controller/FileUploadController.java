@@ -183,11 +183,14 @@ public class FileUploadController {
      */
     @GetMapping("/clazzName/getClazzHonors")
     public ResultBody getClazzHonors(String school, String clazzNum) {
-        if (StringUtils.isBlank(school) || StringUtils.isBlank(clazzNum)) {
+        if (StringUtils.isBlank(school) && StringUtils.isBlank(clazzNum)) {
+            return ResultBody.error(CodeConfig.QUERY_FAIL);
+        }
+        if (StringUtils.isBlank(school)) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
         // 查询全表
-        List<Clazz> clazzList = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq( Clazz::getClassNum, clazzNum).list();
+        List<Clazz> clazzList = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(StringUtils.isNotBlank(clazzNum),Clazz::getClassNum, clazzNum).list();
         return lambdaQueryClazz(clazzList);
     }
 
