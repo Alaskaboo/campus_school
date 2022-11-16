@@ -126,10 +126,7 @@ public class ClazzController {
         List<Teacher> teacherList = teacherService.list(new QueryWrapper<Teacher>().inSql("id", "select teacher_id from t_clazz_teacher where class_id=" + clazzInfo.getId()));
         clazzInfo.setStudentList(studentList);
         clazzInfo.setTeacherList(teacherList);
-        if (clazzInfo != null) {
-            return ResultBody.ok().data("clazzInfo", clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
-        }
-        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+        return ResultBody.ok().data("clazzInfo", clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
 

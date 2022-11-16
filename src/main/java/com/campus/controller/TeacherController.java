@@ -11,12 +11,14 @@ import com.campus.entity.vo.*;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
+import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -64,13 +66,8 @@ public class TeacherController {
         TeacherVO teacherVO = new TeacherVO();
         BeanUtil.copyProperties(teacherInfo, teacherVO);
         List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
-        List<ClazzVO> list = new ArrayList<>();
-        clazzList.forEach(clazz -> {
-            ClazzVO clazzVO = new ClazzVO();
-            BeanUtil.copyProperties(clazz, clazzVO);
-            list.add(clazzVO);
-        });
-        teacherVO.setClazzList(list);
+        List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
+        teacherVO.setClazzList(collect);
         return ResultBody.ok().data("teacherInfo", teacherVO);
     }
 
@@ -89,13 +86,8 @@ public class TeacherController {
         TeacherVO2 teacherVO2 = new TeacherVO2();
         BeanUtil.copyProperties(teacherInfo, teacherVO2);
         List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
-        List<ClazzVO2> list = new ArrayList<>();
-        clazzInfo.forEach(clazz -> {
-            ClazzVO2 clazzVO = new ClazzVO2();
-            BeanUtil.copyProperties(clazz, clazzVO);
-            list.add(clazzVO);
-        });
-        teacherVO2.setClazzList(list);
+        List<ClazzVO2> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO2.class)).collect(Collectors.toList());
+        teacherVO2.setClazzList(collect);
         return ResultBody.ok().data("teacherInfo", teacherVO2).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
@@ -115,13 +107,8 @@ public class TeacherController {
         List<TeacherVO> teacherList = teacherInfo.getRecords();
         for (TeacherVO teacher1 : teacherList) {
             List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacher1.getId()));
-            List<ClazzVO> list = new ArrayList<>();
-            clazzList.forEach(clazz -> {
-                ClazzVO clazzVO = new ClazzVO();
-                BeanUtil.copyProperties(clazz, clazzVO);
-                list.add(clazzVO);
-            });
-            teacher1.setClazzList(list);
+            List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
+            teacher1.setClazzList(collect);
         }
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (teacherInfo.getTotal() > 0) {

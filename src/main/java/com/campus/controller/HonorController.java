@@ -9,6 +9,7 @@ import com.campus.entity.vo.AuditVO;
 import com.campus.entity.vo.FileVo;
 import com.campus.entity.vo.StudentVO;
 import com.campus.service.*;
+import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * @Author: AlaskaBoo
@@ -168,13 +170,8 @@ public class HonorController {
         }
         //2.获取文件
         List<File> fileList = fileService.list(new QueryWrapper<File>().inSql("id", "select file_id from t_honor_file where honor_id=" + honorInfo.getId()));
-        List<FileVo> list = new ArrayList<>();
-        fileList.forEach(file1 -> {
-            FileVo fileVo = new FileVo();
-            BeanUtil.copyProperties(file1, fileVo);
-            list.add(fileVo);
-        });
-        return ResultBody.ok().data("fileList", list);
+        List<FileVo> collect = fileList.stream().map(file -> CopyPropertiesUtils.copyProperties(file, FileVo.class)).collect(Collectors.toList());
+        return ResultBody.ok().data("fileList", collect);
     }
 
     /**

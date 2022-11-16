@@ -12,10 +12,12 @@ import com.campus.entity.vo.FileUploadVO;
 import com.campus.entity.vo.StudentVO;
 import com.campus.service.FileUploadService;
 import com.campus.mapper.FileUploadMapper;
+import com.campus.util.CopyPropertiesUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
 * @author Alaskaboo
@@ -40,16 +42,11 @@ public class FileUploadServiceImpl extends ServiceImpl<FileUploadMapper, FileUpl
         }
         queryWrapper.orderByAsc("id");
         List<FileUpload> fileUploadList = baseMapper.selectList(queryWrapper);
-        List<FileUploadVO> list = new ArrayList<>();
-        fileUploadList.forEach(fileUpload1 -> {
-            FileUploadVO fileUploadVO = new FileUploadVO();
-            BeanUtil.copyProperties(fileUpload1, fileUploadVO);
-            list.add(fileUploadVO);
-        });
+        List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload1 -> CopyPropertiesUtils.copyProperties(fileUpload1, FileUploadVO.class)).collect(Collectors.toList());
         Page<FileUpload> page1 = baseMapper.selectPage(page, queryWrapper);
         Page<FileUploadVO> resPage = new Page<>();
         BeanUtil.copyProperties(page1,resPage);
-        return resPage.setRecords(list);
+        return resPage.setRecords(collect);
     }
 }
 
