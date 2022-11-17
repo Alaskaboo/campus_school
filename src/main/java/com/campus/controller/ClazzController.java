@@ -10,6 +10,7 @@ import com.campus.entity.vo.Clazz.ClazzStudentVO;
 import com.campus.entity.vo.Clazz.ClazzTeacherVO;
 import com.campus.entity.vo.Clazz.ClazzVO;
 import com.campus.entity.vo.ClazzUserVO;
+import com.campus.entity.vo.Teacher.TeacherVO2;
 import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
 import com.campus.util.RedisUtil;
@@ -81,6 +82,25 @@ public class ClazzController {
         BeanUtils.copyProperties(clazz,clazzTeacherVO);
         clazzTeacherVO.setTeacherList(collect);
         return ResultBody.ok().data("clazzTeacherList",clazzTeacherVO).message(CodeConfig.QUERY_SUCCESS.message);
+    }
+    /**
+     * 查询老师下的班级
+     *
+     * @param account
+     * @return
+     */
+    @GetMapping("/queryTeacherClazz/teacherAccount={account}")
+    public ResultBody getTeacherClazz(@PathVariable("account") String account) {
+        Teacher teacher1 = teacherService.lambdaQuery().eq(Teacher::getAccount, account).one();
+        if (teacher1 == null) {
+            return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
+        }
+        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id="+ teacher1.getId()));
+        List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
+        TeacherVO2 teacherVO = new TeacherVO2();
+        BeanUtils.copyProperties(teacher1,teacherVO);
+        teacherVO.setClazzList(collect);
+        return ResultBody.ok().data("teacherClazzList",teacherVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
     /**
      * 模糊查询
