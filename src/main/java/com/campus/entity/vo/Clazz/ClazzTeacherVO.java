@@ -19,7 +19,6 @@ public class ClazzTeacherVO {
 
     private String college;
 
-    private String grade;
 
     private String major;
 

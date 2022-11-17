@@ -35,11 +35,7 @@ public class Clazz implements Serializable {
      */
     @TableField(value = "college")
     private String college;
-    /**
-     * 年级
-     */
-    @TableField(value = "grade")
-    private String grade;
+
     /**
      * 专业
      */
