@@ -177,20 +177,16 @@ public class FileUploadController {
     /**
      * 班级普通文件查询
      *
-     * @param school
      * @param clazzNum
      * @return
      */
     @GetMapping("/clazzName/getClazzHonors")
-    public ResultBody getClazzHonors(String school, String clazzNum) {
-        if (StringUtils.isBlank(school) && StringUtils.isBlank(clazzNum)) {
-            return ResultBody.error(CodeConfig.QUERY_FAIL);
-        }
-        if (StringUtils.isBlank(school)) {
+    public ResultBody getClazzHonors(Integer clazzNum) {
+        if (clazzNum == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
         // 查询全表
-        List<Clazz> clazzList = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(StringUtils.isNotBlank(clazzNum),Clazz::getClassNum, clazzNum).list();
+        List<Clazz> clazzList = clazzService.lambdaQuery().eq(true,Clazz::getClassNum, clazzNum).list();
         return lambdaQueryClazz(clazzList);
     }
 
@@ -199,7 +195,9 @@ public class FileUploadController {
         clazzList.forEach(clazz1 -> {
             FileUploadClazzVO fileUploadClazzVO = new FileUploadClazzVO();
             BeanUtil.copyProperties(clazz1, fileUploadClazzVO);
-            List<FileUpload> fileUploadList = fileUploadService.list(new QueryWrapper<FileUpload>().inSql("id", "select id from t_file_upload where clazz_name=" + clazz1.getId()));
+            List<FileUpload> fileUploadList = fileUploadService
+                    .list(new QueryWrapper<FileUpload>()
+                            .inSql("id", "select id from t_file_upload where clazz_name=" + clazz1.getClassNum()));
             List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload -> CopyPropertiesUtils.copyProperties(fileUpload, FileUploadVO.class)).collect(Collectors.toList());
             fileUploadClazzVO.setFileUploadList(collect);
             list.add(fileUploadClazzVO);
