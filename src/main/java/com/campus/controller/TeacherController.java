@@ -7,7 +7,8 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
-import com.campus.entity.vo.*;
+import com.campus.entity.vo.Clazz.ClazzVO;
+import com.campus.entity.vo.Teacher.TeacherVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
@@ -15,7 +16,6 @@ import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -145,7 +145,7 @@ public class TeacherController {
      * @return
      */
     @PostMapping("/join/{id}")
-    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, String classNum) {
+    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, Integer classNum) {
         // 1. 通过school和classNum确定唯一数据
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();
         //数据库无数据

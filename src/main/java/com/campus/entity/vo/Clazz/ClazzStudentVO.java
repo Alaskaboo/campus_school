@@ -1,6 +1,9 @@
-package com.campus.entity.vo;
+package com.campus.entity.vo.Clazz;
 
+import com.campus.entity.vo.ClazzUserVO;
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * 学生下面班级封装
@@ -8,7 +11,7 @@ import lombok.Data;
  * @Date: 2022-11-07 10:29
  **/
 @Data
-public class ClazzVO {
+public class ClazzStudentVO {
 
     private Integer id;
 
@@ -22,7 +25,7 @@ public class ClazzVO {
 
     private String classes;
 
-    private String classNum;
+    private Integer classNum;
 
-    private String createBy;
+    private List<ClazzUserVO> studentList;
 }

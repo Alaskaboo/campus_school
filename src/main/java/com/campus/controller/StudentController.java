@@ -8,8 +8,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
-import com.campus.entity.vo.ClazzVO;
-import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.Clazz.ClazzVO;
+import com.campus.entity.vo.Student.StudentVO;
 import com.campus.service.ClazzService;
 import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
@@ -170,7 +170,7 @@ public class StudentController {
     }
 
     @PostMapping("/join/{id}")
-    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, String classNum) {
+    public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, Integer classNum) {
         // 1. 通过school和classNum确定唯一数据
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();
         //数据库无数据

@@ -6,8 +6,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.constant.Constant;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
+import com.campus.entity.vo.Clazz.ClazzStudentVO;
+import com.campus.entity.vo.Clazz.ClazzTeacherVO;
+import com.campus.entity.vo.ClazzUserVO;
 import com.campus.service.*;
+import com.campus.util.CopyPropertiesUtils;
 import com.campus.util.RedisUtil;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @Author: AlaskaBoo
@@ -25,9 +31,9 @@ import java.util.List;
 @RequestMapping("/api/clazz")
 public class ClazzController {
     @Autowired
-    private ClazzService clazzService;
-    @Autowired
     RedisUtil redisUtil;
+    @Autowired
+    private ClazzService clazzService;
     @Autowired
     private ClazzTeacherService clazzTeacherService;
     @Autowired
@@ -38,137 +44,85 @@ public class ClazzController {
     private TeacherService teacherService;
 
     /**
-     * 新增班级
+     * 查询班级下的学生
      *
-     * @param clazz
+     * @param clazzNum
      * @return
      */
-    @PostMapping
-    public ResultBody saveClazz(@RequestBody Clazz clazz) {
-        return clazzService.saveClazz(clazz);
-    }
-
-    /**
-     * 批量删除
-     *
-     * @param ids
-     * @return
-     */
-    @DeleteMapping
-    public ResultBody deleteClazzByIds(Long[] ids) {
-        try {
-            clazzService.removeByIds(Arrays.asList(ids));
-            clazzStudentService.remove(new QueryWrapper<ClazzStudent>().in("class_id", ids));
-            clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().in("class_id", ids));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResultBody.error().message(CodeConfig.DELETE_FAIL.message);
+    @GetMapping("/queryClazzStudent/clazzNum={clazzNum}")
+    public ResultBody getClazzStudent(@PathVariable("clazzNum") Integer clazzNum) {
+        Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getClassNum,clazzNum).one();
+        if (clazz == null) {
+            return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
-        return ResultBody.ok().message(CodeConfig.DELETE_SUCCESS.message);
+        List<Student> studentList = studentService.list(new QueryWrapper<Student>().inSql("id", "select student_id from t_clazz_student where class_id=" + clazz.getId()));
+        List<ClazzUserVO> collect = studentList.stream().map(student -> CopyPropertiesUtils.copyProperties(student, ClazzUserVO.class)).collect(Collectors.toList());
+        ClazzStudentVO clazzStudentVO = new ClazzStudentVO();
+        BeanUtils.copyProperties(clazz,clazzStudentVO);
+        clazzStudentVO.setStudentList(collect);
+        return ResultBody.ok().data("clazzStudentList",clazzStudentVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
-
     /**
-     * 更新班级
+     * 查询班级下的老师
      *
-     * @param clazz
+     * @param clazzNum
      * @return
      */
-    @PutMapping
-    public ResultBody updateClazz(@RequestBody Clazz clazz) {
-        try {
-            clazzService.updateById(clazz);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResultBody.error().message(CodeConfig.UPDATE_FAIL.message);
+    @GetMapping("/queryClazzTeacher/clazzNum={clazzNum}")
+    public ResultBody getClazzTeacher(@PathVariable("clazzNum") Integer clazzNum) {
+        Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getClassNum,clazzNum).one();
+        if (clazz == null) {
+            return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
-        return ResultBody.ok().message(CodeConfig.UPDATE_SUCCESS.message);
+        List<Teacher> teacherList = teacherService.list(new QueryWrapper<Teacher>().inSql("id", "select teacher_id from t_clazz_teacher where class_id="+ clazz.getId()));
+        List<ClazzUserVO> collect = teacherList.stream().map(teacher -> CopyPropertiesUtils.copyProperties(teacher, ClazzUserVO.class)).collect(Collectors.toList());
+        ClazzTeacherVO clazzTeacherVO = new ClazzTeacherVO();
+        BeanUtils.copyProperties(clazz,clazzTeacherVO);
+        clazzTeacherVO.setTeacherList(collect);
+        return ResultBody.ok().data("clazzTeacherList",clazzTeacherVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
-
-    /**
-     * 模糊查询
-     *
-     * @param currentPage
-     * @param pageSize
-     * @param clazz
-     * @return
-     */
-    @GetMapping("/{currentPage}/{pageSize}")
-    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
-        //分页信息封装Page对象
-        Page<Clazz> page = new Page<>(currentPage, pageSize);
-        //进行查询
-        IPage<Clazz> clazzInfo = clazzService.getClazzPage(page, clazz);
-        List<Clazz> clazzList = clazzInfo.getRecords();
-        for (Clazz clazz1 : clazzList) {
-            List<Student> studentList = studentService.list(new QueryWrapper<Student>().inSql("id", "select student_id from t_clazz_student where class_id=" + clazz1.getId()));
-            List<Teacher> teacherList = teacherService.list(new QueryWrapper<Teacher>().inSql("id", "select teacher_id from t_clazz_teacher where class_id=" + clazz1.getId()));
-            clazz1.setStudentList(studentList);
-            clazz1.setTeacherList(teacherList);
-        }
-        if (clazzInfo.getTotal() > 0) {
-            //封装Result返回
-            return ResultBody.ok().data("clazzInfo", clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
-        }
-        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
-    }
-
-    /**
-     * 根据id查询
-     *
-     * @param id
-     * @return
-     */
-    @GetMapping("/{id}")
-    public ResultBody getClazzById(@PathVariable("id") Integer id) {
-
-        Clazz clazzInfo = clazzService.getById(id);
-        List<Student> studentList = studentService.list(new QueryWrapper<Student>().inSql("id", "select student_id from t_clazz_student where class_id=" + clazzInfo.getId()));
-        List<Teacher> teacherList = teacherService.list(new QueryWrapper<Teacher>().inSql("id", "select teacher_id from t_clazz_teacher where class_id=" + clazzInfo.getId()));
-        clazzInfo.setStudentList(studentList);
-        clazzInfo.setTeacherList(teacherList);
-        return ResultBody.ok().data("clazzInfo", clazzInfo).message(CodeConfig.QUERY_SUCCESS.message);
-    }
-
 
     /**
      * 更新班级学生信息
+     *
      * @param id
      * @param studentIds
      * @return
      */
     @PostMapping("/updateClazzStudentIds/{id}")
-    public ResultBody updateStudents(@PathVariable(value = "id")Long id,@RequestBody Long[] studentIds){
-        List<ClazzStudent> clazzStudentList=new ArrayList<>();
-        Arrays.stream(studentIds).forEach(studentId->{
-            ClazzStudent clazzStudent=new ClazzStudent();
+    public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] studentIds) {
+        List<ClazzStudent> clazzStudentList = new ArrayList<>();
+        Arrays.stream(studentIds).forEach(studentId -> {
+            ClazzStudent clazzStudent = new ClazzStudent();
             clazzStudent.setStudentId(studentId);
             clazzStudent.setClassId(id);
             clazzStudentList.add(clazzStudent);
         });
-        clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("class_id",id));
+        clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("class_id", id));
         clazzStudentService.saveBatch(clazzStudentList);
         redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
-        return ResultBody.ok().data("clazzStudentList",clazzStudentList);
+        return ResultBody.ok().data("clazzStudentList", clazzStudentList);
     }
 
     /**
      * 更新班级老师信息
+     *
      * @param id
      * @param teacherIds
      * @return
      */
     @PostMapping("/updateClazzTeacherIds/{id}")
-    public ResultBody updateTeachers(@PathVariable(value = "id")Long id,@RequestBody Long[] teacherIds){
-        List<ClazzTeacher> clazzTeacherList=new ArrayList<>();
-        Arrays.stream(teacherIds).forEach(teacherId->{
-            ClazzTeacher clazzTeacher=new ClazzTeacher();
+    public ResultBody updateTeachers(@PathVariable(value = "id") Long id, @RequestBody Long[] teacherIds) {
+        List<ClazzTeacher> clazzTeacherList = new ArrayList<>();
+        Arrays.stream(teacherIds).forEach(teacherId -> {
+            ClazzTeacher clazzTeacher = new ClazzTeacher();
             clazzTeacher.setTeacherId(teacherId);
             clazzTeacher.setClassId(id);
             clazzTeacherList.add(clazzTeacher);
         });
-        clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().eq("class_id",id));
+        clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().eq("class_id", id));
         clazzTeacherService.saveBatch(clazzTeacherList);
         redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
-        return ResultBody.ok().data("clazzTeacherList",clazzTeacherList);
+        return ResultBody.ok().data("clazzTeacherList", clazzTeacherList);
     }
 }

@@ -7,15 +7,13 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.Student;
-import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.Student.StudentVO;
 import com.campus.mapper.StudentMapper;
 import com.campus.service.StudentService;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**

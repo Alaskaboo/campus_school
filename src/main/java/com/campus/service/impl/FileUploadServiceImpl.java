@@ -7,15 +7,12 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.FileUpload;
-import com.campus.entity.Student;
-import com.campus.entity.vo.FileUploadVO;
-import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.File.FileUploadVO;
 import com.campus.service.FileUploadService;
 import com.campus.mapper.FileUploadMapper;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 

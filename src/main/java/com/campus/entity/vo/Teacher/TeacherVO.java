@@ -1,11 +1,7 @@
-package com.campus.entity.vo;
+package com.campus.entity.vo.Teacher;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.campus.entity.Clazz;
 import com.campus.entity.SysUser;
+import com.campus.entity.vo.Clazz.ClazzVO;
 import lombok.Data;
 
 import java.util.List;

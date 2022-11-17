@@ -1,4 +1,4 @@
-package com.campus.entity.vo;
+package com.campus.entity.vo.File;
 
 import lombok.Data;
 

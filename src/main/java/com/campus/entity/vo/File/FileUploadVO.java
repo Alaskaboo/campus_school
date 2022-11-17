@@ -1,4 +1,4 @@
-package com.campus.entity.vo;
+package com.campus.entity.vo.File;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
@@ -10,21 +10,17 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 
  * @author Alaskaboo
- * @TableName t_file
  */
-@TableName(value ="t_file")
 @Data
-public class FileVo implements Serializable {
-
+public class FileUploadVO implements Serializable {
     private Integer id;
 
-    private String oldFilename;
-
-    private String newFilename;
+    private String fileType;
 
     private String path;
+
+    private Integer isShow;
 
     private String remark;
 

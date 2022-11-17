@@ -6,16 +6,13 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.Student;
 import com.campus.entity.Teacher;
-import com.campus.entity.vo.StudentVO;
-import com.campus.entity.vo.TeacherVO;
+import com.campus.entity.vo.Teacher.TeacherVO;
 import com.campus.mapper.TeacherMapper;
 import com.campus.service.TeacherService;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 

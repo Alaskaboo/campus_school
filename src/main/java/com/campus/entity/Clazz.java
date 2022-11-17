@@ -54,7 +54,7 @@ public class Clazz implements Serializable {
      * 班级代号
      */
     @TableField(value = "class_num")
-    private String classNum;
+    private Integer classNum;
     /**
      * 创建人的用户id
      */

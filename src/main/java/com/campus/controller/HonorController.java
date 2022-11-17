@@ -1,13 +1,9 @@
 package com.campus.controller;
 
-import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.campus.config.CodeConfig;
 import com.campus.entity.*;
-import com.campus.entity.vo.AuditVO;
-import com.campus.entity.vo.FileVo;
-import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.File.FileVo;
 import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -165,7 +160,7 @@ public class HonorController {
     public ResultBody selectHonorFileById(@PathVariable Long id) {
         //1.获取荣誉信息
         Honor honorInfo = honorService.getById(id);
-        if ((honorInfo == null)) {
+        if (honorInfo == null) {
             return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
         }
         //2.获取文件

@@ -1,6 +1,6 @@
-package com.campus.entity.vo;
+package com.campus.entity.vo.Teacher;
 
-import com.campus.entity.SysUser;
+import com.campus.entity.vo.Clazz.ClazzVO;
 import lombok.Data;
 
 import java.util.List;
