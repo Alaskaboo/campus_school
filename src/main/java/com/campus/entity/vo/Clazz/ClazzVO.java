@@ -16,7 +16,6 @@ public class ClazzVO {
 
     private String college;
 
-
     private String major;
 
     private String classes;

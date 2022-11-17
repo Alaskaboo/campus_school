@@ -19,5 +19,12 @@ public interface ClazzService extends IService<Clazz> {
      * @return
      */
     ResultBody saveClazz(Clazz clazz);
-
+    /**
+     * 班级查询
+     *
+     * @param page
+     * @param clazz
+     * @return
+     */
+    IPage<Clazz> getClazzPage(Page<Clazz> page, Clazz clazz);
 }

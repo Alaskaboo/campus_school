@@ -50,6 +50,30 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
         return ResultBody.ok().message(CodeConfig.SAVE_SUCCESS.message).data("clazz", clazz);
     }
 
+    @Override
+    public IPage<Clazz> getClazzPage(Page<Clazz> page, Clazz clazz) {
+        //判断要模糊查询的数据是否为空，在放进条件控制器queryWrapper
+        QueryWrapper<Clazz> queryWrapper = new QueryWrapper<>();
+        if (!StringUtils.isEmpty(clazz.getSchool())) {
+            queryWrapper.like("school", clazz.getSchool());
+        }
+        if(!StringUtils.isEmpty(clazz.getCollege())){
+            queryWrapper.like("college", clazz.getCollege());
+        }
+        if(!StringUtils.isEmpty(clazz.getMajor())){
+            queryWrapper.like("major", clazz.getMajor());
+        }
+        if(!StringUtils.isEmpty(clazz.getClasses())){
+            queryWrapper.like("classes", clazz.getClasses());
+        }
+        if (clazz.getClassNum()!=null) {
+            queryWrapper.like("class_num", clazz.getClassNum());
+        }
+        queryWrapper.orderByDesc("id");
+        Page<Clazz> clazzPage = baseMapper.selectPage(page, queryWrapper);
+        return clazzPage;
+    }
+
 }
 
 

@@ -8,6 +8,7 @@ import com.campus.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.Clazz.ClazzStudentVO;
 import com.campus.entity.vo.Clazz.ClazzTeacherVO;
+import com.campus.entity.vo.Clazz.ClazzVO;
 import com.campus.entity.vo.ClazzUserVO;
 import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
@@ -80,6 +81,28 @@ public class ClazzController {
         BeanUtils.copyProperties(clazz,clazzTeacherVO);
         clazzTeacherVO.setTeacherList(collect);
         return ResultBody.ok().data("clazzTeacherList",clazzTeacherVO).message(CodeConfig.QUERY_SUCCESS.message);
+    }
+    /**
+     * 模糊查询
+     *
+     * @param currentPage
+     * @param pageSize
+     * @param clazz
+     * @return
+     */
+    @GetMapping("/{currentPage}/{pageSize}")
+    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
+        //分页信息封装Page对象
+        Page<Clazz> page = new Page<>(currentPage, pageSize);
+        //进行查询
+        IPage<Clazz> clazzInfo = clazzService.getClazzPage(page, clazz);
+        List<Clazz> clazzList = clazzInfo.getRecords();
+        List<ClazzVO> collect = clazzList.stream().map(clazz1 -> CopyPropertiesUtils.copyProperties(clazz1, ClazzVO.class)).collect(Collectors.toList());
+        if (clazzInfo.getTotal() > 0) {
+            //封装Result返回
+            return ResultBody.ok().data("clazzInfo", collect).message(CodeConfig.QUERY_SUCCESS.message);
+        }
+        return ResultBody.error().message(CodeConfig.QUERY_FAIL.message);
     }
 
     /**
