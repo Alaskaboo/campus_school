@@ -15,6 +15,7 @@ import com.campus.service.StudentService;
 import com.campus.service.SysUserService;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,6 +51,7 @@ public class StudentController {
      * @return
      */
     @PostMapping
+    @CacheEvict(value = "studentInfo", key = "#student")
     public ResultBody save(@RequestBody Student student) {
         if (student.getId() == null || student.getId() == -1) {
             studentService.save(student);
@@ -66,7 +68,8 @@ public class StudentController {
      * @return
      */
     @RequestMapping("/info/{account}")
-    private ResultBody selectByAccount(@PathVariable String account) {
+    @Cacheable(value = "studentInfo", key = "#account")
+    public ResultBody selectByAccount(@PathVariable String account) {
         Student studentInfo = studentService.lambdaQuery().in(Student::getAccount, account).one();
         if (studentInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
@@ -86,7 +89,7 @@ public class StudentController {
      * @return
      */
     @GetMapping("/{id}")
-    @Cacheable(value = "studentInfoById", key = "#id")
+    @Cacheable(value = "studentInfo", key = "#id")
     public ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.getById(id);
         StudentVO studentVO = new StudentVO();
@@ -104,7 +107,8 @@ public class StudentController {
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
-    private ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Student student) {
+    @Cacheable(value = "studentInfo", key = "#student")
+    public ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Student student) {
         Page<Student> studentPage = new Page<>(currentPage, pageSize);
         //分页
         IPage<StudentVO> studentInfo = studentService.selectStudentList(studentPage, student);
@@ -133,6 +137,7 @@ public class StudentController {
      * @return
      */
     @DeleteMapping
+    @CacheEvict(value = "studentInfo", allEntries =true)
     public ResultBody deleteStudentByIds(Long[] ids) {
         try {
             studentService.removeByIds(Arrays.asList(ids));
@@ -153,6 +158,7 @@ public class StudentController {
      */
 
     @PostMapping("/updateStudentClazzIds/{id}")
+    @CacheEvict(value = "studentInfo", allEntries =true)
     public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] clazzIds) {
         List<ClazzStudent> clazzStudentList = new ArrayList<>();
         Arrays.stream(clazzIds).forEach(clazzId -> {
@@ -167,6 +173,7 @@ public class StudentController {
     }
 
     @PostMapping("/join/{id}")
+    @CacheEvict(value = "studentInfo", allEntries =true)
     public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, Integer classNum) {
         // 1. 通过school和classNum确定唯一数据
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();
@@ -195,6 +202,7 @@ public class StudentController {
      * @return
      */
     @PutMapping("/updateUserType/{id}/userType/{userType}")
+    @CacheEvict(value = "studentInfo", allEntries =true)
     public ResultBody updateUserType(@PathVariable(value = "id") Integer id, @PathVariable(value = "userType") String userType) {
         Student student = studentService.lambdaQuery().eq(Student::getId, id).one();
         String account = student.getAccount();
