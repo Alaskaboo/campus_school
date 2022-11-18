@@ -14,6 +14,8 @@ import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,6 +50,7 @@ public class ClazzController {
      * @return
      */
     @GetMapping("/queryClazzStudent/clazzNum={clazzNum}")
+    @Cacheable(value = "clazz")
     public ResultBody getClazzStudent(@PathVariable("clazzNum") Integer clazzNum) {
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getClassNum,clazzNum).one();
         if (clazz == null) {
@@ -67,6 +70,7 @@ public class ClazzController {
      * @return
      */
     @GetMapping("/queryClazzTeacher/clazzNum={clazzNum}")
+    @Cacheable(value = "clazz")
     public ResultBody getClazzTeacher(@PathVariable("clazzNum") Integer clazzNum) {
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getClassNum,clazzNum).one();
         if (clazz == null) {
@@ -86,6 +90,7 @@ public class ClazzController {
      * @return
      */
     @GetMapping("/queryTeacherClazz/teacherAccount={account}")
+    @Cacheable(value = "clazz")
     public ResultBody getTeacherClazz(@PathVariable("account") String account) {
         Teacher teacher1 = teacherService.lambdaQuery().eq(Teacher::getAccount, account).one();
         if (teacher1 == null) {
@@ -107,6 +112,7 @@ public class ClazzController {
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
+    @Cacheable(value = "clazz")
     public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Clazz clazz) {
         //分页信息封装Page对象
         Page<Clazz> page = new Page<>(currentPage, pageSize);
@@ -128,6 +134,7 @@ public class ClazzController {
      * @param studentIds
      * @return
      */
+    @CacheEvict(value = "clazz")
     @PostMapping("/updateClazzStudentIds/{id}")
     public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] studentIds) {
         List<ClazzStudent> clazzStudentList = new ArrayList<>();
@@ -150,6 +157,7 @@ public class ClazzController {
      * @return
      */
     @PostMapping("/updateClazzTeacherIds/{id}")
+    @CacheEvict(value = "clazz")
     public ResultBody updateTeachers(@PathVariable(value = "id") Long id, @RequestBody Long[] teacherIds) {
         List<ClazzTeacher> clazzTeacherList = new ArrayList<>();
         Arrays.stream(teacherIds).forEach(teacherId -> {

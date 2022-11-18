@@ -6,8 +6,11 @@ import com.campus.entity.*;
 import com.campus.entity.vo.File.FileVo;
 import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -50,7 +53,8 @@ public class HonorController {
      * @return
      */
     @PostMapping("/{id}")
-    public ResultBody saveHonor(@PathVariable("id") Long id, @RequestBody Honor honor) {
+    @CacheEvict(value = "Honor")
+    public ResultBody saveHonor(@PathVariable("id") Long id, @NotNull @RequestBody Honor honor) {
         //1.保存荣誉
         honor.setUploadTime(new Date());
         honorService.save(honor);
@@ -70,6 +74,7 @@ public class HonorController {
      * @return
      */
     @GetMapping("/student/{id}")
+    @Cacheable(value = "Honor")
     public ResultBody selectTeacherById(@PathVariable Long id) {
         //1.获取学生信息
         Student studentInfo = studentService.getById(id);
@@ -94,6 +99,7 @@ public class HonorController {
      * @return
      */
     @PutMapping("/{id}")
+    @CacheEvict(value = "Honor")
     public ResultBody updateHonor(@RequestBody Honor honor) {
         if (honor.getId() != null) {
             honor.setUpdateTime(new Date());
@@ -113,6 +119,7 @@ public class HonorController {
      * @return
      */
     @PostMapping("/upload/{id}")
+    @CacheEvict(value = "Honor")
     public ResultBody upload(@PathVariable Long id, @RequestParam("file") MultipartFile multipartFile, String remark) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -157,6 +164,7 @@ public class HonorController {
      * 根据荣誉查询文件
      */
     @GetMapping("/student/upload/id={id}")
+    @Cacheable(value = "Honor")
     public ResultBody selectHonorFileById(@PathVariable Long id) {
         //1.获取荣誉信息
         Honor honorInfo = honorService.getById(id);
@@ -173,6 +181,7 @@ public class HonorController {
      * 删除荣誉图片
      */
     @DeleteMapping("/delete/{id}")
+    @CacheEvict(value = "Honor")
     public ResultBody deleteImg(@PathVariable Long id, @RequestParam("file") String[] fileName) {
 
         try {

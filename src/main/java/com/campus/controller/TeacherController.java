@@ -6,7 +6,10 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
-import com.campus.entity.*;
+import com.campus.entity.Clazz;
+import com.campus.entity.ClazzTeacher;
+import com.campus.entity.ResultBody;
+import com.campus.entity.Teacher;
 import com.campus.entity.vo.Clazz.ClazzVO;
 import com.campus.entity.vo.Teacher.TeacherVO;
 import com.campus.service.ClazzService;
@@ -14,6 +17,8 @@ import com.campus.service.ClazzTeacherService;
 import com.campus.service.TeacherService;
 import com.campus.util.CopyPropertiesUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
@@ -45,6 +50,7 @@ public class TeacherController {
      * @return
      */
     @PostMapping
+    @CacheEvict(value = "teacherInfo", allEntries =true)
     public ResultBody save(@RequestBody Teacher teacher) {
         if (teacher.getId() == null || teacher.getId() == -1) {
             teacherService.save(teacher);
@@ -61,6 +67,7 @@ public class TeacherController {
      * @return
      */
     @GetMapping("/{id}")
+    @Cacheable(value = "teacherInfo", key = "#id")
     public ResultBody selectTeacherById(@PathVariable Long id) {
         Teacher teacherInfo = teacherService.getById(id);
         TeacherVO teacherVO = new TeacherVO();
@@ -78,7 +85,8 @@ public class TeacherController {
      * @return
      */
     @RequestMapping("/info/{account}")
-    private ResultBody selectByAccount(@PathVariable String account) {
+    @Cacheable(value = "teacherInfo", key = "#account")
+    public ResultBody selectByAccount(@PathVariable String account) {
         Teacher teacherInfo = teacherService.lambdaQuery().in(Teacher::getAccount, account).one();
         if (teacherInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
@@ -125,6 +133,7 @@ public class TeacherController {
      * @return
      */
     @DeleteMapping
+    @CacheEvict(value = "teacherInfo", allEntries =true)
     public ResultBody deleteStudentByIds(Long[] ids) {
         try {
             teacherService.removeByIds(Arrays.asList(ids));
@@ -145,6 +154,7 @@ public class TeacherController {
      * @return
      */
     @PostMapping("/join/{id}")
+    @CacheEvict(value = "teacherInfo", allEntries =true)
     public ResultBody joinClazzStudent(@PathVariable(value = "id") Long id, String school, Integer classNum) {
         // 1. 通过school和classNum确定唯一数据
         Clazz clazz = clazzService.lambdaQuery().eq(Clazz::getSchool, school).eq(Clazz::getClassNum, classNum).one();

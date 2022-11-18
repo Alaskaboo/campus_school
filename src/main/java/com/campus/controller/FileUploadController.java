@@ -6,15 +6,20 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
-import com.campus.entity.*;
+import com.campus.entity.Clazz;
+import com.campus.entity.FileUpload;
+import com.campus.entity.ResultBody;
 import com.campus.entity.vo.File.FileUploadClazzVO;
 import com.campus.entity.vo.File.FileUploadVO;
 import com.campus.service.ClazzService;
 import com.campus.service.FileUploadService;
 import com.campus.service.UploadService;
 import com.campus.util.CopyPropertiesUtils;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -52,6 +57,7 @@ public class FileUploadController {
      * @return
      */
     @PostMapping("/upload")
+    @CacheEvict(value = "FileUpload")
     public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileName, String fileType) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -97,6 +103,7 @@ public class FileUploadController {
      * @return
      */
     @DeleteMapping("/{id}")
+    @CacheEvict(value = "FileUpload")
     public ResultBody deleteImg(@PathVariable Long id) {
         FileUpload fileUpload = fileUploadService.lambdaQuery().in(FileUpload::getId, id).one();
         String uuidName = fileUpload.getUuidName();
@@ -113,6 +120,7 @@ public class FileUploadController {
      * @return
      */
     @PutMapping
+    @CacheEvict(value = "FileUpload")
     public ResultBody uploadByUpdate(MultipartFile multipartFile, FileUpload fileUpload) {
         if (multipartFile != null) {
             String originalFilename = multipartFile.getOriginalFilename();
@@ -161,6 +169,7 @@ public class FileUploadController {
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
+    @Cacheable(value = "FileUpload")
     public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, FileUpload fileUpload) {
         //分页信息封装Page对象
         Page<FileUpload> page = new Page<>(currentPage, pageSize);
@@ -180,6 +189,7 @@ public class FileUploadController {
      * @return
      */
     @GetMapping("/clazzName/getClazzHonors")
+    @Cacheable(value = "FileUpload")
     public ResultBody getClazzHonors(Integer clazzNum) {
         if (clazzNum == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
@@ -189,7 +199,7 @@ public class FileUploadController {
         return lambdaQueryClazz(clazzList);
     }
 
-    private ResultBody lambdaQueryClazz(List<Clazz> clazzList) {
+    private ResultBody lambdaQueryClazz(@NotNull List<Clazz> clazzList) {
         List<FileUploadClazzVO> list = new ArrayList<>();
         clazzList.forEach(clazz1 -> {
             FileUploadClazzVO fileUploadClazzVO = new FileUploadClazzVO();

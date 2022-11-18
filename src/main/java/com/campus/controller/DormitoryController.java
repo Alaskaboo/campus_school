@@ -2,16 +2,19 @@ package com.campus.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.campus.entity.*;
 import com.campus.entity.bo.StudentAttendanceInfoBO;
 import com.campus.entity.vo.CheckInUserVO;
-import com.campus.entity.*;
 import com.campus.mapper.BuildingMapper;
 import com.campus.mapper.CheckInMapper;
 import com.campus.mapper.DormitoryMapper;
 import com.campus.mapper.StudentMapper;
 import com.campus.util.ExcelUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;

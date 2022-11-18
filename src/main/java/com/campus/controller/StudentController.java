@@ -51,7 +51,7 @@ public class StudentController {
      * @return
      */
     @PostMapping
-    @CacheEvict(value = "studentInfo", key = "#student")
+    @CacheEvict(value = "studentInfo", allEntries =true)
     public ResultBody save(@RequestBody Student student) {
         if (student.getId() == null || student.getId() == -1) {
             studentService.save(student);
