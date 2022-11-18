@@ -4,7 +4,7 @@ spring:
   config:
     activate:
       on-profile:
-        - prod
+        - test
   elasticsearch:
     rest:
       uris:
