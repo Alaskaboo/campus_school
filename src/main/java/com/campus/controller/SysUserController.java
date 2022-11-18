@@ -2,7 +2,7 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.common.constant.Constant;
-import com.campus.common.constant.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysUser;
 import com.campus.entity.SysUserRole;

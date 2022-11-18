@@ -1,4 +1,4 @@
-package com.campus.common.constant.config;
+package com.campus.common.config;
 
 import com.campus.util.FastJson2JsonRedisSerializer;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;

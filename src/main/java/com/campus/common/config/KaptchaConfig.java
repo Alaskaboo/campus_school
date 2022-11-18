@@ -1,4 +1,4 @@
-package com.campus.common.constant.config;
+package com.campus.common.config;
 
 import com.google.code.kaptcha.impl.DefaultKaptcha;
 import com.google.code.kaptcha.util.Config;

@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.common.constant.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.Clazz;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysUser;

@@ -1,4 +1,4 @@
-package com.campus.common.constant.config;
+package com.campus.common.config;
 
 import com.campus.common.security.*;
 import org.springframework.beans.factory.annotation.Autowired;

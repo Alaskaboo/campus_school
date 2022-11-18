@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.campus.common.constant.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.File;
 import com.campus.entity.ResultBody;
 import com.campus.entity.vo.AuditVO;

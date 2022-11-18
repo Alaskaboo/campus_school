@@ -1,4 +1,4 @@
-package com.campus.common.constant.config;
+package com.campus.common.config;
 
 /**
  * @Author: AlaskaBoo

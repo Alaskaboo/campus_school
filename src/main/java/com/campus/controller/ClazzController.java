@@ -3,7 +3,7 @@ package com.campus.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.Clazz.ClazzStudentVO;
 import com.campus.entity.vo.Clazz.ClazzTeacherVO;
