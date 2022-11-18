@@ -35,7 +35,12 @@ public class AttendController {
     @Autowired
     private LeaveMapper leaveMapper;
 
-    //出勤表
+    /**
+     * 查看班级出勤情况，需要查询数据库，不用缓存
+     * @param classid
+     * @param map
+     * @return
+     */
     @RequestMapping("/attendance/{classid}")
     public ResultBody attendance(@PathVariable("classid") Integer classid,@RequestBody Map<String,Integer> map){
         Set<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toSet());
@@ -52,7 +57,16 @@ public class AttendController {
         return ResultBody.ok().data("data",data);
     }
 
-
+    /**
+     * 返回班级出勤情况Excel表的下载地址，需要查询数据库，不用缓存
+     * @param classid
+     * @param map
+     * @return
+     * @throws IOException
+     * @throws InvocationTargetException
+     * @throws IllegalAccessException
+     * @throws NoSuchMethodException
+     */
     @RequestMapping("/attendance/download/{classid}")
     public ResultBody download(@PathVariable("classid") Integer classid,@RequestBody Map<String,Integer> map) throws IOException, InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         List<Long> students = clazzStudentMapper.selectList(new QueryWrapper<ClazzStudent>().eq("class_id", classid)).stream().map(ClazzStudent::getStudentId).collect(Collectors.toList());
@@ -74,6 +88,11 @@ public class AttendController {
     }
 
 
+    /**
+     * 请假申请接口
+     * @param leave
+     * @return
+     */
     //请假，需要传入班级id，学生account，第几周，第几天，第几节课
     @RequestMapping("/askforleave")
     public ResultBody forLeave(@RequestBody NoteForLeave leave){

@@ -31,6 +31,12 @@ public class DormitoryController {
     private CheckInMapper checkInMapper;
 
 
+    /**
+     * 查询对应时间戳的宿舍考勤情况
+     * @param admin
+     * @param time
+     * @return
+     */
     @RequestMapping("/resident/{admin}")
     public ResultBody resident(@PathVariable("admin") String admin,@RequestBody Map<String,Long> time){
         long divi=24*60*60*1000;
@@ -53,6 +59,17 @@ public class DormitoryController {
         return ResultBody.ok().data("data",data);
     }
 
+
+    /**
+     * 宿舍考勤情况Excel表的下载地址
+     * @param admin
+     * @param time
+     * @return
+     * @throws IOException
+     * @throws InvocationTargetException
+     * @throws IllegalAccessException
+     * @throws NoSuchMethodException
+     */
     @RequestMapping("/resident/download/{admin}")
     public ResultBody download(@PathVariable("admin") String admin,@RequestBody Map<String,Long> time) throws IOException, InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         long divi=24*60*60*1000;
@@ -79,6 +96,11 @@ public class DormitoryController {
         return ResultBody.ok().data("path",excelPath);
     }
 
+    /**
+     * 打卡申请接口
+     * @param account
+     * @return
+     */
     @RequestMapping("/signin/add/{account}")
     public ResultBody signIn(@PathVariable("account") String account){
         DormitoryEntity info = dormitoryMapper.selectOne(new QueryWrapper<DormitoryEntity>().eq("account", account));
