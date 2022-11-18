@@ -5,8 +5,7 @@ import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.Constant;
-import com.campus.config.CodeConfig;
+import com.campus.common.constant.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.Clazz.ClazzVO;
 import com.campus.entity.vo.Student.StudentVO;
@@ -15,8 +14,8 @@ import com.campus.service.ClazzStudentService;
 import com.campus.service.StudentService;
 import com.campus.service.SysUserService;
 import com.campus.util.CopyPropertiesUtils;
-import com.campus.util.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -39,8 +38,6 @@ public class StudentController {
     private StudentService studentService;
     @Autowired
     private SysUserService sysUserService;
-    @Autowired
-    private RedisUtil redisUtil;
     @Autowired
     private ClazzStudentService clazzStudentService;
     @Autowired
@@ -89,7 +86,8 @@ public class StudentController {
      * @return
      */
     @GetMapping("/{id}")
-    private ResultBody selectPermsById(@PathVariable Long id) {
+    @Cacheable(value = "studentInfoById", key = "#id")
+    public ResultBody selectPermsById(@PathVariable Long id) {
         Student studentInfo = studentService.getById(id);
         StudentVO studentVO = new StudentVO();
         BeanUtil.copyProperties(studentInfo, studentVO);
@@ -165,7 +163,6 @@ public class StudentController {
         });
         clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("student_id", id));
         clazzStudentService.saveBatch(clazzStudentList);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok().data("clazzStudentList", clazzStudentList);
     }
 

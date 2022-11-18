@@ -1,4 +1,4 @@
-package com.campus.config;
+package com.campus.common.constant.config;
 
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;

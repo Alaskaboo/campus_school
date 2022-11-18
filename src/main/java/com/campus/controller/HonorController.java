@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.config.CodeConfig;
+import com.campus.common.constant.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.File.FileVo;
 import com.campus.service.*;

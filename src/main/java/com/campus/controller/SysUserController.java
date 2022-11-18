@@ -2,13 +2,12 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.common.constant.Constant;
-import com.campus.config.CodeConfig;
+import com.campus.common.constant.config.CodeConfig;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysUser;
 import com.campus.entity.SysUserRole;
 import com.campus.service.SysUserRoleService;
 import com.campus.service.SysUserService;
-import com.campus.util.RedisUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,8 +31,6 @@ public class SysUserController {
     private SysUserService sysUserService;
     @Autowired
     private SysUserRoleService sysUserRoleService;
-    @Autowired
-    private RedisUtil redisUtil;
 
     @GetMapping("/info")
     @PreAuthorize("hasAuthority('system:user:query')")
@@ -160,7 +157,6 @@ public class SysUserController {
         });
         sysUserRoleService.remove(new QueryWrapper<SysUserRole>().eq("user_id", userId));
         sysUserRoleService.saveBatch(userRoleList);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 }

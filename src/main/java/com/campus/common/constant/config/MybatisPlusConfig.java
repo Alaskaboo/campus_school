@@ -1,4 +1,4 @@
-package com.campus.config;
+package com.campus.common.constant.config;
 
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;

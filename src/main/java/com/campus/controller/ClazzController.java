@@ -3,8 +3,7 @@ package com.campus.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.Constant;
-import com.campus.config.CodeConfig;
+import com.campus.common.constant.config.CodeConfig;
 import com.campus.entity.*;
 import com.campus.entity.vo.Clazz.ClazzStudentVO;
 import com.campus.entity.vo.Clazz.ClazzTeacherVO;
@@ -13,7 +12,6 @@ import com.campus.entity.vo.ClazzUserVO;
 import com.campus.entity.vo.Teacher.TeacherVO2;
 import com.campus.service.*;
 import com.campus.util.CopyPropertiesUtils;
-import com.campus.util.RedisUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,8 +30,6 @@ import java.util.stream.Collectors;
 @Transactional
 @RequestMapping("/api/clazz")
 public class ClazzController {
-    @Autowired
-    RedisUtil redisUtil;
     @Autowired
     private ClazzService clazzService;
     @Autowired
@@ -143,7 +139,6 @@ public class ClazzController {
         });
         clazzStudentService.remove(new QueryWrapper<ClazzStudent>().eq("class_id", id));
         clazzStudentService.saveBatch(clazzStudentList);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok().data("clazzStudentList", clazzStudentList);
     }
 
@@ -165,7 +160,6 @@ public class ClazzController {
         });
         clazzTeacherService.remove(new QueryWrapper<ClazzTeacher>().eq("class_id", id));
         clazzTeacherService.saveBatch(clazzTeacherList);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok().data("clazzTeacherList", clazzTeacherList);
     }
 }

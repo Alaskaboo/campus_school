@@ -2,7 +2,7 @@ package com.campus.entity;
 
 
 import cn.hutool.core.bean.BeanUtil;
-import com.campus.config.CodeConfig;
+import com.campus.common.constant.config.CodeConfig;
 import lombok.Data;
 
 import java.util.HashMap;

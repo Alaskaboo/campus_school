@@ -1,4 +1,4 @@
-package com.campus.config;
+package com.campus.common.constant.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.FileCopyUtils;

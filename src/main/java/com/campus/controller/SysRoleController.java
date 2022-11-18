@@ -2,7 +2,6 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.Constant;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysRole;
 import com.campus.entity.SysRoleMenu;
@@ -11,7 +10,6 @@ import com.campus.service.SysRoleMenuService;
 import com.campus.service.SysRoleService;
 import com.campus.service.SysUserRoleService;
 import com.campus.util.PageBean;
-import com.campus.util.RedisUtil;
 import com.campus.util.StringUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,9 +38,6 @@ public class SysRoleController {
 
     @Autowired
     private SysRoleMenuService sysRoleMenuService;
-
-    @Autowired
-    private RedisUtil redisUtil;
 
     @GetMapping("/listAll")
 
@@ -87,7 +82,6 @@ public class SysRoleController {
             sysRole.setUpdateTime(new Date());
             sysRoleService.updateById(sysRole);
         }
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 
@@ -116,7 +110,6 @@ public class SysRoleController {
     public ResultBody delete(Long[] ids) {
         sysRoleService.removeByIds(Arrays.asList(ids));
         sysUserRoleService.remove(new QueryWrapper<SysUserRole>().in("role_id", ids));
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 
@@ -152,7 +145,6 @@ public class SysRoleController {
         });
         sysRoleMenuService.remove(new QueryWrapper<SysRoleMenu>().eq("role_id", id));
         sysRoleMenuService.saveBatch(sysRoleMenuList);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 
