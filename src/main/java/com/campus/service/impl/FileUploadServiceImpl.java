@@ -34,9 +34,6 @@ public class FileUploadServiceImpl extends ServiceImpl<FileUploadMapper, FileUpl
         if (!StringUtils.isEmpty(fileUpload.getFileType())) {
             queryWrapper.like("file_type", fileUpload.getFileType());
         }
-        if (!StringUtils.isEmpty(fileUpload.getNewFilename())) {
-            queryWrapper.like("new_filename", fileUpload.getNewFilename());
-        }
         queryWrapper.orderByAsc("id");
         List<FileUpload> fileUploadList = baseMapper.selectList(queryWrapper);
         List<FileUploadVO> collect = fileUploadList.stream().map(fileUpload1 -> CopyPropertiesUtils.copyProperties(fileUpload1, FileUploadVO.class)).collect(Collectors.toList());

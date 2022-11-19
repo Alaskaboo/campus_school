@@ -46,12 +46,6 @@ public class FileUpload implements Serializable {
     private String oldFilename;
 
     /**
-     * 新文件名
-     */
-    @TableField(value = "new_filename")
-    private String newFilename;
-
-    /**
      * 文件大小
      */
     @TableField(value = "size")
