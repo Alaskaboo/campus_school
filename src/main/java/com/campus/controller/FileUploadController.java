@@ -58,7 +58,7 @@ public class FileUploadController {
      */
     @PostMapping("/upload")
     @CacheEvict(value = "FileUpload")
-    public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileName, String fileType) {
+    public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileName, String fileType,String clazzName) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
         int lastIndexOf = originalFilename.lastIndexOf(".");
@@ -75,6 +75,7 @@ public class FileUploadController {
             //数据落库
             file.setNewFilename(fileName);
             file.setFileType(fileType);
+            file.setClazzName(clazzName);
             file.setUuidName(newFileName);
             file.setUploadTime(new Date());
             file.setOldFilename(originalFilename);

@@ -14,6 +14,8 @@ public class FileUploadVO implements Serializable {
 
     private String fileType;
 
+    private String clazzName;
+
     private String path;
 
     private Integer isShow;
