@@ -58,7 +58,7 @@ public class FileUploadController {
      * @return
      */
     @PostMapping("/upload")
-    @CacheEvict(value = "FileUpload")
+    @CacheEvict(value = "FileUpload", allEntries =true)
     public ResultBody upload(@RequestParam("file") MultipartFile multipartFile, String remark, String fileType,String clazzName) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -104,7 +104,7 @@ public class FileUploadController {
      * @return
      */
     @DeleteMapping("/{id}")
-    @CacheEvict(value = "FileUpload")
+    @CacheEvict(value = "FileUpload", allEntries =true)
     public ResultBody deleteImg(@PathVariable Long id) {
         FileUpload fileUpload = fileUploadService.lambdaQuery().in(FileUpload::getId, id).one();
         String uuidName = fileUpload.getUuidName();
@@ -121,7 +121,7 @@ public class FileUploadController {
      * @return
      */
     @PutMapping
-    @CacheEvict(value = "FileUpload")
+    @CacheEvict(value = "FileUpload", allEntries =true)
     public ResultBody uploadByUpdate(MultipartFile multipartFile, FileUpload fileUpload) {
         if (multipartFile != null) {
             String originalFilename = multipartFile.getOriginalFilename();

@@ -41,7 +41,7 @@ public class InfoController {
      * @return
      */
     @PostMapping
-    @CacheEvict(value="info")
+    @CacheEvict(value="info", allEntries =true)
     public ResultBody saveInfo(Info info, MultipartFile multipartFile) {
         if (multipartFile != null) {
             //获取原始文件名
@@ -76,7 +76,7 @@ public class InfoController {
      * @return
      */
     @DeleteMapping
-    @CacheEvict(value="info")
+    @CacheEvict(value="info", allEntries =true)
     public ResultBody deleteInfoByIds(Long[] ids) {
         try {
             infoService.removeByIds(Arrays.asList(ids));

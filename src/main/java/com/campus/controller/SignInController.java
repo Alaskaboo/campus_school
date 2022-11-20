@@ -69,7 +69,7 @@ public class SignInController {
     }
 
     @RequestMapping("/add")
-    @CacheEvict(value="signIn")
+    @CacheEvict(value="signIn", allEntries =true)
     public ResultBody addChecked(@RequestBody SignInEntity signIn){
         checkInMapper.insert(signIn);
         return ResultBody.ok().message("用户"+signIn.getAccount()+"打开成功");

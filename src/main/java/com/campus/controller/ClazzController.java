@@ -134,7 +134,7 @@ public class ClazzController {
      * @param studentIds
      * @return
      */
-    @CacheEvict(value = "clazz")
+    @CacheEvict(value = "clazz", allEntries =true)
     @PostMapping("/updateClazzStudentIds/{id}")
     public ResultBody updateStudents(@PathVariable(value = "id") Long id, @RequestBody Long[] studentIds) {
         List<ClazzStudent> clazzStudentList = new ArrayList<>();
@@ -157,7 +157,7 @@ public class ClazzController {
      * @return
      */
     @PostMapping("/updateClazzTeacherIds/{id}")
-    @CacheEvict(value = "clazz")
+    @CacheEvict(value = "clazz", allEntries =true)
     public ResultBody updateTeachers(@PathVariable(value = "id") Long id, @RequestBody Long[] teacherIds) {
         List<ClazzTeacher> clazzTeacherList = new ArrayList<>();
         Arrays.stream(teacherIds).forEach(teacherId -> {

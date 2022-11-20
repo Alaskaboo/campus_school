@@ -53,7 +53,7 @@ public class HonorController {
      * @return
      */
     @PostMapping("/{id}")
-    @CacheEvict(value = "Honor")
+    @CacheEvict(value = "Honor", allEntries =true)
     public ResultBody saveHonor(@PathVariable("id") Long id, @NotNull @RequestBody Honor honor) {
         //1.保存荣誉
         honor.setUploadTime(new Date());
@@ -99,7 +99,7 @@ public class HonorController {
      * @return
      */
     @PutMapping
-    @CacheEvict(value = "Honor")
+    @CacheEvict(value = "Honor", allEntries =true)
     public ResultBody updateHonor(@RequestBody Honor honor) {
         if (honor.getId() != null) {
             honor.setUpdateTime(new Date());
@@ -119,7 +119,7 @@ public class HonorController {
      * @return
      */
     @PostMapping("/upload/{id}")
-    @CacheEvict(value = "Honor")
+    @CacheEvict(value = "Honor",allEntries =true)
     public ResultBody upload(@PathVariable Long id, @RequestParam("file") MultipartFile multipartFile, String remark) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -181,7 +181,7 @@ public class HonorController {
      * 删除荣誉图片
      */
     @DeleteMapping("/delete/{id}")
-    @CacheEvict(value = "Honor")
+    @CacheEvict(value = "Honor", allEntries =true)
     public ResultBody deleteImg(@PathVariable Long id, @RequestParam("file") String[] fileName) {
 
         try {

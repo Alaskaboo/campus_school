@@ -35,7 +35,7 @@ public class AuditController {
      * @return
      */
     @PutMapping("/updateIsShow/{id}/isShow={isShow}")
-    @CacheEvict(value = "Audit")
+    @CacheEvict(value = "Audit", allEntries =true)
     public ResultBody uploadQuery(@PathVariable(value = "id") Integer id, @PathVariable(value = "isShow") Integer isShow) {
         File file = fileService.getById(id);
         if (file == null) {

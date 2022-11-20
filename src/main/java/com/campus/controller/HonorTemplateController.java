@@ -67,7 +67,7 @@ public class HonorTemplateController {
      * @return
      */
     @PostMapping
-    @CacheEvict(value = "honorTemplate")
+    @CacheEvict(value = "honorTemplate", allEntries =true)
     public ResultBody saveHonorTemplate(@NotNull @RequestBody HonorTemplate honorTemplate) {
         if (honorTemplate.getId() == null || honorTemplate.getId() == -1) {
             SysUser user = new SysUser();
@@ -88,7 +88,7 @@ public class HonorTemplateController {
      * @return
      */
     @DeleteMapping("/{id}")
-    @CacheEvict(value = "honorTemplate")
+    @CacheEvict(value = "honorTemplate", allEntries =true)
     public ResultBody delHonorTemplate(@PathVariable("id") Integer id) {
         honorTemplateService.removeById(id);
         return ResultBody.ok().message(CodeConfig.DELETE_SUCCESS.message);
