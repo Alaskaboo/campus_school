@@ -13,9 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class BuildingController {
 
 
-    /**
-     * 宿舍名字，可以缓存
-     */
     @Autowired
     private BuildingMapper buildingMapper;
     @RequestMapping("/building/{id}")

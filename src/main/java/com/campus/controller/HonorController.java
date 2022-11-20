@@ -41,7 +41,6 @@ public class HonorController {
     @Autowired
     private UploadService uploadService;
 
-
     @Value("${qiniu.prefix}")
     private String prefix;
 
@@ -144,7 +143,6 @@ public class HonorController {
             file.setType(suffix);
             file.setRemark(remark);
             fileService.save(file);
-
             File fileInfo = fileService.lambdaQuery().in(File::getUuidName, uuid).one();
             HonorFile honorFile = new HonorFile();
             honorFile.setFileId(Long.valueOf(fileInfo.getId()));
