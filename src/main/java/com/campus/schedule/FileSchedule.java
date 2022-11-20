@@ -1,15 +1,15 @@
 package com.campus.schedule;
-
 import com.campus.entity.ResultBody;
 import com.campus.mapper.FileMapper;
+import com.campus.mapper.FileUploadMapper;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
 import com.qiniu.storage.BucketManager;
 import com.qiniu.storage.Configuration;
 import com.qiniu.storage.Region;
-import com.qiniu.storage.model.BatchStatus;
 import com.qiniu.storage.model.FileInfo;
 import com.qiniu.util.Auth;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -17,16 +17,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.io.File;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
-@RestController
+@Slf4j
 public class FileSchedule {
 
     @Resource
     private FileMapper fileMapper;
+    @Resource
+    private FileUploadMapper fileUploadMapper;
 
 
     @Value("${qiniu.accessKey}")
@@ -51,6 +52,11 @@ public class FileSchedule {
                         .stream()
                         .map(file -> file.getPath().substring(prefix.length()+1))
                         .collect(Collectors.toSet());
+        filesInDb.addAll(fileUploadMapper.selectList(null)
+                    .stream()
+                        .map(fileUpload -> fileUpload.getPath().substring(prefix.length()+1))
+                        .collect(Collectors.toSet())
+                );
         while(fileListIterator.hasNext()){
             FileInfo[] items = fileListIterator.next();
             for(FileInfo item:items){
@@ -67,10 +73,9 @@ public class FileSchedule {
                 //单次批量请求的文件数量不得超过1000
                 BucketManager.BatchOperations batchOperations = new BucketManager.BatchOperations();
                 batchOperations.addDeleteOp(bucket, keyList);
-                Response res = bucketManager.batch(batchOperations);
-
+                bucketManager.batch(batchOperations);
             } catch (QiniuException ex) {
-                System.err.println(ex.response.toString());
+                log.error(ex.response.toString());
             }
         }
     }
