@@ -50,6 +50,6 @@ qiniu:
   # 配置secretKey
   secretKey: Iz3jR5Dw3ZrYJh0q03DxWjZLn4PtxWNjQPypMant
   # 配置空间名称
-  bucket: campus-alaskaboo
+  bucket: automatic-delete-test
   # 配置域名
   prefix: http://qny.alaskaboo.cn
