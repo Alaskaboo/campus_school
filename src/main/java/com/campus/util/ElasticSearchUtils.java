@@ -1,13 +1,9 @@
 package com.campus.util;
 
-import com.alibaba.fastjson.JSON;
 import com.campus.entity.Account;
 import com.campus.mapper.AccountMapper;
-import org.apache.lucene.util.QueryBuilder;
 import org.elasticsearch.index.query.BoolQueryBuilder;
 import org.elasticsearch.index.query.QueryBuilders;
-import org.elasticsearch.index.query.TermQueryBuilder;
-import org.elasticsearch.index.query.TermsQueryBuilder;
 import org.elasticsearch.search.sort.SortBuilders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;

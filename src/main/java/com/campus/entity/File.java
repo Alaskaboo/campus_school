@@ -10,7 +10,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 
+ * 一般文件表
  * @TableName t_file
  */
 @TableName(value ="t_file")

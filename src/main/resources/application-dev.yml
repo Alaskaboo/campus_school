@@ -4,16 +4,16 @@ spring:
   config:
     activate:
       on-profile:
-      - dev
+        - dev
   elasticsearch:
     rest:
       uris:
         - 43.138.211.99:9200
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    password: root
-    url: jdbc:mysql://localhost:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
-    username: root
+  #  datasource:
+  #    driver-class-name: com.mysql.cj.jdbc.Driver
+  #    password: root
+  #    url: jdbc:mysql://localhost:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+  #    username: root
   servlet:
     multipart:
       enabled: true
@@ -23,7 +23,7 @@ spring:
   redis:
     database: 1
     host: 1.14.182.21
-    lettuce: # lettuce redis客户端配置
+    jedis: # lettuce redis客户端配置
       pool: # 连接池配置
         max-active: 10 # 连接池最大连接数（使用负值表示没有限制） 默认 8
         max-idle: 10 # 连接池中的最大空闲连接 默认 8
@@ -34,6 +34,39 @@ spring:
     port: 6379
     jackson:
       default-property-inclusion: non_null # JSON处理时忽略非空字段
+  cache:
+    type: redis
+  shardingsphere:
+    datasource:
+      names:
+        master,slave
+      master:
+        type: com.alibaba.druid.pool.DruidDataSource
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: mysql://localhost:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+        username: root
+        password: Max123456
+      slave:
+        type: com.alibaba.druid.pool.DruidDataSource
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://192.168.121.128:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+        username: root
+        password: root
+    masterslave:
+      # 读写分离配置
+      load-balance-algorithm-type: round_robin #轮询
+      # 最终的数据源名称
+      name: dataSource
+      # 主库数据源名称
+      master-data-source-name: master
+      # 从库数据源名称列表，多个逗号分隔
+      slave-data-source-names: slave
+    props:
+      sql:
+        show: true #开启SQL显示，默认false
+  main:
+    allow-bean-definition-overriding: true
+
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   configuration:

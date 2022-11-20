@@ -41,31 +41,38 @@ public class FileSchedule {
 
     @Scheduled(cron = "0 0 2 * * *")
     public void clearingFile(){
+//        使用公钥和秘钥进行七牛云验证
         Configuration cfg = new Configuration(Region.huadong());
         Auth auth = Auth.create(accessKey,secretKey);
         BucketManager bucketManager = new BucketManager(auth, cfg);
         int limit = 1000;
         String delimiter = "";
+//        指定操作bucket空间
         BucketManager.FileListIterator fileListIterator = bucketManager.createFileListIterator(bucket,"",limit,delimiter);
+//        toDeleteFile集合代表七牛云中所有文件
         Set<String> toDeleteFile = new HashSet<>();
+//        filesInDb表示所有数据库中的文件名，这里先查找t_file表中的数据，并除去前缀
         Set<String> filesInDb = fileMapper.selectList(null)
                         .stream()
                         .map(file -> file.getPath().substring(prefix.length()+1))
                         .collect(Collectors.toSet());
+//        将t_file_upload表的文件名添加到filesInDb集合中，也除去前缀
         filesInDb.addAll(fileUploadMapper.selectList(null)
                     .stream()
                         .map(fileUpload -> fileUpload.getPath().substring(prefix.length()+1))
                         .collect(Collectors.toSet())
                 );
+//        将七牛云中所有文件加入到删除集合中
         while(fileListIterator.hasNext()){
             FileInfo[] items = fileListIterator.next();
             for(FileInfo item:items){
                 toDeleteFile.add(item.key);
             }
         }
+//        使用集合中的减法运算得到存在于七牛云中，而不存在于数据库中的文件名
         toDeleteFile.removeAll(filesInDb);
         List<String> fileList = new ArrayList<>(toDeleteFile);
-//         fileList = new ArrayList<>(Collections.singletonList("QQ图片20221114222814.jpg"));
+//        由于七牛云限制一次最多操作1000条，所以使用循环多次进行删除文件，trycatch代码块中为七牛云官方实例
         for(int i=0 ;i<fileList.size();i+=1000){
             int endIndex= Math.min(i + 1000, fileList.size());
             String[] keyList = fileList.subList(i,endIndex).toArray(new String[endIndex-i]);

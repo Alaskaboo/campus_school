@@ -19,7 +19,6 @@ public interface ClazzService extends IService<Clazz> {
      * @return
      */
     ResultBody saveClazz(Clazz clazz);
-
     /**
      * 班级查询
      *

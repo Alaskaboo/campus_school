@@ -4,12 +4,13 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
-import java.util.Date;
 import lombok.Data;
 
+import java.io.Serializable;
+import java.util.Date;
+
 /**
- * 
+ * 荣誉文件表
  * @TableName t_file_upload
  */
 @TableName(value ="t_file_upload")
@@ -21,6 +22,11 @@ public class FileUpload implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
+    /**
+     * 文件班级
+     */
+    @TableField(value = "clazz_name")
+    private String clazzName;
     /**
      * 文件uuid名字
      */
@@ -38,12 +44,6 @@ public class FileUpload implements Serializable {
      */
     @TableField(value = "old_filename")
     private String oldFilename;
-
-    /**
-     * 新文件名
-     */
-    @TableField(value = "new_filename")
-    private String newFilename;
 
     /**
      * 文件大小

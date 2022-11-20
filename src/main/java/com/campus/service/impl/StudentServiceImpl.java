@@ -7,14 +7,14 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.Student;
-import com.campus.entity.vo.StudentVO;
+import com.campus.entity.vo.Student.StudentVO;
 import com.campus.mapper.StudentMapper;
 import com.campus.service.StudentService;
+import com.campus.util.CopyPropertiesUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 /**
  * @author Alaskaboo
@@ -47,16 +47,11 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         }
         queryWrapper.orderByAsc("id");
         List<Student> studentList = baseMapper.selectList(queryWrapper);
-        List<StudentVO> list = new ArrayList<>();
-        studentList.forEach(student1 -> {
-            StudentVO studentVO = new StudentVO();
-            BeanUtil.copyProperties(student1, studentVO);
-            list.add(studentVO);
-        });
+        List<StudentVO> collect = studentList.stream().map(student1 -> CopyPropertiesUtils.copyProperties(student1, StudentVO.class)).collect(Collectors.toList());
         Page<Student> page1 = baseMapper.selectPage(page, queryWrapper);
         Page<StudentVO> resPage = new Page<>();
         BeanUtil.copyProperties(page1,resPage);
-        return resPage.setRecords(list);
+        return resPage.setRecords(collect);
 
     }
 }

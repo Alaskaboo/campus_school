@@ -35,11 +35,7 @@ public class Clazz implements Serializable {
      */
     @TableField(value = "college")
     private String college;
-    /**
-     * 年级
-     */
-    @TableField(value = "grade")
-    private String grade;
+
     /**
      * 专业
      */
@@ -54,7 +50,7 @@ public class Clazz implements Serializable {
      * 班级代号
      */
     @TableField(value = "class_num")
-    private String classNum;
+    private Integer classNum;
     /**
      * 创建人的用户id
      */
@@ -74,4 +70,6 @@ public class Clazz implements Serializable {
     private List<Student> studentList;
     @TableField(exist = false)
     private List<Teacher> teacherList;
+    @TableField(exist = false)
+    private List<FileUpload> fileUploadList;
 }

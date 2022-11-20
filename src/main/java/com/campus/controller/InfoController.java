@@ -2,19 +2,18 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.common.constant.RedisConstant;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.Info;
 import com.campus.entity.ResultBody;
 import com.campus.service.InfoService;
 import com.campus.service.UploadService;
-import com.campus.util.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import redis.clients.jedis.JedisPool;
 
 import java.util.Arrays;
 import java.util.Date;
@@ -42,6 +41,7 @@ public class InfoController {
      * @return
      */
     @PostMapping
+    @CacheEvict(value="info", allEntries =true)
     public ResultBody saveInfo(Info info, MultipartFile multipartFile) {
         if (multipartFile != null) {
             //获取原始文件名
@@ -76,6 +76,7 @@ public class InfoController {
      * @return
      */
     @DeleteMapping
+    @CacheEvict(value="info", allEntries =true)
     public ResultBody deleteInfoByIds(Long[] ids) {
         try {
             infoService.removeByIds(Arrays.asList(ids));
@@ -96,6 +97,7 @@ public class InfoController {
      * @return
      */
     @RequestMapping("/getAllInfo/{currentPage}/{pageSize}")
+    @Cacheable("info")
     public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Info info) {
         //分页信息封装Page对象
         Page<Info> page = new Page<>(currentPage, pageSize);
@@ -115,6 +117,7 @@ public class InfoController {
      * @return
      */
     @GetMapping("/{id}")
+    @Cacheable("info")
     public ResultBody getInfoById(@PathVariable("id") Integer id) {
 
         Info info = infoService.getById(id);

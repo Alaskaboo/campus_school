@@ -1,11 +1,9 @@
 package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.common.constant.Constant;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysMenu;
 import com.campus.service.SysMenuService;
-import com.campus.util.RedisUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,10 +26,6 @@ public class SysMenuController {
 
     @Autowired
     private SysMenuService sysMenuService;
-
-    @Autowired
-    private RedisUtil redisUtil;
-
 
     @RequestMapping("/list")
     @PreAuthorize("hasAuthority('system:menu:query')")
@@ -72,7 +66,6 @@ public class SysMenuController {
             sysMenu.setUpdateTime(new Date());
             sysMenuService.updateById(sysMenu);
         }
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 
@@ -91,7 +84,6 @@ public class SysMenuController {
             return ResultBody.error().data("请先删除子菜单！");
         }
         sysMenuService.removeById(id);
-        redisUtil.removeByPrex(Constant.AUTHORITY_KEY);
         return ResultBody.ok();
     }
 }

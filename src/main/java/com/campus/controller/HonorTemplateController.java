@@ -2,13 +2,16 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.HonorTemplate;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysUser;
 import com.campus.mapper.HonorTemplateMapper;
 import com.campus.service.HonorTemplateService;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
@@ -32,7 +35,8 @@ public class HonorTemplateController {
      * @return
      */
     @GetMapping("/{id}")
-    private ResultBody getHonorTemplateListById(@PathVariable("id") Integer id) {
+    @Cacheable(value = "honorTemplate")
+    public ResultBody getHonorTemplateListById(@PathVariable("id") Integer id) {
         HonorTemplate honorTemplate = honorTemplateService.getById(id);
         return ResultBody.ok().data("honorTemplate", honorTemplate);
     }
@@ -46,7 +50,8 @@ public class HonorTemplateController {
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
-    private ResultBody getAllHonorTemplateListPage(@PathVariable int currentPage, @PathVariable int pageSize, HonorTemplate honorTemplate) {
+    @Cacheable(value = "honorTemplate")
+    public ResultBody getAllHonorTemplateListPage(@PathVariable int currentPage, @PathVariable int pageSize, HonorTemplate honorTemplate) {
         Page<HonorTemplate> honorTemplatePage = new Page<>(currentPage, pageSize);
         IPage<HonorTemplate> honorTemplateInfo = honorTemplateService.honorTemplateList(honorTemplatePage, honorTemplate);
         if (honorTemplateInfo.getTotal() > 0) {
@@ -62,7 +67,8 @@ public class HonorTemplateController {
      * @return
      */
     @PostMapping
-    public ResultBody saveHonorTemplate(@RequestBody HonorTemplate honorTemplate) {
+    @CacheEvict(value = "honorTemplate", allEntries =true)
+    public ResultBody saveHonorTemplate(@NotNull @RequestBody HonorTemplate honorTemplate) {
         if (honorTemplate.getId() == null || honorTemplate.getId() == -1) {
             SysUser user = new SysUser();
             honorTemplate.setCreateTime(new Date());
@@ -75,7 +81,14 @@ public class HonorTemplateController {
         return ResultBody.ok().message(CodeConfig.SUCCESS.message);
     }
 
+    /**
+     * 删除
+     *
+     * @param id
+     * @return
+     */
     @DeleteMapping("/{id}")
+    @CacheEvict(value = "honorTemplate", allEntries =true)
     public ResultBody delHonorTemplate(@PathVariable("id") Integer id) {
         honorTemplateService.removeById(id);
         return ResultBody.ok().message(CodeConfig.DELETE_SUCCESS.message);

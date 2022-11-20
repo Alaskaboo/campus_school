@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.config.CodeConfig;
+import com.campus.common.config.CodeConfig;
 import com.campus.entity.Clazz;
 import com.campus.entity.ResultBody;
 import com.campus.entity.SysUser;
@@ -57,7 +57,16 @@ public class ClazzServiceImpl extends ServiceImpl<ClazzMapper, Clazz> implements
         if (!StringUtils.isEmpty(clazz.getSchool())) {
             queryWrapper.like("school", clazz.getSchool());
         }
-        if (!StringUtils.isEmpty(clazz.getClassNum())) {
+        if(!StringUtils.isEmpty(clazz.getCollege())){
+            queryWrapper.like("college", clazz.getCollege());
+        }
+        if(!StringUtils.isEmpty(clazz.getMajor())){
+            queryWrapper.like("major", clazz.getMajor());
+        }
+        if(!StringUtils.isEmpty(clazz.getClasses())){
+            queryWrapper.like("classes", clazz.getClasses());
+        }
+        if (clazz.getClassNum()!=null) {
             queryWrapper.like("class_num", clazz.getClassNum());
         }
         queryWrapper.orderByDesc("id");

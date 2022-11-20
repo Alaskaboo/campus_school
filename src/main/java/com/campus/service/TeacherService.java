@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.campus.entity.Teacher;
-import com.campus.entity.vo.TeacherVO;
+import com.campus.entity.vo.Teacher.TeacherVO;
 
 /**
  * @author Alaskaboo

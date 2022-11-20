@@ -1,13 +1,15 @@
 package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.entity.vo.CheckInUserVO;
 import com.campus.entity.*;
+import com.campus.entity.vo.CheckInUserVO;
 import com.campus.mapper.BuildingMapper;
 import com.campus.mapper.CheckInMapper;
 import com.campus.mapper.DormitoryMapper;
 import com.campus.mapper.StudentMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,6 +36,7 @@ public class SignInController {
     private StudentMapper studentMapper;
 
     @RequestMapping("/{supervisor}")
+    @Cacheable(value = "signIn")
     public ResultBody checkSignIn(@PathVariable("supervisor")String supervisor,Long l){
 //        获取当前管理员是管理的那栋楼
         BuildingEntity admin = buildingMapper.selectOne(new QueryWrapper<BuildingEntity>().eq("building_admin", supervisor));
@@ -66,6 +69,7 @@ public class SignInController {
     }
 
     @RequestMapping("/add")
+    @CacheEvict(value="signIn", allEntries =true)
     public ResultBody addChecked(@RequestBody SignInEntity signIn){
         checkInMapper.insert(signIn);
         return ResultBody.ok().message("用户"+signIn.getAccount()+"打开成功");
