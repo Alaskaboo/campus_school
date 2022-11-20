@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
+import com.campus.common.constant.RedisConstant;
 import com.campus.entity.Clazz;
 import com.campus.entity.FileUpload;
 import com.campus.entity.ResultBody;
@@ -20,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.redis.connection.lettuce.LettucePool;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -52,7 +54,6 @@ public class FileUploadController {
      *
      * @param multipartFile
      * @param remark
-     * @param fileName
      * @param fileType
      * @return
      */

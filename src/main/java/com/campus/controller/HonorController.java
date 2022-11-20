@@ -98,7 +98,7 @@ public class HonorController {
      * @param honor
      * @return
      */
-    @PutMapping("/{id}")
+    @PutMapping
     @CacheEvict(value = "Honor")
     public ResultBody updateHonor(@RequestBody Honor honor) {
         if (honor.getId() != null) {
