@@ -3,10 +3,12 @@ package com.campus.util;
 import com.campus.entity.bo.StudentAttendanceInfoBO;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
+import com.qiniu.storage.BucketManager;
 import com.qiniu.storage.Configuration;
 import com.qiniu.storage.Region;
 import com.qiniu.storage.UploadManager;
 import com.qiniu.util.Auth;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -27,6 +29,7 @@ import java.util.List;
  * @author LuTanhang
  */
 @Component
+@Slf4j
 public class ExcelUtil {
 
     private static String accessKey;
@@ -88,6 +91,14 @@ public class ExcelUtil {
         cfg.resumableUploadAPIVersion = Configuration.ResumableUploadAPIVersion.V2;
         UploadManager uploadManager = new UploadManager(cfg);
         Auth auth = Auth.create(accessKey, secretKey);
+        BucketManager bucketManager = new BucketManager(auth, cfg);
+        try {
+            bucketManager.delete(bucket, fileName+".xls");
+        } catch (QiniuException ex) {
+            //如果遇到异常，说明删除失败
+            log.error(String.valueOf(ex.code()));
+            log.error(ex.response.toString());
+        }
         String upToken = auth.uploadToken(bucket);
         try {
             Response response = uploadManager.put(FILE_GENERATE_PATH+currTime+".xls",fileName+".xls", upToken);
