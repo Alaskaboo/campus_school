@@ -85,4 +85,4 @@ qiniu:
   # 配置空间名称
   bucket: campus-alaskaboo
   # 配置域名
-  prefix: http://qny.alaskaboo.cn
+  prefix: https://qny.alaskaboo.cn

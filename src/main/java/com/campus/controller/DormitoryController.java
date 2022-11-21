@@ -32,6 +32,8 @@ public class DormitoryController {
     private StudentMapper studentMapper;
     @Autowired
     private CheckInMapper checkInMapper;
+    @Autowired
+    private ExcelUtil excelUtil;
 
 
     @RequestMapping("/resident/{admin}")
@@ -78,7 +80,7 @@ public class DormitoryController {
             }
             data.add(infoBO);
         }
-        String excelPath = ExcelUtil.generateExcel(data, building_admin.getBuildingName()+"寝室打卡出勤表");
+        String excelPath = excelUtil.generateExcel(data, building_admin.getBuildingName()+"寝室打卡出勤表");
         return ResultBody.ok().data("path",excelPath);
     }
 

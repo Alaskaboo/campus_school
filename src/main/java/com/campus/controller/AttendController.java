@@ -34,6 +34,8 @@ public class AttendController {
     private StudentMapper studentMapper;
     @Autowired
     private LeaveMapper leaveMapper;
+    @Autowired
+    private ExcelUtil excelUtil;
 
     //出勤表
     @RequestMapping("/attendance/{classid}")
@@ -69,7 +71,7 @@ public class AttendController {
             }
             data.add(infoBO);
         }
-        String excelPath = ExcelUtil.generateExcel(data, "班级打卡出勤表");
+        String excelPath = excelUtil.generateExcel(data, "班级打卡出勤表");
         return ResultBody.ok().data("path",excelPath);
     }
 

@@ -2,6 +2,7 @@ package com.campus.controller.Schedule;
 
 import com.campus.mapper.FileMapper;
 import com.campus.mapper.FileUploadMapper;
+import com.campus.service.UploadService;
 import com.qiniu.common.QiniuException;
 import com.qiniu.storage.BucketManager;
 import com.qiniu.storage.Configuration;
@@ -9,6 +10,7 @@ import com.qiniu.storage.Region;
 import com.qiniu.storage.model.FileInfo;
 import com.qiniu.util.Auth;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -25,6 +27,9 @@ public class FileSchedule {
     @Resource
     private FileUploadMapper fileUploadMapper;
 
+
+    @Autowired
+    private UploadService uploadService;
 
     @Value("${qiniu.accessKey}")
     private String accessKey;
@@ -74,14 +79,7 @@ public class FileSchedule {
         for(int i=0 ;i<fileList.size();i+=1000){
             int endIndex= Math.min(i + 1000, fileList.size());
             String[] keyList = fileList.subList(i,endIndex).toArray(new String[endIndex-i]);
-            try {
-                //单次批量请求的文件数量不得超过1000
-                BucketManager.BatchOperations batchOperations = new BucketManager.BatchOperations();
-                batchOperations.addDeleteOp(bucket, keyList);
-                bucketManager.batch(batchOperations);
-            } catch (QiniuException ex) {
-                log.error(ex.response.toString());
-            }
+            uploadService.deleteFileFromQiniu(keyList);
         }
     }
 
