@@ -1,11 +1,20 @@
 package com.campus.util;
 
 import com.campus.entity.bo.StudentAttendanceInfoBO;
+import com.qiniu.common.QiniuException;
+import com.qiniu.http.Response;
+import com.qiniu.storage.Configuration;
+import com.qiniu.storage.Region;
+import com.qiniu.storage.UploadManager;
+import com.qiniu.util.Auth;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Row;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -17,10 +26,36 @@ import java.util.List;
 /**
  * @author LuTanhang
  */
+@Component
 public class ExcelUtil {
 
+    private static String accessKey;
+    private static String secretKey;
+    private static String bucket;
+    private static String prefix;
+
+    @Value("${qiniu.accessKey}")
+    public static void setAccessKey(String accessKey) {
+        ExcelUtil.accessKey = accessKey;
+    }
+
+    @Value("${qiniu.secretKey}")
+    public static void setSecretKey(String secretKey) {
+        ExcelUtil.secretKey = secretKey;
+    }
+
+    @Value("${qiniu.bucket}")
+    public static void setBucket(String bucket) {
+        ExcelUtil.bucket = bucket;
+    }
+
+    @Value("${qiniu.prefix}")
+    public static void setPrefix(String prefix) {
+        ExcelUtil.prefix = prefix;
+    }
+
     private static final String[] HEAD = new String[]{"学号","姓名","身份证号码","性别","宿舍信息","辅导员","邮箱","电话号码","出勤情况"};
-    private static final String NGINX_PATH = "/usr/local/nginx/html/";
+    private static final String FILE_GENERATE_PATH = "/usr/share/data/excel/";
     public static String generateExcel(List<StudentAttendanceInfoBO> data, String fileName) throws InvocationTargetException, IllegalAccessException, IOException, NoSuchMethodException {
         Class<StudentAttendanceInfoBO> field = StudentAttendanceInfoBO.class;
         String[] fieldName = fieldName(field);
@@ -42,12 +77,25 @@ public class ExcelUtil {
                 }
             }
         }
-        //文件上传路径
-        OutputStream outputStream = new FileOutputStream(NGINX_PATH+fileName+".xls");
+        //文件生成
+        long currTime = System.currentTimeMillis();
+        OutputStream outputStream = new FileOutputStream(FILE_GENERATE_PATH+currTime+".xls");
         wb.write(outputStream);
         outputStream.flush();
         outputStream.close();
-        return "/"+fileName+".xls";
+        //七牛云环境
+        Configuration cfg = new Configuration(Region.region0());
+        cfg.resumableUploadAPIVersion = Configuration.ResumableUploadAPIVersion.V2;
+        UploadManager uploadManager = new UploadManager(cfg);
+        Auth auth = Auth.create(accessKey, secretKey);
+        String upToken = auth.uploadToken(bucket);
+        try {
+            Response response = uploadManager.put(FILE_GENERATE_PATH+currTime+".xls",fileName+".xls", upToken);
+            //解析上传成功的结果
+        } catch (QiniuException ignored) {
+        }
+        boolean delete = new File(FILE_GENERATE_PATH + currTime + ".xls").delete();
+        return prefix+"/"+fileName+".xls";
     }
 
     private static <D> String[] fieldName(Class<D> clazz) {
