@@ -47,7 +47,7 @@ public class LibraryController {
         LibraryUsage usage = new LibraryUsage(accountId,floor, rows, column);
         SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
         usage.setBeginUsage(new Timestamp(sf.parse(beginTime).getTime()));
-        usage.setEndUsage(new Timestamp(sf.parse(beginTime).getTime()));
+        usage.setEndUsage(new Timestamp(sf.parse(endTime).getTime()));
         return librarySeatService.addSeat(usage);
     }
 
