@@ -1,4 +1,4 @@
-package com.campus.controller;
+package com.campus.controller.Honor;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.common.config.CodeConfig;
