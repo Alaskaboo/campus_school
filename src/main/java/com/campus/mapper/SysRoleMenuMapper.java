@@ -1,7 +1,7 @@
 package com.campus.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.campus.entity.SysRoleMenu;
+import com.campus.entity.System.SysRoleMenu;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

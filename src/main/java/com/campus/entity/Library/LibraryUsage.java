@@ -1,4 +1,4 @@
-package com.campus.entity;
+package com.campus.entity.Library;
 
 import cn.hutool.core.date.DateTime;
 import com.baomidou.mybatisplus.annotation.IdType;

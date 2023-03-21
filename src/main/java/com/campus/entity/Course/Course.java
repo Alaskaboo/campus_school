@@ -1,10 +1,13 @@
-package com.campus.entity;
+package com.campus.entity.Course;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * @author Alaskaboo
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

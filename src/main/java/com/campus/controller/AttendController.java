@@ -2,7 +2,7 @@ package com.campus.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.campus.entity.ClazzStudent;
+import com.campus.entity.Clazz.ClazzStudent;
 import com.campus.entity.NoteForLeave;
 import com.campus.entity.ResultBody;
 import com.campus.entity.Student;

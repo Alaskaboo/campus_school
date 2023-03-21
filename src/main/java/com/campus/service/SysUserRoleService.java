@@ -1,7 +1,7 @@
 package com.campus.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.campus.entity.SysUserRole;
+import com.campus.entity.System.SysUserRole;
 
 /**
  * @author java1234

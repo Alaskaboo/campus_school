@@ -1,6 +1,8 @@
 package com.campus.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.campus.entity.Clazz.Clazz;
+import com.campus.entity.Honor.Honor;
 import lombok.Data;
 
 import java.io.Serializable;

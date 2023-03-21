@@ -1,24 +1,35 @@
-package com.campus.entity;
+package com.campus.entity.Honor;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.campus.entity.File.File;
 import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 
  * @author Alaskaboo
- * @TableName t_honor_template
+ * @TableName t_honor
  */
-@TableName(value ="t_honor_template")
+@TableName(value ="t_honor")
 @Data
-public class HonorTemplate implements Serializable {
+public class Honor implements Serializable {
     /**
      * 
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
+
+    /**
+     * 奖项名
+     */
+    @TableField(value = "award")
+    private String award;
 
     /**
      * 获奖类别
@@ -36,19 +47,20 @@ public class HonorTemplate implements Serializable {
      * 获奖分值
      */
     @TableField(value = "award_score")
-    private Double awardScore;
+    private Integer awardScore;
 
     /**
-     * 创建人
+     * 获奖时间
      */
-    @TableField(value = "create_by")
-    private String createBy;
+    @TableField(value = "award_time")
+    private Date awardTime;
+
 
     /**
-     * 创建时间
+     * 上传时间
      */
-    @TableField(value = "create_time")
-    private Date createTime;
+    @TableField(value = "upload_time")
+    private Date uploadTime;
     /**
      * 更新时间
      */
@@ -58,9 +70,11 @@ public class HonorTemplate implements Serializable {
     /**
      * 是否删除
      */
-    @TableLogic
     @TableField(value = "del_flag")
     private String delFlag;
+
+    @TableField(exist = false)
+    private List<File> fileList;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

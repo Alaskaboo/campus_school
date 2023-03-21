@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.HonorTemplate;
+import com.campus.entity.Honor.HonorTemplate;
 import com.campus.mapper.HonorTemplateMapper;
 import com.campus.service.HonorTemplateService;
 import org.springframework.stereotype.Service;

@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.campus.mapper.LibraryUsageMapper">
 
-    <resultMap id="BaseResultMap" type="com.campus.entity.LibraryUsage">
+    <resultMap id="BaseResultMap" type="com.campus.entity.Library.LibraryUsage">
             <result property="account" column="account" jdbcType="VARCHAR"/>
             <result property="floor" column="floor" jdbcType="INTEGER"/>
             <result property="rows" column="rows" jdbcType="INTEGER"/>

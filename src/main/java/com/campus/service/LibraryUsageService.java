@@ -1,6 +1,6 @@
 package com.campus.service;
 
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibraryUsage;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**

@@ -1,4 +1,4 @@
-package com.campus.entity;
+package com.campus.entity.Honor;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
@@ -11,11 +11,11 @@ import java.io.Serializable;
 /**
  * 
  * @author Alaskaboo
- * @TableName t_honor_file
+ * @TableName t_honor_student
  */
-@TableName(value ="t_honor_file")
+@TableName(value ="t_honor_student")
 @Data
-public class HonorFile implements Serializable {
+public class HonorStudent implements Serializable {
     /**
      * 
      */
@@ -31,8 +31,8 @@ public class HonorFile implements Serializable {
     /**
      * 文件id
      */
-    @TableField(value = "file_id")
-    private Long fileId;
+    @TableField(value = "student_id")
+    private Long studentId;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

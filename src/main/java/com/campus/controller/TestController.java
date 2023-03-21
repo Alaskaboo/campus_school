@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 import com.campus.entity.ResultBody;
-import com.campus.entity.SysUser;
+import com.campus.entity.System.SysUser;
 import com.campus.service.SysUserService;
 import com.campus.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;

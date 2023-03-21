@@ -1,7 +1,7 @@
 package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.Honor;
+import com.campus.entity.Honor.Honor;
 import com.campus.mapper.HonorMapper;
 import com.campus.service.HonorService;
 import org.springframework.stereotype.Service;

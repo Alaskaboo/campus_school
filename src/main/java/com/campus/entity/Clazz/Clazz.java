@@ -1,9 +1,12 @@
-package com.campus.entity;
+package com.campus.entity.Clazz;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.campus.entity.File.FileUpload;
+import com.campus.entity.Student;
+import com.campus.entity.Teacher;
 import lombok.Data;
 
 import java.io.Serializable;

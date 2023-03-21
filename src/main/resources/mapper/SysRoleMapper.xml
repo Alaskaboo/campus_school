@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.campus.mapper.SysRoleMapper">
 
-    <resultMap id="BaseResultMap" type="com.campus.entity.SysRole">
+    <resultMap id="BaseResultMap" type="com.campus.entity.System.SysRole">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="name" column="name" jdbcType="VARCHAR"/>
             <result property="roleKey" column="code" jdbcType="VARCHAR"/>

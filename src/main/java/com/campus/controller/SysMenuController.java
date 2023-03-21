@@ -2,7 +2,7 @@ package com.campus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.entity.ResultBody;
-import com.campus.entity.SysMenu;
+import com.campus.entity.System.SysMenu;
 import com.campus.service.SysMenuService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

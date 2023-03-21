@@ -1,4 +1,4 @@
-package com.campus.entity;
+package com.campus.entity.Library;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

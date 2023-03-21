@@ -3,7 +3,7 @@ package com.campus.common.security;
 
 import com.campus.common.constant.JwtConstant;
 import com.campus.entity.CheckResult;
-import com.campus.entity.SysUser;
+import com.campus.entity.System.SysUser;
 import com.campus.service.SysUserService;
 import com.campus.util.JwtUtils;
 import com.campus.util.StringUtil;

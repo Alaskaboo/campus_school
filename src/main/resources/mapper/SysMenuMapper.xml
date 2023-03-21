@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.campus.mapper.SysMenuMapper">
 
-    <resultMap id="BaseResultMap" type="com.campus.entity.SysMenu">
+    <resultMap id="BaseResultMap" type="com.campus.entity.System.SysMenu">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="name" column="name" jdbcType="VARCHAR"/>
             <result property="icon" column="icon" jdbcType="VARCHAR"/>

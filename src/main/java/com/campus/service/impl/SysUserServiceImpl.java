@@ -2,9 +2,9 @@ package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.SysMenu;
-import com.campus.entity.SysRole;
-import com.campus.entity.SysUser;
+import com.campus.entity.System.SysMenu;
+import com.campus.entity.System.SysRole;
+import com.campus.entity.System.SysUser;
 import com.campus.mapper.SysMenuMapper;
 import com.campus.mapper.SysRoleMapper;
 import com.campus.mapper.SysUserMapper;

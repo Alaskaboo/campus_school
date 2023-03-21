@@ -3,7 +3,7 @@ package com.campus.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.campus.entity.Clazz;
+import com.campus.entity.Clazz.Clazz;
 import com.campus.entity.ResultBody;
 
 /**

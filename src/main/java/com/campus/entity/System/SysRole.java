@@ -1,7 +1,8 @@
-package com.campus.entity;
+package com.campus.entity.System;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.campus.entity.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;

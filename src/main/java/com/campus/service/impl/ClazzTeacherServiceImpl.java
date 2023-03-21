@@ -1,7 +1,7 @@
 package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.ClazzTeacher;
+import com.campus.entity.Clazz.ClazzTeacher;
 import com.campus.mapper.ClazzTeacherMapper;
 import com.campus.service.ClazzTeacherService;
 import org.springframework.stereotype.Service;

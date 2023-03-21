@@ -2,14 +2,13 @@ package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.LibrarySeat;
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibrarySeat;
+import com.campus.entity.Library.LibraryUsage;
 import com.campus.entity.ResultBody;
 import com.campus.mapper.LibraryUsageMapper;
 import com.campus.service.LibrarySeatService;
 import com.campus.mapper.LibrarySeatMapper;
 import com.campus.util.RedisMutex;
-import com.sun.prism.Texture;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;

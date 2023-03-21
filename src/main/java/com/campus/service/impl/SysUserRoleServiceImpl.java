@@ -1,7 +1,7 @@
 package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.SysUserRole;
+import com.campus.entity.System.SysUserRole;
 import com.campus.mapper.SysUserRoleMapper;
 import com.campus.service.SysUserRoleService;
 import org.springframework.stereotype.Service;

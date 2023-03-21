@@ -1,11 +1,9 @@
 package com.campus.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.campus.entity.LibrarySeat;
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibrarySeat;
+import com.campus.entity.Library.LibraryUsage;
 import com.campus.entity.ResultBody;
-
-import java.util.Date;
 
 /**
 * @author LuTanhang

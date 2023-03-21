@@ -1,7 +1,7 @@
 package com.campus.common.security;
 
 import com.campus.common.exception.UserCountLockException;
-import com.campus.entity.SysUser;
+import com.campus.entity.System.SysUser;
 import com.campus.service.SysUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;

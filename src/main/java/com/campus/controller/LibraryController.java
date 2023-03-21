@@ -1,17 +1,15 @@
 package com.campus.controller;
 
 
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibraryUsage;
 import com.campus.entity.ResultBody;
 import com.campus.service.LibrarySeatService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
 
 /**
  * @author LuTanhang

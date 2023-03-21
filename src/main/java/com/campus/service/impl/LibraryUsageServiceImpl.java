@@ -1,7 +1,7 @@
 package com.campus.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibraryUsage;
 import com.campus.service.LibraryUsageService;
 import com.campus.mapper.LibraryUsageMapper;
 import org.springframework.stereotype.Service;

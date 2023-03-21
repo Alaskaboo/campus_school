@@ -1,7 +1,7 @@
 //package com.campus;
 //
 //
-//import com.campus.entity.Clazz;
+//import com.campus.entity.Clazz.Clazz;
 //import com.campus.entity.Student;
 //import com.campus.entity.User;
 //import com.campus.mapper.ClazzMapper;

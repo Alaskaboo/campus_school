@@ -1,7 +1,7 @@
 package com.campus.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.campus.entity.ClazzTeacher;
+import com.campus.entity.Clazz.ClazzTeacher;
 
 /**
  * @author Alaskaboo
