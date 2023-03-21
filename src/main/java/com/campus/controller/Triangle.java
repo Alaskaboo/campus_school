@@ -19,21 +19,26 @@ public class Triangle {
         boolean aBC = EdgeA * EdgeA + EdgeB * EdgeB == EdgeC * EdgeC;
         boolean aCB = EdgeA * EdgeA + EdgeC * EdgeC == EdgeB * EdgeB;
         boolean bCA = EdgeB * EdgeB + EdgeC * EdgeC == EdgeA * EdgeA;
+        //满足输入均为正数
         if (EdgeA > 0 && EdgeB > 0 && EdgeC > 0) {
+            //判断满足三角形
             if ((EdgeA + EdgeB > EdgeC) && (EdgeA + EdgeC > EdgeB) && (EdgeB + EdgeC > EdgeA)) {
+                //三边相等是等边三角形
                 if ((EdgeA.equals(EdgeB)) && (EdgeB.equals(EdgeC))) {
                     return ResultBody.ok().code(2000).message("您输入的是：等边三角形").describe("您输入的是：等边三角形");
                 }
+                //两边相等
                 if ((EdgeA.equals(EdgeB)) || (EdgeB.equals(EdgeC) || (EdgeA).equals(EdgeC))) {
-                    if (aBC) {
+                    if (aCB || aBC || bCA) {
                         return ResultBody.ok().code(2000).message("您输入的是：等腰直角三角形").describe("您输入的是：等腰直角三角形");
                     }
                     return ResultBody.ok().code(2000).message("您输入的是：等腰三角形").describe("您输入的是：等腰三角形");
                 }
-
+                //直角三角形
                 if (aCB || aBC || bCA) {
                     return ResultBody.ok().code(2000).message("您输入的是：直角三角形").describe("您输入的是：直角三角形");
                 }
+                //其他
                 return ResultBody.ok().code(2000).message("您输入的是：一般三角形").describe("您输入的是：一般三角形");
             }
         }
