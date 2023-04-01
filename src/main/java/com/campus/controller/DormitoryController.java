@@ -59,7 +59,8 @@ public class DormitoryController {
     }
 
     @RequestMapping("/resident/download/{admin}")
-    public ResultBody download(@PathVariable("admin") String admin,@RequestBody Map<String,Long> time) throws IOException, InvocationTargetException, IllegalAccessException, NoSuchMethodException {
+    public ResultBody download(@PathVariable("admin") String admin,@RequestBody Map<String,Long> time) throws IOException {
+        System.out.println(time);
         long divi=24*60*60*1000;
         long timestamp = time.get("timestamp")*1000;
         Date dateBegin = new Date(timestamp /divi * divi);

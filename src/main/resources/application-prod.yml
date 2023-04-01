@@ -52,9 +52,6 @@ spring:
         url: jdbc:mysql://1.14.182.21:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
         username: root
         password: Max123456
-#        url: jdbc:mysql://106.14.61.162:3306/campus?characterEncoding=utf-8&serverTimezone=Asia/Shanghai
-#        username: root
-#        password: root
     masterslave:
       # 读写分离配置
       load-balance-algorithm-type: round_robin #轮询

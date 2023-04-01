@@ -24,9 +24,7 @@ public class RedisMutex {
     }
     public boolean delMutex(int floor,int rows,int column){
         String key = "mutex:"+floor+":"+rows+":"+column;
-        synchronized (key.intern()){
-            Boolean delete = redisTemplate.delete(key);
-            return Boolean.TRUE.equals(delete);
-        }
+        Boolean delete = redisTemplate.delete(key);
+        return Boolean.TRUE.equals(delete);
     }
 }
