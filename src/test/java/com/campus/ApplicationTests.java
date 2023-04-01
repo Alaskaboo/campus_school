@@ -1,22 +1,20 @@
-//package com.campus;
-//
-//
-//import com.campus.entity.Clazz;
-//import com.campus.entity.Student;
-//import com.campus.entity.User;
-//import com.campus.mapper.ClazzMapper;
-//import com.campus.mapper.StudentMapper;
-//import com.campus.mapper.UserMapper;
-//
-//import org.junit.jupiter.api.Test;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.boot.test.context.SpringBootTest;
-//
-//import java.util.List;
-//
-//@SpringBootTest
-//class ApplicationTests {
-//
+package com.campus;
+
+
+
+
+import com.campus.entity.LibrarySeat;
+import com.campus.mapper.LibrarySeatMapper;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.sql.Timestamp;
+import java.util.List;
+
+@SpringBootTest
+class ApplicationTests {
+
 //    @Autowired
 //    private StudentMapper studentMapper;
 //    @Autowired
@@ -43,7 +41,24 @@
 //
 //        System.out.println(userMapper.insert(user));
 //    }
+
+//    @Autowired
+//    private LibrarySeatMapper librarySeatMapper;
 //    @Test
-//    void contextLoads21(){
+//    void contextLoads(){
+//        int idx=1;
+//        int floor = 12;
+//        int row = 6;
+//        int col = 14;
+//        for(int i=1;i<=floor;i++){
+//            for(int j=1;j<=row;j++){
+//                for(int k=1;k<=col;k++){
+//                    LibrarySeat seat = new LibrarySeat(i,j,k);
+//                    seat.setId(idx++);
+//                    seat.setEndTime(new Timestamp(System.currentTimeMillis()));
+//                    librarySeatMapper.insert(seat);
+//                }
+//            }
+//        }
 //    }
-//}
+}

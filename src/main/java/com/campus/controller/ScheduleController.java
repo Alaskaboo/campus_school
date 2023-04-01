@@ -1,0 +1,39 @@
+package com.campus.controller;
+
+import com.campus.entity.ResultBody;
+import com.campus.entity.Schedule;
+import com.campus.service.ScheduleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.sql.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+
+@RestController
+@RequestMapping("/schedule")
+public class ScheduleController {
+
+    @Autowired
+    private ScheduleService scheduleService;
+    /**
+     * 添加计划
+     */
+    @RequestMapping("/add")
+    public ResultBody addSchedule(Schedule schedule) {
+        return scheduleService.add(schedule);
+    }
+    @RequestMapping("/query")
+    public ResultBody querySchedule(@RequestParam("account")String account,@RequestParam("time")String timestamp){
+        SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+        long time = 0;
+        try {
+            time = sf.parse(timestamp).getTime();
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+        return scheduleService.query(account,time);
+    }
+}

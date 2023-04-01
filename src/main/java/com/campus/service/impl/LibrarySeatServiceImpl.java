@@ -15,9 +15,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
 * @author LuTanhang
@@ -38,17 +36,30 @@ implements LibrarySeatService{
     @Autowired
     private StringRedisTemplate redisTemplate;
 
-    private final String USED_AND_IS_CURRENT_USER="你已使用座位，请不要重复预定";
-    private final String NOT_USED_AND_HAS_OTHER="你已在其他地方预定，请不需要多次预定";
-    private final String USED_AND_NOT_CURRENT_USER="当前座位已被预定，请重新选择一个位置";
-    private final String OTHER_USER_RESERVING_SEAT="其他用户正在预定当前座位，请30分钟后再试或者寻找其他位置";
+    private final String USED_AND_IS_CURRENT_USER="100001";
+    private final String NOT_USED_AND_HAS_OTHER="100002";
+    private final String USED_AND_NOT_CURRENT_USER="100003";
+    private final String OTHER_USER_RESERVING_SEAT="100004";
 
     @Override
     public ResultBody allSeat(int floor) {
-        List<LibrarySeat> seats = librarySeatMapper.selectList(new QueryWrapper<LibrarySeat>().eq("floor", floor).lt("end_time", new Timestamp(System.currentTimeMillis())));
-        if (seats==null) {
-            seats= new ArrayList<>();
+        List<LibrarySeat> seat1 = librarySeatMapper.selectList(new QueryWrapper<LibrarySeat>().eq("floor", floor).gt("end_time", new Timestamp(System.currentTimeMillis())));
+        if (seat1==null) {
+            seat1= new ArrayList<>();
         }
+
+        List<LibrarySeat> seat2 = new ArrayList<>();
+        Set<String> keys = redisTemplate.keys("mutex:" + floor + ":*");
+        for(String key:keys){
+            String[] split = key.split(":");
+            LibrarySeat seat = new LibrarySeat(floor, Integer.valueOf(split[2]), Integer.valueOf(split[3]));
+            seat2.add(seat);
+        }
+
+        Map<String,List<LibrarySeat>> seats = new HashMap<>();
+        seats.put("use",seat1);
+        seats.put("reverse",seat2);
+
         return ResultBody.ok().data("msg",seats);
     }
 
@@ -69,7 +80,7 @@ implements LibrarySeatService{
         librarySeatMapper.updateById(seat);
         redisMutex.delMutex(floor,rows,column);
         if(insert==0){
-            return ResultBody.error().data("msg","预定失败，请稍后再试");
+            return ResultBody.error().data("msg","100005");
         }
 
         return ResultBody.ok();
@@ -79,11 +90,11 @@ implements LibrarySeatService{
     @Override
     public ResultBody checkSeat(String account, Integer floor, Integer rows, Integer column) {
         if(!redisMutex.setMutex(floor,rows,column,account)){
-            ResultBody.error().data("msg",OTHER_USER_RESERVING_SEAT);
+            return ResultBody.error().data("msg",OTHER_USER_RESERVING_SEAT);
         }
         LibrarySeat seat = librarySeatMapper.selectOne(new QueryWrapper<LibrarySeat>().eq("floor", floor).eq("lib_rows", rows).eq("lib_cols",column));
         if (seat==null){
-            return ResultBody.error().data("msg","座位不存在");
+            return ResultBody.error().data("msg","100006");
         }
         //如果位置未预定，并且用户在其他地方预定了位置
         //如果位置未预定，并且用户没有在其他地方预定了位置
