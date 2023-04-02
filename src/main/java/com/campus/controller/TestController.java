@@ -2,17 +2,21 @@ package com.campus.controller;
 
 import com.campus.entity.ResultBody;
 import com.campus.entity.System.SysUser;
+import com.campus.entity.Test4;
 import com.campus.service.SysUserService;
+import com.campus.service.impl.Test4ServiceImpl;
 import com.campus.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static org.bouncycastle.asn1.x509.X509ObjectIdentifiers.id;
 
 /**
  * 测试
@@ -47,4 +51,25 @@ public class TestController {
     //        String token = JwtUtils.genJwtToken("java1234");
     //        return ResultBody.ok().data("token",token);
     //    }
+
+    /**
+     * 作业测试
+     * @return
+     */
+    @Autowired
+    private Test4ServiceImpl test4Service;
+
+    @PutMapping
+    @CacheEvict(value = "modifyInfo", allEntries =true)
+    public ResultBody loginCommission(@RequestBody Test4 test4){
+        test4Service.updateById(test4);
+        return ResultBody.ok().message("修改成功").data("user",test4).code(2000);
+    }
+
+    @GetMapping("/{id}")
+    @Cacheable(value = "modifyInfo", key = "#id")
+    public ResultBody queryAccount(@PathVariable Integer id){
+        Test4 modifyInfo = test4Service.getById(id);
+        return ResultBody.ok().message("查询成功").data("user", modifyInfo);
+    }
 }

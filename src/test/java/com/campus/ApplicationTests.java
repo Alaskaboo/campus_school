@@ -3,7 +3,7 @@ package com.campus;
 
 
 
-import com.campus.entity.LibrarySeat;
+import com.campus.entity.Library.LibrarySeat;
 import com.campus.mapper.LibrarySeatMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

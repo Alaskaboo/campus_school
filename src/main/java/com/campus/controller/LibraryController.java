@@ -1,7 +1,7 @@
 package com.campus.controller;
 
 
-import com.campus.entity.LibraryUsage;
+import com.campus.entity.Library.LibraryUsage;
 import com.campus.entity.ResultBody;
 import com.campus.service.LibrarySeatService;
 import org.springframework.beans.factory.annotation.Autowired;
