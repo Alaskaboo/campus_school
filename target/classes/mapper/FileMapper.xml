@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.mapper.FileMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.entity.File.File">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="uuidName" column="uuid_name" jdbcType="VARCHAR"/>
+            <result property="oldFilename" column="old_filename" jdbcType="VARCHAR"/>
+            <result property="newFilename" column="new_filename" jdbcType="VARCHAR"/>
+            <result property="size" column="size" jdbcType="BIGINT"/>
+            <result property="type" column="type" jdbcType="VARCHAR"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="isShow" column="is_show" jdbcType="INTEGER"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="uploadTime" column="upload_time" jdbcType="TIMESTAMP"/>
+            <result property="delFlag" column="del_flag" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,uuid_name,old_filename,
+        new_filename,size,type,
+        path,is_show,remark,
+        upload_time,del_flag
+    </sql>
+</mapper>

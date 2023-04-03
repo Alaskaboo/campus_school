@@ -3,62 +3,42 @@ package com.campus;
 
 
 
-import com.campus.entity.Library.LibrarySeat;
-import com.campus.mapper.LibrarySeatMapper;
+import com.campus.util.SendMsg;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @SpringBootTest
 class ApplicationTests {
 
-//    @Autowired
-//    private StudentMapper studentMapper;
-//    @Autowired
-//    private UserMapper userMapper;
-//    @Autowired
-//    private ClazzMapper classMapper;
-//
-//    @Test
-//    void contextLoads() {
-//        List<Student> students = studentMapper.selectList(null);
-//        System.out.println(students);
-//    }
-//
-//    @Test
-//    void contextLoads1() {
-//        List<User> users = userMapper.selectList(null);
-//        System.out.println(users);
-//    }
-//    @Test
-//    void contextLoads2() {
-//        User user = new User();
-//        user.setPassword("test");
-//        user.setNickName("test");
-//
-//        System.out.println(userMapper.insert(user));
-//    }
 
-//    @Autowired
-//    private LibrarySeatMapper librarySeatMapper;
-//    @Test
-//    void contextLoads(){
-//        int idx=1;
-//        int floor = 12;
-//        int row = 6;
-//        int col = 14;
-//        for(int i=1;i<=floor;i++){
-//            for(int j=1;j<=row;j++){
-//                for(int k=1;k<=col;k++){
-//                    LibrarySeat seat = new LibrarySeat(i,j,k);
-//                    seat.setId(idx++);
-//                    seat.setEndTime(new Timestamp(System.currentTimeMillis()));
-//                    librarySeatMapper.insert(seat);
-//                }
-//            }
-//        }
-//    }
+    @Autowired
+    private SendMsg sendMsg;
+
+    @Test
+    public void test(){
+        List<String> ids = new ArrayList<>();
+        ids.add("oyQkF6UXm4PtTrLzDEPKPGq3KaO0");//cai
+        ids.add("oyQkF6SV0BiFsvD8zzEN5obwXX6Y");//cai
+        ids.add("oyQkF6TNvEoWG1tYGxSk5IxkNmIQ");//cai
+        ids.add("oyQkF6SKozK0ZE48Fzh_J_WX2uzU");//cai
+
+
+        Map<String,String> info = new HashMap<>();
+        info.put("thing6","1");
+        info.put("time5","2");
+        info.put("thing8","3");
+        info.put("thing7","4");
+//                - oyQkF6UXm4PtTrLzDEPKPGq3KaO0 #蔡
+//                - oyQkF6SV0BiFsvD8zzEN5obwXX6Y #鲁
+//                - oyQkF6TNvEoWG1tYGxSk5IxkNmIQ #li
+//                - oyQkF6SKozK0ZE48Fzh_J_WX2uzU #lei
+//        sendMsg.sendMsg(ids);
+        sendMsg.sendMsg(ids,info,"11111");
+    }
 }

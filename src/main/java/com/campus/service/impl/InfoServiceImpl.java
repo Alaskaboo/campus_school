@@ -10,6 +10,9 @@ import com.campus.mapper.InfoMapper;
 import com.campus.service.InfoService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author Alaskaboo
  * @description 针对表【t_info】的数据库操作Service实现
@@ -30,6 +33,10 @@ public class InfoServiceImpl extends ServiceImpl<InfoMapper, Info> implements In
         if (!StringUtils.isEmpty(info.getPublishTag())) {
             queryWrapper.like("publishTag", info.getPublishTag());
         }
+        List<String> creator = new ArrayList<>();
+        creator.add(info.getCreateBy());
+
+        queryWrapper.in("createBy",creator);
         queryWrapper.orderByAsc("id");
         return baseMapper.selectPage(page, queryWrapper);
     }

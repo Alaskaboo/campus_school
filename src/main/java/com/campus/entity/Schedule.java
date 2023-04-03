@@ -17,7 +17,9 @@ public class Schedule implements Serializable {
     private Integer id;
     private String account;
 
-    private String plan;
+    private String title;
+
+    private String tips;
 
     private Timestamp beginTime;
 
