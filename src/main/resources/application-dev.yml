@@ -86,3 +86,12 @@ qiniu:
   bucket: campus-alaskaboo
   # 配置域名
   prefix: http://qny.alaskaboo.cn
+wx:
+  appId: "wxef787377f2606ca9"  #小程序appId
+  secret: "be4555fdd496696500322d55e1a51937"   #小程序密钥
+  templateId: "PKy3-fPgx8Ph8e-CdgNNuTz2aB-alP2rWEqIbZ1HLTE"  #订阅消息模板
+  openid:
+    - oyQkF6UXm4PtTrLzDEPKPGq3KaO0 #蔡
+    - oyQkF6SV0BiFsvD8zzEN5obwXX6Y #鲁
+    - oyQkF6TNvEoWG1tYGxSk5IxkNmIQ #li
+    - oyQkF6SKozK0ZE48Fzh_J_WX2uzU #lei

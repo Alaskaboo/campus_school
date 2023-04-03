@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.entity.ResultBody;
 import com.campus.entity.Schedule;
+import com.campus.entity.vo.ScheduleVO;
 import com.campus.service.ScheduleService;
 import com.campus.mapper.ScheduleMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,9 +34,13 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         Timestamp beginWeek = new Timestamp(currentWeekTimeFrame[0]);
         Timestamp endWeek = new Timestamp(currentWeekTimeFrame[1]);
         List<Schedule> schedules = scheduleMapper.selectList(new QueryWrapper<Schedule>().eq("account", account).le("end_time", endWeek).ge("begin_time", beginWeek));
+        List<ScheduleVO> scheduleVOS = new ArrayList<>();
+        for(Schedule schedule:schedules){
+            scheduleVOS.add(new ScheduleVO(schedule));
+        }
         schedules.sort(Comparator.comparing(Schedule::getBeginTime));
         Map<String,Object> map = new HashMap<>();
-        map.put("list",schedules);
+        map.put("list",scheduleVOS);
         map.put("beginTime",beginWeek);
         return ResultBody.ok().data("msg",map);
     }
@@ -59,7 +64,6 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         //
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(time);
-        System.err.println(calendar.getTimeInMillis());
         //start of the week
         if (calendar.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY) {
             calendar.add(Calendar.DAY_OF_YEAR,-1);
