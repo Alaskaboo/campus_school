@@ -78,7 +78,6 @@ public class SendMsg {
         // 转json字符串
         String jsonObject = JSONUtil.toJsonStr(paramMap);
         String result= HttpUtil.post(msgUrl, jsonObject);
-        System.out.println(result);
     }
 
     public HashMap<String, Object> formatParam(String value){

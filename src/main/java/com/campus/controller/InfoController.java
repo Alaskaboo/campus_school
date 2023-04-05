@@ -1,10 +1,16 @@
 package com.campus.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.common.config.CodeConfig;
+import com.campus.entity.BuildingEntity;
 import com.campus.entity.Info;
 import com.campus.entity.ResultBody;
+import com.campus.entity.System.SysUser;
+import com.campus.entity.Teacher;
+import com.campus.mapper.*;
+import com.campus.service.AccountMapOpenidService;
 import com.campus.service.InfoService;
 import com.campus.service.UploadService;
 import lombok.extern.slf4j.Slf4j;
@@ -15,9 +21,8 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.Arrays;
-import java.util.Date;
-import java.util.UUID;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * @Author: AlaskaBoo
@@ -34,6 +39,16 @@ public class InfoController {
     @Value("${qiniu.prefix}")
     private String prefix;
 
+    @Autowired
+    private WeChatController weChatController;
+
+    @Autowired
+    private TeacherMapper teacherMapper;
+    @Autowired
+    private BuildingMapper buildingMapper;
+    @Autowired
+    private SysUserMapper sysUserMapper;
+
     /**
      * 新增信息
      *
@@ -42,7 +57,7 @@ public class InfoController {
      */
     @PostMapping
     @CacheEvict(value="info", allEntries =true)
-    public ResultBody saveInfo(Info info, MultipartFile multipartFile) {
+    public ResultBody saveInfo(Info info, MultipartFile multipartFile,String account) {
         if (multipartFile != null) {
             //获取原始文件名
             String originalFilename = multipartFile.getOriginalFilename();
@@ -66,7 +81,37 @@ public class InfoController {
         }
         info.setCreateTime(new Date());
         infoService.saveOrUpdate(info);
+
+
+
+        Map<String,String> infos = new HashMap<>();
+
+        infos.put("thing6",info.getPublishTag());
+        System.err.println(info.getCreateTime());
+        infos.put("time5", patternTime(info.getCreateTime()));
+        infos.put("thing8",info.getPublishTitle());
+        infos.put("thing7",info.getDeadline());
+
+        if (buildingMapper.selectCount(new QueryWrapper<BuildingEntity>().eq("building_admin",account))!=0){
+            weChatController.sendFromDormAdmin(account,infos,"");
+        }else{
+            if(teacherMapper.selectCount(new QueryWrapper<Teacher>().eq("account",account))!=0){
+                weChatController.sendFromInstructor(account,infos,"");
+            }else{
+                SysUser account1 = sysUserMapper.selectOne(new QueryWrapper<SysUser>().eq("account", account));
+                if (account1.getUserType().equals(String.valueOf(5))){
+                    weChatController.sendFromCommittee(account,infos,"");
+                }else{
+                    weChatController.sendToPerson(account,infos,"");
+                }
+            }
+        }
+
+
         return ResultBody.ok().data("info", info).message("信息发布成功");
+    }
+    private String patternTime(Date date){
+        return date.getYear()+1900+"-"+date.getMonth()+"-"+date.getDate()+" "+date.getHours()+":"+date.getMinutes()+":"+date.getSeconds();
     }
 
     /**
