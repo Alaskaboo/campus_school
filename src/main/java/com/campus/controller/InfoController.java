@@ -98,11 +98,11 @@ public class InfoController {
      */
     @RequestMapping("/getAllInfo/{currentPage}/{pageSize}")
     @Cacheable("info")
-    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Info info) {
+    public ResultBody getClazz(@PathVariable("currentPage") Integer currentPage, @PathVariable("pageSize") Integer pageSize, Info info,String account) {
         //分页信息封装Page对象
         Page<Info> page = new Page<>(currentPage, pageSize);
         //进行查询
-        IPage<Info> infoList = infoService.InfoList(page, info);
+        IPage<Info> infoList = infoService.InfoList(page, info,account);
         if (infoList.getTotal() > 0) {
             //封装Result返回
             return ResultBody.ok().data("infoList", infoList).message(CodeConfig.QUERY_SUCCESS.message);

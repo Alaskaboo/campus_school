@@ -17,5 +17,5 @@ public interface InfoService extends IService<Info> {
      * @param info
      * @return
      */
-    IPage<Info> InfoList(Page<Info> page, Info info);
+    IPage<Info> InfoList(Page<Info> page, Info info,String account);
 }

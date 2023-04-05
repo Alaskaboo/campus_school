@@ -69,7 +69,7 @@ public class AccountMapOpenidServiceImpl extends ServiceImpl<AccountMapOpenidMap
 
     @Override
     public ResultBody sendFromDormAdmin(String account, Map<String, String> infos, String path) {
-        List<DormStudentView> stu = dormStudentViewMapper.selectList(new QueryWrapper<DormStudentView>().eq("admin", account));
+        List<DormStudentView> stu = dormStudentViewMapper.selectList(new QueryWrapper<DormStudentView>().eq("building_admin", account));
         List<String> ids = stu.stream().map(DormStudentView::getAccount).collect(Collectors.toList());
         sendMsg.sendMsg(getOpenids(ids),infos,path);
         return ResultBody.ok();

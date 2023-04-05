@@ -27,9 +27,14 @@ public class WeChatController {
 
     @RequestMapping("/sendFromCommittee")
     public ResultBody sendFromCommittee(String account,Map<String,String> infos,String path){
-        System.out.println(account);
-        System.out.println(infos);
-        System.out.println(path);
         return mapOpenidService.sendFromCommittee(account,infos,path);
+    }
+    @RequestMapping("/sendFromInstructor")
+    public ResultBody sendFromInstructor(String account,Map<String,String> infos,String path){
+        return mapOpenidService.sendFromInstructor(account,infos,path);
+    }
+    @RequestMapping("/sendFromDormAdmin")
+    public ResultBody sendFromDormAdmin(String account,Map<String,String> infos,String path){
+        return mapOpenidService.sendFromDormAdmin(account,infos,path);
     }
 }

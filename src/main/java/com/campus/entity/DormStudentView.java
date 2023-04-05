@@ -18,13 +18,13 @@ public class DormStudentView implements Serializable {
      * 宿舍名字
      */
     @TableField(value = "building_name")
-    private String building_name;
+    private String buildingName;
 
     /**
      * 宿管职工号
      */
     @TableField(value = "building_admin")
-    private String building_admin;
+    private String buildingAdmin;
 
     /**
      * 
@@ -42,7 +42,7 @@ public class DormStudentView implements Serializable {
      * 
      */
     @TableField(value = "building_no")
-    private Integer building_no;
+    private Integer buildingNo;
 
     /**
      * 
@@ -60,7 +60,7 @@ public class DormStudentView implements Serializable {
      * 
      */
     @TableField(value = "bed_no")
-    private Integer bed_no;
+    private Integer bedNo;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
