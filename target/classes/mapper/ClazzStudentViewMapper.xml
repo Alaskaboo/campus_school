@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.mapper.ClazzStudentViewMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.entity.ClazzStudentView">
+            <result property="id" column="id" jdbcType="BIGINT"/>
+            <result property="account" column="account" jdbcType="VARCHAR"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="identity" column="identity" jdbcType="VARCHAR"/>
+            <result property="sex" column="sex" jdbcType="CHAR"/>
+            <result property="bedroom" column="bedroom" jdbcType="VARCHAR"/>
+            <result property="teacher" column="teacher" jdbcType="VARCHAR"/>
+            <result property="email" column="email" jdbcType="VARCHAR"/>
+            <result property="tel" column="tel" jdbcType="VARCHAR"/>
+            <result property="parents_name" column="parents_name" jdbcType="VARCHAR"/>
+            <result property="parents_tel" column="parents_tel" jdbcType="VARCHAR"/>
+            <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+            <result property="del_flag" column="del_flag" jdbcType="INTEGER"/>
+            <result property="class_id" column="class_id" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,account,name,
+        identity,sex,bedroom,
+        teacher,email,tel,
+        parents_name,parents_tel,avatar,
+        del_flag,class_id
+    </sql>
+</mapper>
