@@ -80,6 +80,7 @@ public class InfoController {
             }
         }
         info.setCreateTime(new Date());
+        info.setCreateBy(account);
         infoService.saveOrUpdate(info);
 
 
