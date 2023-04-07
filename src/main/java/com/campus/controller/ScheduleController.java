@@ -39,4 +39,10 @@ public class ScheduleController {
         }
         return scheduleService.query(account,time);
     }
+    //查询当月的任务
+    @RequestMapping("/queryInMonth")
+    public ResultBody queryInMonth(@RequestParam("account")String account,@RequestParam("year")String year,@RequestParam("month")String month){
+
+        return scheduleService.queryInMonth(account,year,month);
+    }
 }
