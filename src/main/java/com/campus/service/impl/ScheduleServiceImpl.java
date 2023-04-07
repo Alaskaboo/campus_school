@@ -56,6 +56,30 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         }
     }
 
+    @Override
+    public ResultBody queryInMonth(String account,String year,String month) {
+
+        Date beginMonth = new Date(Integer.parseInt(year)-1900, Integer.parseInt(month)-1, 1, 0, 0, 0);
+        Date endTime = new Date(Integer.parseInt(year)-1900, Integer.parseInt(month) , 1, 0, 0, 0);
+        List<Schedule> schedules = scheduleMapper.selectList(new QueryWrapper<Schedule>().eq("account", account).ge("begin_time", beginMonth).le("end_time",endTime));
+        Map<String,List<ScheduleVO>> dates = new HashMap<>();
+        for(Schedule schedule:schedules){
+            String key = patternDate(schedule.getBeginTime());
+            List<ScheduleVO> voList = dates.computeIfAbsent(key, (k) -> new ArrayList<>());
+            voList.add(new ScheduleVO(schedule));
+        }
+        return ResultBody.ok().data("data",dates);
+    }
+    private String patternDate(Timestamp  time){
+        String res = "y";
+        Date date = new Date(time.getTime());
+        res+=date.getYear()+1900;
+        res+="m";
+        res+=date.getMonth()+1;
+        res+="d";
+        return res+date.getDate();
+    }
+
     /**
      * 辅助方法，通过传递的时间戳，得到这一周开始的时间戳和结束的时间戳
      * @return
