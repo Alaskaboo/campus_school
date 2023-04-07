@@ -45,6 +45,15 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         return ResultBody.ok().data("msg",map);
     }
 
+    @Override
+    public ResultBody delSchedule(String id) {
+        int i = scheduleMapper.deleteById(Integer.valueOf(id));
+        if(i!=0){
+            return ResultBody.ok();
+        }else{
+            return ResultBody.error();
+        }
+    }
 
     @Override
     public ResultBody add(Schedule schedule) {
