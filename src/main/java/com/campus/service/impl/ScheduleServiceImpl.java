@@ -45,6 +45,15 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         return ResultBody.ok().data("msg",map);
     }
 
+    @Override
+    public ResultBody delSchedule(String id) {
+        int i = scheduleMapper.deleteById(Integer.valueOf(id));
+        if(i!=0){
+            return ResultBody.ok();
+        }else{
+            return ResultBody.error();
+        }
+    }
 
     @Override
     public ResultBody add(Schedule schedule) {
@@ -54,6 +63,30 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
         }else{
             return ResultBody.error();
         }
+    }
+
+    @Override
+    public ResultBody queryInMonth(String account,String year,String month) {
+
+        Date beginMonth = new Date(Integer.parseInt(year)-1900, Integer.parseInt(month)-1, 1, 0, 0, 0);
+        Date endTime = new Date(Integer.parseInt(year)-1900, Integer.parseInt(month) , 1, 0, 0, 0);
+        List<Schedule> schedules = scheduleMapper.selectList(new QueryWrapper<Schedule>().eq("account", account).ge("begin_time", beginMonth).le("end_time",endTime));
+        Map<String,List<ScheduleVO>> dates = new HashMap<>();
+        for(Schedule schedule:schedules){
+            String key = patternDate(schedule.getBeginTime());
+            List<ScheduleVO> voList = dates.computeIfAbsent(key, (k) -> new ArrayList<>());
+            voList.add(new ScheduleVO(schedule));
+        }
+        return ResultBody.ok().data("data",dates);
+    }
+    private String patternDate(Timestamp  time){
+        String res = "y";
+        Date date = new Date(time.getTime());
+        res+=date.getYear()+1900;
+        res+="m";
+        res+=date.getMonth()+1;
+        res+="d";
+        return res+date.getDate();
     }
 
     /**

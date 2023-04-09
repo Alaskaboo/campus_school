@@ -12,4 +12,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 public interface ScheduleService extends IService<Schedule> {
     ResultBody add(Schedule schedule);
     ResultBody query(String account,long time);
+    ResultBody queryInMonth(String account,String year,String month);
+    ResultBody delSchedule(String id);
 }

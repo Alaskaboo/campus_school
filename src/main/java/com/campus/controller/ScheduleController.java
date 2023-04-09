@@ -28,6 +28,11 @@ public class ScheduleController {
     public ResultBody addSchedule(Schedule schedule) {
         return scheduleService.add(schedule);
     }
+    @RequestMapping("/delSchedule")
+    public ResultBody delSchedule(@RequestParam("id")String id){
+
+        return scheduleService.delSchedule(id);
+    }
     @RequestMapping("/query")
     public ResultBody querySchedule(@RequestParam("account")String account,@RequestParam("time")String timestamp){
         SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
@@ -38,5 +43,11 @@ public class ScheduleController {
             throw new RuntimeException(e);
         }
         return scheduleService.query(account,time);
+    }
+    //查询当月的任务
+    @RequestMapping("/queryInMonth")
+    public ResultBody queryInMonth(@RequestParam("account")String account,@RequestParam("year")String year,@RequestParam("month")String month){
+
+        return scheduleService.queryInMonth(account,year,month);
     }
 }
