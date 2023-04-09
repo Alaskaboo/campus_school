@@ -61,7 +61,7 @@ public class TeacherController {
     }
 
     /**
-     * 根据用户ID查询权限
+     * 根据教师ID查询班级
      *
      * @param id
      * @return
@@ -70,12 +70,8 @@ public class TeacherController {
     @Cacheable(value = "teacherInfo", key = "#id")
     public ResultBody selectTeacherById(@PathVariable Long id) {
         Teacher teacherInfo = teacherService.getById(id);
-        TeacherVO teacherVO = new TeacherVO();
-        BeanUtil.copyProperties(teacherInfo, teacherVO);
-        List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
-        List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
-        teacherVO.setClazzList(collect);
-        return ResultBody.ok().data("teacherInfo", teacherVO);
+        copeVo(teacherInfo);
+        return ResultBody.ok().data("teacherInfo", teacherInfo);
     }
 
     /**
@@ -91,12 +87,20 @@ public class TeacherController {
         if (teacherInfo == null) {
             return ResultBody.error(CodeConfig.QUERY_FAIL);
         }
+        copeVo(teacherInfo);
+        return ResultBody.ok().data("teacherInfo", teacherInfo).message(CodeConfig.QUERY_SUCCESS.message);
+    }
+
+    private void copeVo(Teacher teacherInfo) {
         TeacherVO teacherVO = new TeacherVO();
         BeanUtil.copyProperties(teacherInfo, teacherVO);
-        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacherInfo.getId()));
+        queryTeacher(teacherVO, teacherInfo.getId(), teacherInfo);
+    }
+
+    private void queryTeacher(TeacherVO teacherVO, Long id, Teacher teacherInfo) {
+        List<Clazz> clazzInfo = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + id));
         List<ClazzVO> collect = clazzInfo.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
         teacherVO.setClazzList(collect);
-        return ResultBody.ok().data("teacherInfo", teacherVO).message(CodeConfig.QUERY_SUCCESS.message);
     }
 
     /**
@@ -115,9 +119,7 @@ public class TeacherController {
         IPage<TeacherVO> teacherInfo = teacherService.selectTeacherList(teacherPage, teacher);
         List<TeacherVO> teacherList = teacherInfo.getRecords();
         for (TeacherVO teacher1 : teacherList) {
-            List<Clazz> clazzList = clazzService.list(new QueryWrapper<Clazz>().inSql("id", "select class_id from t_clazz_teacher where teacher_id=" + teacher1.getId()));
-            List<ClazzVO> collect = clazzList.stream().map(clazz -> CopyPropertiesUtils.copyProperties(clazz, ClazzVO.class)).collect(Collectors.toList());
-            teacher1.setClazzList(collect);
+            queryTeacher(teacher1, teacher1.getId(), teacher);
         }
         //如果当前页码值大于了总页码值，那么重新执行查询操作，使用最大页码值作为当前页码值
         if (teacherInfo.getTotal() > 0) {
