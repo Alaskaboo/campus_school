@@ -4,16 +4,21 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.constant.Constant;
 import com.campus.entity.ResultBody;
+import com.campus.entity.Student;
 import com.campus.entity.System.SysUser;
 import com.campus.entity.System.SysUserRole;
+import com.campus.mapper.SysUserMapper;
 import com.campus.service.SysUserRoleService;
 import com.campus.service.SysUserService;
+import com.campus.service.UploadService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
 import java.util.*;
@@ -28,10 +33,16 @@ public class SysUserController {
     @Autowired
     BCryptPasswordEncoder bCryptPasswordEncoder;
     @Autowired
+    private UploadService uploadService;
+    @Autowired
     private SysUserService sysUserService;
     @Autowired
     private SysUserRoleService sysUserRoleService;
+    @Value("${qiniu.prefix}")
+    private String prefix;
 
+    @Autowired
+    private SysUserMapper sysUserMapper;
     @GetMapping("/info")
     @PreAuthorize("hasAuthority('system:user:query')")
     public ResultBody userInfo(Principal principal) {
@@ -39,6 +50,30 @@ public class SysUserController {
         SysUser currentUser = sysUserService.getByAccount(principal.getName());
         resultMap.put("currentUser", currentUser);
         return ResultBody.ok().data(resultMap);
+    }
+
+    @RequestMapping("/uploadAvatar")
+    public ResultBody userPhoto(MultipartFile multipartFile, String account) {
+        //获取原始文件名
+        String originalFilename = multipartFile.getOriginalFilename();
+        int lastIndexOf = originalFilename.lastIndexOf(".");
+        //获取文件后缀
+        String suffix = originalFilename.substring(lastIndexOf + 1);
+        //使用UUID随机产生文件名称，防止同名文件覆盖
+        String uuid = UUID.randomUUID().toString();
+        String fileName = uuid + "." + suffix;
+        String imgSrc = prefix + "/" + fileName;
+        try {
+            SysUser user = sysUserService.lambdaQuery().in(SysUser::getAccount, account).one();
+            user.setAvatar(imgSrc);
+            sysUserService.updateById(user);
+            uploadService.upload2Qiniu(multipartFile.getBytes(), fileName);
+            return ResultBody.ok().data("imgSrc", imgSrc).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
+        } catch (Exception e) {
+            e.printStackTrace();
+            //图片上传失败
+            return ResultBody.error().message(CodeConfig.PIC_UPLOAD_FAIL.message);
+        }
     }
 
     /**
