@@ -64,7 +64,11 @@ public class Teacher implements Serializable {
     @TableLogic
     @TableField(value = "del_flag")
     private Integer delFlag;
-
+    /**
+     * 头像
+     */
+    @TableField(value = "avatar")
+    private String avatar;
     @TableField(exist = false)
     private List<Clazz> clazzList;
 

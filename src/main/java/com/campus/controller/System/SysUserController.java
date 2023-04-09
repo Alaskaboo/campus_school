@@ -7,10 +7,10 @@ import com.campus.entity.ResultBody;
 import com.campus.entity.Student;
 import com.campus.entity.System.SysUser;
 import com.campus.entity.System.SysUserRole;
+import com.campus.entity.Teacher;
 import com.campus.mapper.SysUserMapper;
-import com.campus.service.SysUserRoleService;
-import com.campus.service.SysUserService;
-import com.campus.service.UploadService;
+import com.campus.mapper.TeacherMapper;
+import com.campus.service.*;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,12 +37,17 @@ public class SysUserController {
     @Autowired
     private SysUserService sysUserService;
     @Autowired
+    private TeacherService teacherService;
+    @Autowired
+    private StudentService studentService;
+    @Autowired
     private SysUserRoleService sysUserRoleService;
     @Value("${qiniu.prefix}")
     private String prefix;
 
     @Autowired
     private SysUserMapper sysUserMapper;
+
     @GetMapping("/info")
     @PreAuthorize("hasAuthority('system:user:query')")
     public ResultBody userInfo(Principal principal) {
@@ -64,9 +69,15 @@ public class SysUserController {
         String fileName = uuid + "." + suffix;
         String imgSrc = prefix + "/" + fileName;
         try {
-            SysUser user = sysUserService.lambdaQuery().in(SysUser::getAccount, account).one();
-            user.setAvatar(imgSrc);
-            sysUserService.updateById(user);
+            Student student = studentService.lambdaQuery().in(Student::getAccount, account).one();
+            Teacher teacher = teacherService.lambdaQuery().in(Teacher::getAccount, account).one();
+            if (student != null) {
+                student.setAvatar(imgSrc);
+                studentService.updateById(student);
+            } else {
+                teacher.setAvatar(imgSrc);
+                teacherService.updateById(teacher);
+            }
             uploadService.upload2Qiniu(multipartFile.getBytes(), fileName);
             return ResultBody.ok().data("imgSrc", imgSrc).message(CodeConfig.PIC_UPLOAD_SUCCESS.message);
         } catch (Exception e) {

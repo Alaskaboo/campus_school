@@ -78,11 +78,6 @@ public class SysUser implements Serializable {
     /**
      * 删除标志（0代表未删除，1代表已删除）
      */
-    /**
-     * 头像
-     */
-    @TableField(value = "avatar")
-    private String avatar;
     @TableField(value = "del_flag")
     private Integer delFlag;
     /**

@@ -30,6 +30,8 @@ public class FileSchedule {
     private SysUserMapper userMapper;
     @Resource
     private InfoMapper infoMapper;
+    @Resource
+    private TeacherMapper teacherMapper;
     @Autowired
     private UploadService uploadService;
     @Resource
@@ -70,7 +72,7 @@ public class FileSchedule {
                         .map(fileUpload -> fileUpload.getPath()
                                 .substring(prefix.length() + 1))
                         .collect(Collectors.toSet()));
-        filesInDb.addAll(userMapper.selectList(null)
+        filesInDb.addAll(teacherMapper.selectList(null)
                 .stream()
                 .map(avatar -> avatar.getAvatar()
                         .substring(prefix.length() + 1))
