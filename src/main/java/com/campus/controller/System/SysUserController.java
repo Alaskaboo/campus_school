@@ -14,6 +14,8 @@ import com.campus.service.*;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
@@ -57,7 +59,8 @@ public class SysUserController {
         return ResultBody.ok().data(resultMap);
     }
 
-    @RequestMapping("/uploadAvatar")
+    @PostMapping("/uploadAvatar")
+    @CacheEvict(value = {"studentInfo", "teacherInfo"} ,allEntries =true)
     public ResultBody userPhoto(MultipartFile multipartFile, String account) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();

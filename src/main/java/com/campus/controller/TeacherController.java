@@ -112,7 +112,7 @@ public class TeacherController {
      * @return
      */
     @GetMapping("/{currentPage}/{pageSize}")
-    @Cacheable(value = "teacherInfo")
+    @Cacheable(value = "teacherInfo", key="teacherInfo")
     public ResultBody selectStudentList(@PathVariable int currentPage, @PathVariable int pageSize, Teacher teacher) {
         Page<Teacher> teacherPage = new Page<>(currentPage, pageSize);
         //分页
