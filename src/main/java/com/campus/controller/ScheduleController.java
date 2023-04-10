@@ -2,8 +2,10 @@ package com.campus.controller;
 
 import com.campus.entity.ResultBody;
 import com.campus.entity.Schedule;
+import com.campus.entity.vo.ScheduleVO;
 import com.campus.service.ScheduleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,7 +30,7 @@ public class ScheduleController {
     public ResultBody addSchedule(Schedule schedule) {
         return scheduleService.add(schedule);
     }
-    @RequestMapping("/delSchedule")
+    @RequestMapping("/del")
     public ResultBody delSchedule(@RequestParam("id")String id){
 
         return scheduleService.delSchedule(id);
@@ -49,5 +51,10 @@ public class ScheduleController {
     public ResultBody queryInMonth(@RequestParam("account")String account,@RequestParam("year")String year,@RequestParam("month")String month){
 
         return scheduleService.queryInMonth(account,year,month);
+    }
+    @RequestMapping("/update")
+    public ResultBody update( ScheduleVO vo){
+        Schedule schedule = new Schedule(vo);
+        return scheduleService.update(schedule);
     }
 }

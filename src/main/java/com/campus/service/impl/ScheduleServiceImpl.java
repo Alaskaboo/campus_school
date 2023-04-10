@@ -56,6 +56,16 @@ public class ScheduleServiceImpl extends ServiceImpl<ScheduleMapper, Schedule>
     }
 
     @Override
+    public ResultBody update(Schedule schedule) {
+        int i = scheduleMapper.updateById(schedule);
+        if(i==0){
+            return ResultBody.error();
+        }else{
+            return ResultBody.ok();
+        }
+    }
+
+    @Override
     public ResultBody add(Schedule schedule) {
         int insert = scheduleMapper.insert(schedule);
         if (insert!=0){

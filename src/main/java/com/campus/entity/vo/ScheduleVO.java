@@ -6,6 +6,7 @@ import lombok.Data;
 @Data
 public class ScheduleVO {
     private String id;
+    private String account;
     private String title;
     private String duration;
     private String beginTime;
@@ -13,10 +14,13 @@ public class ScheduleVO {
 
     public ScheduleVO(Schedule schedule){
         this.id=String.valueOf(schedule.getId());
+        this.account=schedule.getAccount();
         this.title=schedule.getTitle();
         long diff = schedule.getEndTime().getTime()-schedule.getBeginTime().getTime();
         this.duration=String.valueOf(diff/1000/60);
-        this.beginTime=String.valueOf(schedule.getBeginTime());
+//        this.beginTime=String.valueOf(schedule.getBeginTime());
+        this.beginTime = String.valueOf(schedule.getBeginTime()).substring(11,16);
         this.tips= schedule.getTips();
     }
+    public ScheduleVO(){}
 }
