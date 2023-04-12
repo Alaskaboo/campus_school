@@ -90,8 +90,6 @@ public class InfoServiceImpl extends ServiceImpl<InfoMapper, Info> implements In
         queryWrapper.eq("create_by",account);
     }
 
-
-
     private void infoByInstructor(QueryWrapper<Info> queryWrapper,String account){
         Teacher teacher = teacherMapper.selectOne(new QueryWrapper<Teacher>().eq("account", account));
         List<ClazzTeacher> clazzList = clazzTeacherMapper.selectList(new QueryWrapper<ClazzTeacher>().eq("teacher_id", teacher.getId()));
