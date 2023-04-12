@@ -69,14 +69,15 @@ public class InfoServiceImpl extends ServiceImpl<InfoMapper, Info> implements In
 
         //查询account对应的班级账号
         ClazzStudentView currentAccount = clazzStudentViewMapper.selectOne(new QueryWrapper<ClazzStudentView>().eq("account", account));
-        List<ClazzStudentView> students = clazzStudentViewMapper.selectList(new QueryWrapper<ClazzStudentView>().eq("class_id", currentAccount.getClassId()));
-        for(ClazzStudentView csv:students){
-            creator.add(String.valueOf(csv.getAccount()));
-        }
+        Long classId = currentAccount.getClassId();
+        //        List<ClazzStudentView> students = clazzStudentViewMapper.selectList(new QueryWrapper<ClazzStudentView>().eq("class_id", currentAccount.getClassId()));
+//        for(ClazzStudentView csv:students){
+//            creator.add(String.valueOf(csv.getAccount()));
+//        }
 
 
         //根据当前账号的班级号，查询班级号对应的辅导员
-        ClazzTeacher clazzTeacher= clazzTeacherMapper.selectOne(new QueryWrapper<ClazzTeacher>().eq("class_id", students.get(0).getClassId()));
+        ClazzTeacher clazzTeacher= clazzTeacherMapper.selectOne(new QueryWrapper<ClazzTeacher>().eq("class_id", classId));
         Teacher teacher = teacherMapper.selectOne(new QueryWrapper<Teacher>().eq("id", clazzTeacher.getTeacherId()));
         creator.add(teacher.getAccount());
 
@@ -85,14 +86,14 @@ public class InfoServiceImpl extends ServiceImpl<InfoMapper, Info> implements In
 
 
 
-    private void infoByDorm(QueryWrapper<Info> queryWrapper,String accout){
-        queryWrapper.eq("create_by",accout);
+    private void infoByDorm(QueryWrapper<Info> queryWrapper,String account){
+        queryWrapper.eq("create_by",account);
     }
 
 
 
-    private void infoByInstructor(QueryWrapper<Info> queryWrapper,String accout){
-        Teacher teacher = teacherMapper.selectOne(new QueryWrapper<Teacher>().eq("account", accout));
+    private void infoByInstructor(QueryWrapper<Info> queryWrapper,String account){
+        Teacher teacher = teacherMapper.selectOne(new QueryWrapper<Teacher>().eq("account", account));
         List<ClazzTeacher> clazzList = clazzTeacherMapper.selectList(new QueryWrapper<ClazzTeacher>().eq("teacher_id", teacher.getId()));
         List<String> stus = new ArrayList<>();
         for(ClazzTeacher ct:clazzList){
@@ -101,7 +102,7 @@ public class InfoServiceImpl extends ServiceImpl<InfoMapper, Info> implements In
                 stus.add(cst.getAccount());
             }
         }
-        stus.add(accout);
+        stus.add(account);
         queryWrapper.in("create_by",stus);
     }
 }
