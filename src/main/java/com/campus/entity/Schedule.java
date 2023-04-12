@@ -36,7 +36,6 @@ public class Schedule implements Serializable {
     /**
      * 完成标志（0代表未完成，1代表已完成）
      */
-    @TableLogic
     @TableField(value = "is_over")
     private Integer isOver;
 
