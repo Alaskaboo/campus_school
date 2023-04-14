@@ -44,13 +44,13 @@ public class RoomManagerController {
     /**
      * 根据宿管ID查询
      *
-     * @param id
+     * @param account
      * @return
      */
-    @GetMapping("/{id}")
-    @Cacheable(value = "roomManagerInfo", key = "#id")
-    public ResultBody selectRoomManagerById(@PathVariable Long id) {
-        RoomManager roomManager = roomManagerService.getById(id);
+    @GetMapping("/{account}")
+    @Cacheable(value = "roomManagerInfo", key = "#account")
+    public ResultBody selectRoomManagerById(@PathVariable String account) {
+        RoomManager roomManager = roomManagerService.lambdaQuery().in(RoomManager::getAccount, account).one();
         RoomManagerVO roomManagerVO = new RoomManagerVO();
         BeanUtils.copyProperties(roomManager, roomManagerVO);
         return ResultBody.ok().data("roomManagerInfo", roomManagerVO);
