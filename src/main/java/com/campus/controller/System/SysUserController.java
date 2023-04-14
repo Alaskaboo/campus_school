@@ -63,7 +63,7 @@ public class SysUserController {
     }
 
     @PostMapping("/uploadAvatar")
-    @CacheEvict(value = {"studentInfo", "teacherInfo","roomManagerInfo"}, allEntries = true)
+    @CacheEvict(value = {"studentInfo", "teacherInfo", "roomManagerInfo"}, allEntries = true)
     public ResultBody userPhoto(MultipartFile multipartFile, String account) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -82,7 +82,7 @@ public class SysUserController {
                 student.setAvatar(imgSrc);
                 studentService.updateById(student);
             }
-            if (roomManager != null) {
+            else if (roomManager != null) {
                 roomManager.setAvatar(imgSrc);
                 roomManagerService.updateById(roomManager);
             } else {
