@@ -27,7 +27,7 @@ public class FileSchedule {
     @Resource
     private FileUploadMapper fileUploadMapper;
     @Resource
-    private SysUserMapper userMapper;
+    private RoomManagerMapper roomManagerMapper;
     @Resource
     private InfoMapper infoMapper;
     @Resource
@@ -83,6 +83,11 @@ public class FileSchedule {
                         .substring(prefix.length() + 1))
                 .collect(Collectors.toSet()));
         filesInDb.addAll(studentMapper.selectList(null)
+                .stream()
+                .map(avatar -> avatar.getAvatar()
+                        .substring(prefix.length() + 1))
+                .collect(Collectors.toSet()));
+        filesInDb.addAll(roomManagerMapper.selectList(null)
                 .stream()
                 .map(avatar -> avatar.getAvatar()
                         .substring(prefix.length() + 1))
