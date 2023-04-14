@@ -92,3 +92,9 @@ wx:
   appId: "wxef787377f2606ca9"  #小程序appId
   secret: "be4555fdd496696500322d55e1a51937"   #小程序密钥
   templateId: "dBqAfkAw-k21zOcPEUNXZJeO-7heFlEyvsxuc-7MpD4"  #订阅消息模板
+  openid:
+    - oyQkF6UXm4PtTrLzDEPKPGq3KaO0 #蔡
+    - oyQkF6SV0BiFsvD8zzEN5obwXX6Y #鲁
+    - oyQkF6TNvEoWG1tYGxSk5IxkNmIQ #li
+    - oyQkF6SKozK0ZE48Fzh_J_WX2uzU #lei
+    - oyQkF6ZjNnwfccDfrnTVk1q9Gwwk #李婷
