@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.campus.common.config.CodeConfig;
 import com.campus.common.constant.Constant;
 import com.campus.entity.ResultBody;
+import com.campus.entity.RoomManager;
 import com.campus.entity.Student;
 import com.campus.entity.System.SysUser;
 import com.campus.entity.System.SysUserRole;
@@ -44,6 +45,8 @@ public class SysUserController {
     private StudentService studentService;
     @Autowired
     private SysUserRoleService sysUserRoleService;
+    @Autowired
+    private RoomManagerService roomManagerService;
     @Value("${qiniu.prefix}")
     private String prefix;
 
@@ -60,7 +63,7 @@ public class SysUserController {
     }
 
     @PostMapping("/uploadAvatar")
-    @CacheEvict(value = {"studentInfo", "teacherInfo"} ,allEntries =true)
+    @CacheEvict(value = {"studentInfo", "teacherInfo"}, allEntries = true)
     public ResultBody userPhoto(MultipartFile multipartFile, String account) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
@@ -74,9 +77,14 @@ public class SysUserController {
         try {
             Student student = studentService.lambdaQuery().in(Student::getAccount, account).one();
             Teacher teacher = teacherService.lambdaQuery().in(Teacher::getAccount, account).one();
+            RoomManager roomManager = roomManagerService.lambdaQuery().in(RoomManager::getAccount, account).one();
             if (student != null) {
                 student.setAvatar(imgSrc);
                 studentService.updateById(student);
+            }
+            if (roomManager != null) {
+                roomManager.setAvatar(imgSrc);
+                roomManagerService.updateById(roomManager);
             } else {
                 teacher.setAvatar(imgSrc);
                 teacherService.updateById(teacher);
