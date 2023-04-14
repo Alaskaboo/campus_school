@@ -63,7 +63,7 @@ public class SysUserController {
     }
 
     @PostMapping("/uploadAvatar")
-    @CacheEvict(value = {"studentInfo", "teacherInfo"}, allEntries = true)
+    @CacheEvict(value = {"studentInfo", "teacherInfo","roomManagerInfo"}, allEntries = true)
     public ResultBody userPhoto(MultipartFile multipartFile, String account) {
         //获取原始文件名
         String originalFilename = multipartFile.getOriginalFilename();
