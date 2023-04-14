@@ -57,7 +57,7 @@ public class TeacherController {
         } else {
             teacherService.updateById(teacher);
         }
-        return ResultBody.ok().message(CodeConfig.SUCCESS.message);
+        return ResultBody.ok().data("teacher",teacher).message(CodeConfig.SUCCESS.message);
     }
 
     /**
